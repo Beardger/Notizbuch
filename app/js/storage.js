@@ -182,7 +182,20 @@ Q.adottaTesto = function (testo, errCb) {
   return esito;
 };
 
+/* Das Entfernen nimmt die Lektion und alles mit, was sie
+   geschaffen hat: ihre Karten und ihre Übungen verlassen die
+   Fortschritte. Die Lektion selbst bleibt nicht gesperrt: eine
+   erneute Datei nimmt sie wieder auf. */
 Q.rimuoviAdoptierte = function (id) {
+  var l = Q.stato.lezioniAdottate ? Q.stato.lezioniAdottate[id] : null;
+  if (l) {
+    Object.keys(Q.stato.carte).forEach(function (k) {
+      if (Q.stato.carte[k].lezione === l.titolo) delete Q.stato.carte[k];
+    });
+    (l.esercizi || []).forEach(function (e) {
+      if (e && e.domanda) delete Q.stato.esercizi[e.domanda];
+    });
+  }
   if (Q.stato.lezioniAdottate) delete Q.stato.lezioniAdottate[id];
   Q.speichereZustand();
   Q.assorbiLektionen();
