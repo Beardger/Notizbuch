@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=14",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=14",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=14",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=14",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=14",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=14",       colore: "#4f8f96" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=14",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=14",     colore: "#c9922f" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=14", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=14",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=14",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=14",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=14",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=14",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=14",        colore: "#c62f2a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=15",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=15",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=15",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=15",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=15",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=15",       colore: "#4f8f96" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=15",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=15",     colore: "#c9922f" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=15", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=15",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=15",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=15",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=15",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=15",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=15",        colore: "#c62f2a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -316,7 +316,8 @@ Q.animazioni = function () {
 Q.renderNotifiche = function () {
   var el = document.getElementById("notifiche");
   if (!el) return;
-  var n = (Q.stato.notifiche || []).length + ((Q.stato.lezioniDaBackup || 0) >= 5 ? 1 : 0);
+  var backupZeigt = (Q.stato.lezioniDaBackup || 0) >= 5 && (Q.stato.lezioniDaBackup || 0) > (Q.stato.backupHinweisGezeigt || 0);
+  var n = (Q.stato.notifiche || []).length + (backupZeigt ? 1 : 0);
   var aperto = Q._menuNotifiche !== false;
   var inSchliessen = Q._menuNotifiche === "schliessen";
   var klingel = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
@@ -328,18 +329,21 @@ Q.renderNotifiche = function () {
     /* Ein Klick außerhalb des Panels schließt es: der unsichtbare
        Schleier darunter nimmt den Rest der Seite. */
     h += '<div onclick="Q.chiudiNotifiche()" style="position:fixed;inset:0;z-index:55"></div>';
-    var riga = function (testo, idx, titel) {
+    var riga = function (testo, idx, titel, entf) {
+      var knopf = "";
+      if (entf) knopf = '<button title="Ausblenden, bis wieder etwas dazukommt" onclick="' + entf + '"' +
+        ' style="background:none;border:none;color:var(--rosso);cursor:pointer;font-size:15px;line-height:1;padding:5px 7px;margin:-4px -6px 0 0;border-radius:8px">✕</button>';
+      else if (idx >= 0) knopf = '<button title="Entfernen" onclick="Q.togliNotifica(' + idx + ')"' +
+        ' style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:5px 7px;margin:-4px -6px 0 0;border-radius:8px">✕</button>';
       return '<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:13.5px;line-height:1.5;color:var(--ink);border-bottom:1px solid var(--line)">' +
         '<span style="flex:1">' +
         (titel ? '<b style="display:block;text-align:center;font-size:14.5px;letter-spacing:.02em;margin:2px 0 4px">' + Q.esc(titel) + "</b>" : "") +
-        '<span style="display:block;text-align:justify">' + Q.esc(testo) + "</span></span>" +
-        (idx < 0 ? "" : '<button title="Entfernen" onclick="Q.togliNotifica(' + idx + ')"' +
-          ' style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:5px 7px;margin:-4px -6px 0 0;border-radius:8px">✕</button>') +
+        '<span style="display:block;text-align:justify">' + Q.esc(testo) + "</span></span>" + knopf +
         "</div>";
     };
     var corpo = "";
-    if ((Q.stato.lezioniDaBackup || 0) >= 5) {
-      corpo += riga("Es sind " + Q.stato.lezioniDaBackup + " neue Lektionen seit dem letzten Backup: sichere es, wann du kannst.", -1);
+    if (backupZeigt) {
+      corpo += riga("Es sind " + Q.stato.lezioniDaBackup + " neue Lektionen seit dem letzten Backup: sichere es, wann du kannst.", -1, "", "Q.togliBackupHinweis()");
     }
     (Q.stato.notifiche || []).forEach(function (a, i) { corpo += riga(a.t, i, a.titel); });
     h += '<div style="position:absolute;top:calc(100% + 8px);right:0;z-index:60;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:250px;max-width:300px;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:left' +
@@ -348,6 +352,14 @@ Q.renderNotifiche = function () {
       "</div>";
   }
   el.innerHTML = h;
+};
+
+/* Der Backup-Hinweis verschwindet auf den roten Strich und bleibt
+   weg, bis wieder neue Lektionen dazugekommen sind. */
+Q.togliBackupHinweis = function () {
+  Q.stato.backupHinweisGezeigt = Q.stato.lezioniDaBackup || 0;
+  Q.speichereZustand();
+  Q.render();
 };
 
 /* ---------- Lernpfad (Start) ---------- */
@@ -1688,6 +1700,8 @@ Q.importiereBlock = function () {
     return;
   }
   var l = Q.parseBlocco(t);
+  /* Die Karten entstehen sofort, nicht erst beim nächsten Start. */
+  Q.fuegeKartenHinzu(l);
   var teile = [];
   if (l.vocabolario.length) teile.push(l.vocabolario.length + (l.vocabolario.length === 1 ? " Wort" : " Wörter"));
   if (l.grammatica.length) teile.push(l.grammatica.length + (l.grammatica.length === 1 ? " Notiz" : " Notizen"));

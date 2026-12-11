@@ -172,6 +172,17 @@ Q.adottaTesto = function (testo, errCb) {
     var id = l.id || Q.slug(l.titolo);
     l.id = id;
     l._adottata = true;
+    /* Ein frischer Import hebt die alten Ausschlüsse auf: wer die
+       Lektion heute wieder nimmt, will sie wieder haben — mit
+       allen Karten und Übungen, die sie trägt. Der Verschluss
+       bleibt nur für Lektionen, die niemand neu nimmt. */
+    if (Q.stato.nascosti && Q.stato.nascosti.lezioni) delete Q.stato.nascosti.lezioni[l.titolo];
+    if (Q.stato.nascosti && Q.stato.nascosti.esercizi) (l.esercizi || []).forEach(function (e) {
+      if (e && e.domanda) delete Q.stato.nascosti.esercizi[e.domanda];
+    });
+    if (Q.stato.nascosti && Q.stato.nascosti.carte) (l.vocabolario || []).forEach(function (v) {
+      delete Q.stato.nascosti.carte[(v && v.it ? v.it : "") + "|" + l.titolo];
+    });
     if (Q.stato.lezioniAdottate[id]) esito.aggiornate++;
     else { esito.aggiunte++; Q.stato.lezioniDaBackup = (Q.stato.lezioniDaBackup || 0) + 1; }
     Q.stato.lezioniAdottate[id] = l;
