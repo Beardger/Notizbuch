@@ -12,18 +12,19 @@ window.Q = window.Q || {};
    und -eln/-ern (lächeln, ändern) bekommen ihre e-Wendungen,
    -ieren (studieren) bekommt ihr Partizip ohne ge-. */
 Q.koniugiereSchwach = function (inf) {
-  var st = inf.slice(0, -2);
-  var duExtra = /(?:[^aeiou])t$|d$/.test(st);
   var eTief = /(el|er)n$/.test(inf);
-  var ichEnd = eTief ? st.slice(0, -1) + (inf.slice(-4) === "eln" ? "le" : "re") : st + "e";
-  var duEnd = duExtra ? st + "est" : (/[szxß]$/.test(st) ? st : st + "st");
-  var erEnd = duExtra ? st + "et" : st + "t";
+  var st = eTief ? inf.slice(0, -1) : inf.slice(0, -2);
+  var duExtra = /t$|d$/.test(st);
+  var ichEnd = eTief ? (/eln$/.test(inf) ? st.slice(0, -2) + "le" : st + "e") : st + "e";
+  var duEnd = eTief ? st + "st" : (duExtra ? st + "est" : (/[szß]$/.test(st) ? st + "t" : st + "st"));
+  var erEnd = eTief ? st + "t" : (duExtra ? st + "et" : st + "t");
+  var wirEnd = eTief ? st + "n" : st + "en";
   var t = {};
-  t.pres = [ichEnd, duEnd, erEnd, st + "en", erEnd, st + "en"];
+  t.pres = [ichEnd, duEnd, erEnd, wirEnd, erEnd, wirEnd];
   t.prät = [st + "te", st + "test", st + "te", st + "ten", st + "tet", st + "ten"];
   t.konj2 = t.prät;
-  t.KI = [ichEnd, st + "est", ichEnd, st + "en", st + "et", st + "en"];
-  t.impr = [duExtra ? st + "e" : st, st + "en Sie", st + "en wir", st + "t"];
+  t.KI = [ichEnd, eTief ? st + "st" : st + "est", ichEnd, wirEnd, eTief ? st + "t" : st + "et", wirEnd];
+  t.impr = [duExtra ? st + "e" : st, st + "en Sie", st + "en wir", erEnd];
   t.pI = st + "end";
   t.pp = Q.partizipZwei(inf, st);
   return t;
@@ -32,9 +33,10 @@ Q.koniugiereSchwach = function (inf) {
 /* Das Partizip II der schwachen Verben: ge- ... -t, außer bei
    den untrennbaren Vorsilben und bei -ieren. */
 Q.partizipZwei = function (inf, st) {
-  if (/(?:ieren)$/.test(inf)) return st + "t";
-  if (/^(?:be|ge|er|ver|zer|ent|emp|miss|voll)/.test(inf)) return st + "t";
-  return "ge" + st + "t";
+  var end = /t$|d$/.test(st) ? "et" : "t";
+  if (/(?:ieren)$/.test(inf)) return st + end;
+  if (/^(?:be|ge|er|ver|zer|ent|emp|miss|voll)/.test(inf)) return st + end;
+  return "ge" + st + end;
 };
 
 /* Die drei Hilfsverben, vollständig: sie tragen die
@@ -68,11 +70,18 @@ Q.VERBI = [
   { inf: "sein", aux: "sein", pp: "gewesen", pI: "seiend", impr: ["sei", "seien Sie", "seien wir", "seid"],
     präs: ["bin", "bist", "ist", "sind", "seid", "sind"],
     prät: ["war", "warst", "war", "waren", "wart", "waren"],
-    konj2: ["wäre", "wärest", "wäre", "wären", "wäret", "wären"] },
+    konj2: ["wäre", "wärest", "wäre", "wären", "wäret", "wären"],
+    KI: ["sei", "seist", "sei", "seien", "seiet", "seien"] },
   { inf: "haben", aux: "haben", pp: "gehabt", pI: "habend", impr: ["hab", "haben Sie", "haben wir", "habt"],
     präs: ["habe", "hast", "hat", "haben", "habt", "haben"],
     prät: ["hatte", "hattest", "hatte", "hatten", "hattet", "hatten"],
     konj2: ["hätte", "hättest", "hätte", "hätten", "hättet", "hätten"] },
+  { inf: "machen", aux: "haben", pp: "gemacht", pI: "machend", impr: ["mach", "machen Sie", "machen wir", "macht"] },
+  { inf: "arbeiten", aux: "haben", pp: "gearbeitet", pI: "arbeitend", impr: ["arbeite", "arbeiten Sie", "arbeiten wir", "arbeitet"] },
+  { inf: "lächeln", aux: "haben", pp: "gelächelt", pI: "lächelnd", impr: ["lächle", "lächeln Sie", "lächeln wir", "lächelt"] },
+  { inf: "studieren", aux: "haben", pp: "studiert", pI: "studierend", impr: ["studiere", "studieren Sie", "studieren wir", "studiert"] },
+  { inf: "gehören", aux: "haben", pp: "gehört", pI: "gehörend", impr: ["gehöre", "gehören Sie", "gehören wir", "gehört"] },
+  { inf: "freuen", aux: "haben", pp: "gefreut", pI: "freuend", rifl: true, impr: ["freu dich", "freuen Sie sich", "freuen wir uns", "freut euch"] },
   { inf: "werden", aux: "sein", pp: "geworden", pI: "werdend", impr: ["werde", "werden Sie", "werden wir", "werdet"],
     präs: ["werde", "wirst", "wird", "werden", "werdet", "werden"],
     prät: ["wurde", "wurdest", "wurde", "wurden", "wurdet", "wurden"],
@@ -185,20 +194,15 @@ Q.VERBI = [
     präs: ["denke", "denkst", "denkt", "denken", "denkt", "denken"],
     prät: ["dachte", "dachtest", "dachte", "dachten", "dachtet", "dachten"],
     konj2: ["dächte", "dächtest", "dächte", "dächten", "dächtet", "dächten"] },
-  { inf: "machen", aux: "haben", pp: "gemacht", pI: "machend", impr: ["mach", "machen Sie", "machen wir", "macht"] },
-  { inf: "lernen", aux: "haben", pp: "gelernt", pI: "lernend", impr: ["lern", "lernen Sie", "lernen wir", "lernt"] },
-  { inf: "wohnen", aux: "haben", pp: "gewohnt", pI: "wohnend", impr: ["wohn", "wohnen Sie", "wohnen wir", "wohnt"] },
-  { inf: "spielen", aux: "haben", pp: "gespielt", pI: "spielend", impr: ["spiel", "spielen Sie", "spielen wir", "spielt"] },
-  { inf: "sagen", aux: "haben", pp: "gesagt", pI: "sagend", impr: ["sag", "sagen Sie", "sagen wir", "sagt"] },
-  { inf: "fragen", aux: "haben", pp: "gefragt", pI: "fragend", impr: ["frag", "fragen Sie", "fragen wir", "fragt"] },
-  { inf: "arbeiten", aux: "haben", pp: "gearbeitet", pI: "arbeitend", impr: ["arbeite", "arbeiten Sie", "arbeiten wir", "arbeitet"] },
-  { inf: "studieren", aux: "haben", pp: "studiert", pI: "studierend", impr: ["studiere", "studieren Sie", "studieren wir", "studiert"] },
-  { inf: "gehören", aux: "haben", pp: "gehört", pI: "gehörend", impr: ["gehöre", "gehören Sie", "gehören wir", "gehört"] },
   { inf: "kennen", aux: "haben", pp: "gekannt", pI: "kennend", impr: ["kenn", "kennen Sie", "kennen wir", "kennt"],
     präs: ["kenne", "kennst", "kennt", "kennen", "kennt", "kennen"],
     prät: ["kannte", "kanntest", "kannte", "kannten", "kanntet", "kannten"],
     konj2: ["kennte", "kenntest", "kennte", "kennten", "kenntet", "kennten"] },
-  { inf: "freuen", aux: "haben", pp: "gefreut", pI: "freuend", rifl: true, impr: ["freu dich", "freuen Sie sich", "freuen wir uns", "freut euch"] }
+  { inf: "lernen", aux: "haben", pp: "gelernt", pI: "lernend", impr: ["lern", "lernen Sie", "lernen wir", "lernt"] },
+  { inf: "wohnen", aux: "haben", pp: "gewohnt", pI: "wohnend", impr: ["wohn", "wohnen Sie", "wohnen wir", "wohnt"] },
+  { inf: "spielen", aux: "haben", pp: "gespielt", pI: "spielend", impr: ["spiel", "spielen Sie", "spielen wir", "spielt"] },
+  { inf: "sagen", aux: "haben", pp: "gesagt", pI: "sagend", impr: ["sag", "sagen Sie", "sagen wir", "sagt"] },
+  { inf: "fragen", aux: "haben", pp: "gefragt", pI: "fragend", impr: ["frag", "fragen Sie", "fragen wir", "fragt"] }
 ];
 
 /* Vervollständigt die Daten: die schwachen Verben werden nur
@@ -217,6 +221,7 @@ Q.PREP_VERBI = function () {
         v.t.konj2 = v.konj2 || v.prät;
       }
       if (v.konj2) v.t.konj2 = v.konj2;
+      if (v.KI) v.t.KI = v.KI;
       if (v.impr) v.t.impr = v.impr;
       if (v.impr === null) v.t.impr = null;
       v.regolare = !v.präs && !v.prät && !v.konj2;
@@ -322,7 +327,7 @@ Q.viewVerbi = function () {
     var h = '<div class="vtense"><h5>' + titolo + "</h5>";
     var ps = persone || pers;
     for (var i = 0; i < ps.length; i++) {
-      h += '<div class="vrow"><span class="vper">' + ps[i] + '</span><span class="vform">' + Q.esc(forme[i]) + "</span></div>";
+      h += '<div class="vrow"><span class="vper">' + ps[i] + '</span> <span class="vform">' + Q.esc(forme[i]) + "</span></div>";
     }
     return h + "</div>";
   };
@@ -362,12 +367,12 @@ Q.viewVerbi = function () {
       "</div></div></div>" +
     '<div class="verb-formi">' +
     "<div><h5>Infinitiv</h5>" +
-      '<div class="vrow"><span class="vper">Gegenwart</span><span class="vform">' + Q.esc(v.inf) + "</span></div>" +
-      '<div class="vrow"><span class="vper">zu-Infinitiv</span><span class="vform">' + Q.esc("zu " + v.inf) + "</span></div>" +
-      '<div class="vrow"><span class="vper">Vergangenheit</span><span class="vform">' + Q.esc(C.infPerf) + "</span></div></div>" +
+      '<div class="vrow"><span class="vper">Gegenwart</span> <span class="vform">' + Q.esc(v.inf) + "</span></div>" +
+      '<div class="vrow"><span class="vper">zu-Infinitiv</span> <span class="vform">' + Q.esc("zu " + v.inf) + "</span></div>" +
+      '<div class="vrow"><span class="vper">Vergangenheit</span> <span class="vform">' + Q.esc(C.infPerf) + "</span></div></div>" +
     "<div><h5>Partizip</h5>" +
-      '<div class="vrow"><span class="vper">Partizip I</span><span class="vform">' + Q.esc((v.pI || v.t.pI || "-").trim()) + "</span></div>" +
-      '<div class="vrow"><span class="vper">Partizip II</span><span class="vform">' + Q.esc(v.pp) + "</span></div></div>" +
+      '<div class="vrow"><span class="vper">Partizip I</span> <span class="vform">' + Q.esc((v.pI || v.t.pI || "-").trim()) + "</span></div>" +
+      '<div class="vrow"><span class="vper">Partizip II</span> <span class="vform">' + Q.esc(v.pp) + "</span></div></div>" +
     "</div>" +
     (v.suMisura ? '<p class="hint">Nach den Regeln der schwachen Verben gebaut (Hilfsverb haben' +
       (v.rifl ? ", reflexives Verbum" : "") +

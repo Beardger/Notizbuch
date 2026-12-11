@@ -58,13 +58,15 @@ Q.parseBlocco = function (text) {
         continue;
       }
       if (x.type === "choice") {
-        var opz = (x.options || "").split(";;").map(function (s) { return s.trim(); }).filter(Boolean);
-        if (opz.indexOf(x.a) === -1) opz.push(x.a);
-        if (opz.length < 2) { out.problemi.push("Eine Übung der Art choice braucht mindestens zwei Optionen:"); continue; }
         /* Der Vorrat der falschen Antworten: viele, der richtigen
            Antwort ähnlich; die App zeigt 4 davon, jede Runde neu
-           gewürfelt, so bleibt die Position unlernbar. */
+           gewürfelt, so bleibt die Position unlernbar. Der pool
+           allein genügt: die Lektionen des Tutors tragen keine
+           options-Zeile, nur pool. */
         var scorta = (x.pool || "").split(";;").map(function (s) { return s.trim(); }).filter(Boolean);
+        var opz = (x.options || "").split(";;").map(function (s) { return s.trim(); }).filter(Boolean).concat(scorta);
+        if (opz.indexOf(x.a) === -1) opz.push(x.a);
+        if (opz.length < 2) { out.problemi.push("Eine Übung der Art choice braucht mindestens zwei Optionen:"); continue; }
         out.esercizi.push({ tipo: "scelta", domanda: x.q, risposta: x.a, opzioni: opz, pool: scorta });
       } else if (x.type === "translate-de-en") {
         out.esercizi.push({ tipo: "traduzione", direzione: "de-en", domanda: x.q, risposta: x.a });

@@ -1,21 +1,22 @@
 /* ============================================================
-   QUADERNO — tema: "VESPRO"
-   Vespro: il blu-viola del tramonto veneziano, accenti oro.
+   QUADERNO — tema: "SCHWARZROTGOLD"
+   Bandiera sopra ogni dubbio: mastice nero con titolo dorato,
+   carta color oro, rosso acceso su bottoni, titoli e bordi.
    ============================================================ */
 :root {
   color-scheme: only light;
-  --bg: #f6f4f0;
-  --bg-soft: #edeae4;
-  --card: #fbfaf7;
-  --ink: #1f1e1c;
-  --muted: #726e66;
-  --line: #d9d4c9;
-  --accent: #1a1a1a;
+  --bg: #f1e3bd;
+  --bg-soft: #e9d59f;
+  --card: #f9efd3;
+  --ink: #17130d;
+  --muted: #6d5a28;
+  --line: #d6bc72;
+  --accent: #b01111;
   --accent-ink: #ffce00;
   --verde: #3f6e3a;
-  --rosso: #c0281c;
+  --rosso: #c01212;
   --blu: #3a4a6a;
-  --flag: linear-gradient(90deg, #1a1a1a, #dd0000, #ffce00);
+  --flag: linear-gradient(90deg, #17130d, #c01212, #ffce00);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -23,17 +24,17 @@ body {
   background: var(--bg); color: var(--ink); min-height: 100vh; font-size: 17px;
 }
 
-header { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 26px 28px 18px; }
-header h1 { font-family: Georgia, serif; font-size: 34px; letter-spacing: .02em; display: inline; }
-header h1::after { content: "."; color: var(--accent); }
+header { background: #17130d; border-bottom: 4px solid; border-image: var(--flag) 1; padding: 26px 28px 18px; }
+header h1 { font-family: Georgia, serif; font-size: 34px; letter-spacing: .02em; display: inline; color: #ffce00; }
+header h1::after { content: "."; color: #c01212; }
 
-nav { display: flex; flex-wrap: wrap; gap: 2px; background: var(--bg-soft); padding: 0 16px; border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; gap: 2px; background: #17130d; padding: 0 16px; border-bottom: 1px solid #17130d; }
 nav button {
-  background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted);
+  background: none; border: none; border-bottom: 3px solid transparent; color: #c9b268;
   padding: 14px 16px; font-size: 16px; cursor: pointer; font-family: inherit; margin-bottom: -1px;
 }
-nav button:hover { color: var(--ink); }
-nav button.active { color: var(--ink); border-bottom: 3px solid; border-image: var(--flag) 1; }
+nav button:hover { color: #ffce00; }
+nav button.active { color: #ffce00; border-bottom: 3px solid; border-image: var(--flag) 1; }
 
 main { max-width: 1185px; margin: 0 auto; padding: 28px 18px 30px; }
 footer { text-align: center; padding: 18px 0 30px; }
@@ -65,15 +66,15 @@ textarea { min-height: 220px; resize: vertical; line-height: 1.5; }
 
 .vocab-row { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .vocab-row:last-child { border-bottom: none; }
-.vocab-row .it { font-family: Georgia, serif; font-weight: 700; color: var(--accent); flex: 0 1 34%; min-width: 130px; }
-.vocab-row .testo { flex: 1; min-width: 0; }
+.vocab-row .it { font-family: Georgia, serif; font-weight: 700; color: var(--accent); flex: 0 1 34%; min-width: 130px; overflow-wrap: anywhere; hyphens: auto; }
+.vocab-row .testo { flex: 1; min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .vocab-row .def { display: block; font-size: 15.5px; }
 .vocab-row .note { display: block; color: var(--muted); font-size: 13.5px; }
 
 .grammar-item { border-left: 3px solid var(--accent); padding: 6px 0 6px 14px; margin: 14px 0; }
-.grammar-item b { font-family: Georgia, serif; font-size: 17.5px; }
-.grammar-item .rule { font-size: 15.5px; margin: 4px 0; line-height: 1.55; }
-.grammar-item .example { font-style: italic; font-family: Georgia, serif; color: var(--verde); font-size: 15.5px; }
+.grammar-item b { font-family: Georgia, serif; font-size: 17.5px; overflow-wrap: anywhere; hyphens: auto; }
+.grammar-item .rule { font-size: 15.5px; margin: 4px 0; line-height: 1.55; overflow-wrap: anywhere; hyphens: auto; }
+.grammar-item .example { font-style: italic; font-family: Georgia, serif; color: var(--verde); font-size: 15.5px; overflow-wrap: anywhere; hyphens: auto; }
 
 .flashcard {
   background: var(--card); border: 1px solid var(--accent); border-radius: 18px;

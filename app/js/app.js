@@ -106,15 +106,15 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=3",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=3",         colore: "#7fa3c9" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=3",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=3",     colore: "#c9922f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=3",       colore: "#cf3a2b" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=3",       colore: "#4f8f96" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=3",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=3",        colore: "#b35c2a" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=3", colore: "#b8912a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=4",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=4",         colore: "#7fa3c9" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=4",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=4",     colore: "#c9922f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=4",       colore: "#cf3a2b" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=4",       colore: "#4f8f96" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=4",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=4",        colore: "#b35c2a" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=4", colore: "#b8912a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -560,9 +560,9 @@ Q.lektionNeueSeite = function (chiave, ordnung) {
     'body{font-family:Georgia,serif;max-width:720px;margin:32px auto;padding:0 22px;color:var(--ink,#2a2a24);background:var(--bg,#faf7ef);line-height:1.55}' +
     'h1{font-size:26px;margin:0} .meta{color:var(--muted,#8a8272);font-size:14px;margin:4px 0 0}' +
     'h2{font-size:18px;border-bottom:1px solid var(--line,#d8d2c0);padding-bottom:4px;margin:26px 0 8px}' +
-    '.grammar-item{margin:10px 0} .example{color:var(--muted,#6b6455);font-style:italic}' +
+    '.grammar-item{margin:10px 0;overflow-wrap:anywhere;hyphens:auto} .example{color:var(--muted,#6b6455);font-style:italic}' +
     '.vocab-row{display:flex;gap:14px;border-bottom:1px dotted var(--line,#d8d2c0);padding:6px 0}' +
-    '.vocab-row .it{flex:0 0 170px;font-weight:700} .vocab-row .testo{flex:1} .vocab-row .def{display:block} .vocab-row .note{display:block;color:var(--muted,#8a8272);font-size:13px}' +
+    '.vocab-row .it{flex:0 0 170px;min-width:0;font-weight:700;overflow-wrap:anywhere;hyphens:auto} .vocab-row .testo{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto} .vocab-row .def{display:block} .vocab-row .note{display:block;color:var(--muted,#8a8272);font-size:13px}' +
     '.parla{background:none;border:none;cursor:pointer;color:var(--muted,#8a8272);font-size:14px;padding:0 2px;line-height:1;vertical-align:middle;margin-right:5px}' +
     '.ex{margin:10px 0} .ex .q{margin-bottom:2px} .ex .ops{margin:4px 0 0}' +
     '.op{display:inline-block;border:1px solid var(--line,#b9b2a0);border-radius:8px;padding:2px 9px;margin:3px 4px 0 0;font-size:14px;background:none;cursor:pointer;font-family:Georgia,serif;color:var(--ink,#2a2a24)}' +
@@ -830,7 +830,7 @@ Q.alleUebungen = function () {
   Q.LEZIONI.forEach(function (l) {
     if (Q.lezioneNascosta(l.titolo) || Q.lezioneEsempio(l)) return;
     (l.esercizi || []).forEach(function (e) {
-      if (e.tipo === "scelta" && e.opzioni && e.opzioni.length > 1 && !Q.esercizioNascosto(e.domanda) && Q.esercizioFaellig(e.domanda)) out.push({ tipo: "ex", ex: e, lezione: l.titolo });
+      if (e.tipo === "scelta" && ((e.opzioni && e.opzioni.length > 1) || (e.pool && e.pool.length)) && !Q.esercizioNascosto(e.domanda) && Q.esercizioFaellig(e.domanda)) out.push({ tipo: "ex", ex: e, lezione: l.titolo });
     });
   });
   return out;
