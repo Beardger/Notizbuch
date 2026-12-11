@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=7",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=7",         colore: "#7fa3c9" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=7",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=7",     colore: "#c9922f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=7",       colore: "#cf3a2b" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=7",       colore: "#4f8f96" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=7",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=7",        colore: "#b35c2a" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=7", colore: "#b8912a" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=7",      colore: "#1f5bb5" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=7",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=7",       colore: "#7c2430" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=7",    colore: "#d9a441" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=7",     colore: "#6f4a2f" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=7",        colore: "#c62f2a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=8",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=8",         colore: "#7fa3c9" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=8",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=8",     colore: "#c9922f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=8",       colore: "#cf3a2b" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=8",       colore: "#4f8f96" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=8",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=8",        colore: "#b35c2a" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=8", colore: "#b8912a" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=8",      colore: "#1f5bb5" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=8",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=8",       colore: "#7c2430" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=8",    colore: "#d9a441" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=8",     colore: "#6f4a2f" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=8",        colore: "#c62f2a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -130,6 +130,40 @@ Q.applicaTema = function (id) {
   Q.TEMI.forEach(function (x) { if (x.id === id) t = x; });
   var link = document.getElementById("tema-css");
   if (link) link.setAttribute("href", t.file);
+  Q.schnee();
+};
+
+/* ---------- Schneefall: nur im Weihnachtsthema. Die Flocken sind
+   einmal gewürfelte Elemente, deren Fall die Grafikkarte allein
+   trägt (transform-only, keine Timer, kein Neuzeichnen des
+   Inhalts); wer weniger Bewegung will, bekommt keine. ---------- */
+Q.schnee = function () {
+  var alt = document.getElementById("schnee");
+  var gewuenscht = false;
+  try { gewuenscht = Q.tema() === "weihnachten" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { gewuenscht = Q.tema() === "weihnachten"; }
+  if (!gewuenscht) { if (alt) alt.remove(); return; }
+  if (alt || !document.body) return;
+  var w = document.createElement("div");
+  w.id = "schnee";
+  w.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden";
+  for (var i = 0; i < 34; i++) {
+    var f = document.createElement("span");
+    var groesse = (2 + Math.random() * 3).toFixed(1);
+    f.style.cssText = "position:absolute;top:-10px;border-radius:50%;background:rgba(244,246,251,.9);" +
+      "width:" + groesse + "px;height:" + groesse + "px;" +
+      "left:" + (Math.random() * 100).toFixed(2) + "%;" +
+      "opacity:" + (0.3 + Math.random() * 0.5).toFixed(2) + ";" +
+      "animation:q-schnee " + (9 + Math.random() * 9).toFixed(1) + "s linear " + (-Math.random() * 18).toFixed(1) + "s infinite;" +
+      "will-change:transform";
+    w.appendChild(f);
+  }
+  document.body.appendChild(w);
+  if (!Q._schneeStil) {
+    Q._schneeStil = true;
+    var st = document.createElement("style");
+    st.textContent = "@keyframes q-schnee { 0% { transform: translate3d(0, -12px, 0) } 50% { transform: translate3d(26px, 55vh, 0) } 100% { transform: translate3d(-14px, 110vh, 0) } }";
+    document.head.appendChild(st);
+  }
 };
 /* Der :root-Block des aktiven Themas, genommen aus dem geladenen
    Blatt: er dient den separat geöffneten Seiten (die Lektion in
@@ -185,7 +219,7 @@ Q.renderTemi = function () {
     pallino(corrente, true) + "</button>";
   if (Q._menuTemi) {
     h += '<div onclick="Q.chiudiTemi()" style="position:fixed;inset:0;z-index:55"></div>';
-    h += '<div style="position:absolute;top:calc(100% + 8px);right:0;z-index:60;background:var(--card, #ffffff);color:var(--ink, #1d1d1b);border:1px solid var(--line, #cccccc);border-radius:12px;padding:6px;min-width:132px;box-shadow:0 6px 18px rgba(0,0,0,.35)">';
+    h += '<div style="position:absolute;top:calc(100% + 8px);right:0;z-index:60;background:var(--card, #ffffff);color:var(--ink, #1d1d1b);border:1px solid var(--line, #cccccc);border-radius:12px;padding:6px;min-width:132px;box-shadow:0 6px 18px rgba(0,0,0,.35);font-family:Arial, \'Helvetica Neue\', sans-serif;font-size:14.5px">';
     Q.TEMI.forEach(function (t) {
       var attivo = t.id === Q.tema();
       h += '<div onclick="Q.scegliTema(\'' + t.id + '\')" title="' + Q.esc(t.nome) + '"' +
