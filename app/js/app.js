@@ -179,13 +179,14 @@ Q.renderTemi = function () {
     pallino(corrente, true) + "</button>";
   if (Q._menuTemi) {
     h += '<div onclick="Q.chiudiTemi()" style="position:fixed;inset:0;z-index:55"></div>';
-    h += '<div style="position:absolute;top:calc(100% + 8px);right:0;z-index:60;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:132px;box-shadow:0 6px 18px rgba(0,0,0,.35)">';
+    h += '<div style="position:absolute;top:calc(100% + 8px);right:0;z-index:60;background:var(--card, #ffffff);color:var(--ink, #1d1d1b);border:1px solid var(--line, #cccccc);border-radius:12px;padding:6px;min-width:132px;box-shadow:0 6px 18px rgba(0,0,0,.35)">';
     Q.TEMI.forEach(function (t) {
       var attivo = t.id === Q.tema();
       h += '<div onclick="Q.scegliTema(\'' + t.id + '\')" title="' + Q.esc(t.nome) + '"' +
-        ' style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:14.5px;white-space:nowrap;color:' +
-        (attivo ? "var(--accent)" : "var(--ink)") + ';background:' + (attivo ? "var(--bg-soft)" : "none") + '">' +
-        '<svg width="11" height="11" viewBox="0 0 11 11" style="flex:0 0 auto"><circle cx="5.5" cy="5.5" r="4.5" fill="' + t.colore + '"/></svg>' +
+        ' style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:14.5px;white-space:nowrap;color:var(--ink, #1d1d1b);' +
+        'font-weight:' + (attivo ? "700" : "400") + ';background:' + (attivo ? "var(--bg-soft, #ece5d5)" : "none") + '">' +
+        '<svg width="11" height="11" viewBox="0 0 11 11" style="flex:0 0 auto"><circle cx="5.5" cy="5.5" r="4.5" fill="' + t.colore + '"' +
+        (attivo ? ' stroke="#1d1d1b" stroke-width="1.4"' : "") + "/></svg>" +
         Q.esc(t.nome) + "</div>";
     });
     h += "</div>";
