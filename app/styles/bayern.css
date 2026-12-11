@@ -320,7 +320,7 @@ body.drag-over::after {
 .verb-custom input[type=text] { width: 190px; max-width: 60vw; box-sizing: border-box; font-size: 13.5px; }
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
 
-/* ---------- Bayern: Rauten ---------- */
+/* ---------- Bayern: rombi ---------- */
 header, nav {
   background: repeating-conic-gradient(from 45deg, #d8e6f8 0% 25%, #f6faff 0% 50%) 0 0 / 44px 44px;
 }

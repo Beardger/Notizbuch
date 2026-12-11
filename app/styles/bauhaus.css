@@ -322,7 +322,7 @@ body.drag-over::after {
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
 
 
-/* ---------- Bauhaus: Primärfarben, schwarze Linien, harte Formen ---------- */
+/* ---------- Bauhaus: colori primari, linee nere, forme dure ---------- */
 body { font-family: Futura, "Century Gothic", "URW Gothic", "Trebuchet MS", sans-serif; letter-spacing: .01em; }
 header h1, nav button, .card h3, .cat h4, .mode h3, .vtense h5, .verb-formi h5, .lessico-gruppo h4,
 .flashcard .front, .flashcard .back, .ex-q, .vocab-row .it { font-family: Futura, "Century Gothic", "URW Gothic", "Trebuchet MS", sans-serif; }

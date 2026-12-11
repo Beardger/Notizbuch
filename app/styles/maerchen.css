@@ -320,8 +320,8 @@ body.drag-over::after {
 .verb-custom input[type=text] { width: 190px; max-width: 60vw; box-sizing: border-box; font-size: 13.5px; }
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
 
-/* ---------- Maerchen: altes Buch ---------- */
-body { font-family: Georgia, "Times New Roman", serif; }
+/* ---------- Märchen: libro antico ---------- */
+body { font-family: Georgia, "Times New Roman", serif; font-size: 18px; }
 header { background: linear-gradient(180deg, #f4ecd8, #e9dcba); border-bottom: 3px double #b3944e; }
 header h1::after { content: "\2766"; color: #b3944e; font-size: 26px; }
 .card { position: relative; border: 1px solid #c3a96a; }
@@ -330,3 +330,7 @@ header h1::after { content: "\2766"; color: #b3944e; font-size: 26px; }
 .grammar-item { border-left: 4px double var(--accent); }
 .flashcard { border-color: #b3944e; }
 .vrow { border-bottom-style: dotted; }
+
+.roadmap-item .t { font-size: 17.5px; }
+.cat .roadmap-item .t { font-size: 14.5px; }
+.cat-sub { font-size: 13.5px; }

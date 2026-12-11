@@ -321,7 +321,7 @@ body.drag-over::after {
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
 
 
-/* ---------- Buche: Laub und Rinde ---------- */
+/* ---------- Buche: foglie e corteccia ---------- */
 header { position: relative; background: linear-gradient(180deg, #f2f4e3, #e2ead0); border-bottom: 1px solid #b6c694; }
 header h1::after { color: var(--verde); }
 header::after {
