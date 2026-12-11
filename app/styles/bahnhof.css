@@ -337,7 +337,7 @@ button.btn { border-radius: 6px; }
 .vrow { border-bottom: 1px solid #ccd1d7; }
 
 /* ---------- Bahnhof: Gleise, Zug, Rauch, Bahnsteigkante ---------- */
-header { position: relative; overflow: hidden; }
+header { position: relative; overflow-x: clip; overflow-y: visible; }
 
 /* Das Gleis unter dem Kopf: Schotter, Schwellen, zwei Schienen */
 header::after {
