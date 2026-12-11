@@ -1,20 +1,20 @@
 /* ============================================================
-   QUADERNO — tema: "VESPRO"
-   Vespro: il blu-viola del tramonto veneziano, accenti oro.
+   QUADERNO — tema: "HERBST"
+   Herbst: piu' cupo, foglie secche al tramonto.
    ============================================================ */
 :root {
   color-scheme: only light;
-  --bg: #f5ede2;
-  --bg-soft: #ece2d3;
-  --card: #faf4ea;
-  --ink: #33291e;
-  --muted: #8a7a64;
-  --line: #ddcfba;
-  --accent: #b35c2a;
-  --accent-ink: #fff6ec;
-  --verde: #7a8a4a;
-  --rosso: #b35c2a;
-  --blu: #6a7a8a;
+  --bg: #e2d3b8;
+  --bg-soft: #d6c5a3;
+  --card: #eadcbe;
+  --ink: #292013;
+  --muted: #6f5f45;
+  --line: #c2ac84;
+  --accent: #9c481a;
+  --accent-ink: #f9f0e0;
+  --verde: #66763a;
+  --rosso: #99381e;
+  --blu: #5a6a7a;
   --flag: linear-gradient(90deg, #1a1a1a, #dd0000, #ffce00);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -232,7 +232,8 @@ details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
 .verb-side { flex: 1 1 150px; max-width: 180px; }
 .verb-side .verb-chips { flex-direction: column; flex-wrap: nowrap; align-items: stretch; margin: 0; }
 .verb-side .verb-chips button { text-align: left; }
-.verb-cols { flex: 1 1 620px; min-width: 0; }
+.verb-main { flex: 1 1 620px; min-width: 0; }
+.verb-cols { flex: 1 1 100%; min-width: 0; }
 .verb-chips button { border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink); border-radius: 10px; padding: 5px 12px; font-size: 13.5px; cursor: pointer; }
 .verb-chips button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .verb-cols { display: flex; flex-wrap: wrap; gap: 26px; }

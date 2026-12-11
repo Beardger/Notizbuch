@@ -106,15 +106,15 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=4",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=4",         colore: "#7fa3c9" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=4",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=4",     colore: "#c9922f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=4",       colore: "#cf3a2b" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=4",       colore: "#4f8f96" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=4",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=4",        colore: "#b35c2a" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=4", colore: "#b8912a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=5",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=5",         colore: "#7fa3c9" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=5",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=5",     colore: "#c9922f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=5",       colore: "#cf3a2b" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=5",       colore: "#4f8f96" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=5",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=5",        colore: "#b35c2a" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=5", colore: "#b8912a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -195,9 +195,9 @@ Q.renderTemi = function () {
 };
 
 /* ---------- Hinweise: keine Popups, nur eine Klingel ---------- */
-Q.notifica = function (testo) {
+Q.notifica = function (testo, titel) {
   Q.stato.notifiche = Q.stato.notifiche || [];
-  Q.stato.notifiche.unshift({ t: String(testo), d: Q.oggi() });
+  Q.stato.notifiche.unshift({ t: String(testo), d: Q.oggi(), titel: titel || "" });
   if (Q.stato.notifiche.length > 10) Q.stato.notifiche.length = 10;
   Q.speichereZustand();
   Q.renderNotifiche();
@@ -241,15 +241,17 @@ Q.renderNotifiche = function () {
     '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
   var h = '<button title="Hinweise" aria-label="Hinweise" onclick="Q.toggleNotifiche()"' +
     ' style="background:none;border:none;padding:9px;margin:-9px;cursor:pointer;line-height:0;border-radius:10px;color:' +
-    (n ? "var(--accent)" : "var(--muted)") + '">' + klingel + "</button>";
+    (n ? "var(--accent)" : "var(--ink)") + '">' + klingel + "</button>";
   if (n) h += '<span style="font-size:11.5px;color:var(--accent);margin-left:3px">' + n + "</span>";
   if (aperto) {
     /* Ein Klick außerhalb des Panels schließt es: der unsichtbare
        Schleier darunter nimmt den Rest der Seite. */
     h += '<div onclick="Q.chiudiNotifiche()" style="position:fixed;inset:0;z-index:55"></div>';
-    var riga = function (testo, idx) {
+    var riga = function (testo, idx, titel) {
       return '<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:13.5px;line-height:1.5;color:var(--ink);border-bottom:1px solid var(--line)">' +
-        '<span style="flex:1">' + Q.esc(testo) + "</span>" +
+        '<span style="flex:1">' +
+        (titel ? '<b style="display:block;text-align:center;font-size:14.5px;letter-spacing:.02em;margin:2px 0 4px">' + Q.esc(titel) + "</b>" : "") +
+        '<span style="display:block;text-align:justify">' + Q.esc(testo) + "</span></span>" +
         (idx < 0 ? "" : '<button title="Entfernen" onclick="Q.togliNotifica(' + idx + ')"' +
           ' style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:5px 7px;margin:-4px -6px 0 0;border-radius:8px">✕</button>') +
         "</div>";
@@ -258,7 +260,7 @@ Q.renderNotifiche = function () {
     if ((Q.stato.lezioniDaBackup || 0) >= 5) {
       corpo += riga("Es sind " + Q.stato.lezioniDaBackup + " neue Lektionen seit dem letzten Backup: sichere es, wann du kannst.", -1);
     }
-    (Q.stato.notifiche || []).forEach(function (a, i) { corpo += riga(a.t, i); });
+    (Q.stato.notifiche || []).forEach(function (a, i) { corpo += riga(a.t, i, a.titel); });
     h += '<div style="position:absolute;top:calc(100% + 8px);right:0;z-index:60;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:250px;max-width:300px;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:left' +
       (inSchliessen ? ';animation:q-vergeht .14s ease-out forwards;pointer-events:none' : "") + '">' +
       (corpo || '<div style="font-size:13.5px;color:var(--muted);padding:4px 0">Alles in Ordnung.</div>') +

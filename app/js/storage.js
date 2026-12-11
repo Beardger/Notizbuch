@@ -151,9 +151,9 @@ Q.adottaTesto = function (testo, errCb) {
       var copia = JSON.parse(t);
       if (copia && typeof copia === "object" && ("carte" in copia)) {
         if (Q.importiereBackup(t)) { Q.assorbiLektionen(); esito.ripristinata = true; return esito; }
-        esito.errore = "ungültiges Backup";
+        esito.errore = "Das Backup ist ungültig.";
         if (errCb) errCb(esito.errore);
-        if (Q.notifica) Q.notifica("Import fehlgeschlagen: " + esito.errore);
+        if (Q.notifica) Q.notifica(esito.errore, "Import fehlgeschlagen");
         return esito;
       }
     } catch (e) { /* kein json: weiter mit dem Rest */ }
@@ -162,10 +162,10 @@ Q.adottaTesto = function (testo, errCb) {
     var l = Q.parseBlocco(t);
     delete l.problemi;
     if (Q.lezioneValida(l)) lez = [l];
-    else esito.errore = "der Block enthält keinen erkennbaren Abschnitt";
+    else esito.errore = "Der Block enthält keinen erkennbaren Abschnitt.";
   } else {
     lez = Q.estraiLezioni(t);
-    if (!lez.length) esito.errore = "Datei nicht erkannt: es braucht den Block des Tutors oder die von der App heruntergeladene .js-Datei, ohne Änderungen";
+    if (!lez.length) esito.errore = "Die Datei wurde nicht erkannt — sie muss der Block des Tutors oder die von der App heruntergeladene .js-Datei sein, ohne jede Änderung.";
   }
   if (!Q.stato.lezioniAdottate) Q.stato.lezioniAdottate = {};
   lez.forEach(function (l) {
@@ -178,7 +178,7 @@ Q.adottaTesto = function (testo, errCb) {
   });
   if (lez.length) { Q.speichereZustand(); Q.assorbiLektionen(); }
   else if (errCb) errCb(esito.errore);
-  if (esito.errore && Q.notifica) Q.notifica("Import fehlgeschlagen: " + esito.errore);
+  if (esito.errore && Q.notifica) Q.notifica(esito.errore, "Import fehlgeschlagen");
   return esito;
 };
 

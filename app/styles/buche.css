@@ -1,18 +1,18 @@
 /* ============================================================
-   QUADERNO — tema: "VESPRO"
-   Vespro: il blu-viola del tramonto veneziano, accenti oro.
+   QUADERNO — tema: "BUCHE"
+   Buche: carta verde bosco, foglie di faggio come ornamento.
    ============================================================ */
 :root {
   color-scheme: only light;
-  --bg: #f4efe4;
-  --bg-soft: #ece5d5;
-  --card: #faf6ec;
+  --bg: #eff1e0;
+  --bg-soft: #e4ebd1;
+  --card: #f7f9ec;
   --ink: #2c2a24;
-  --muted: #7d7565;
-  --line: #d8d0bc;
+  --muted: #75805f;
+  --line: #ccd7b2;
   --accent: #9c3b2e;
   --accent-ink: #f8f3e8;
-  --verde: #5f7d43;
+  --verde: #4e7a34;
   --rosso: #b04a3a;
   --blu: #4a6f8a;
   --flag: linear-gradient(90deg, #1a1a1a, #dd0000, #ffce00);
@@ -232,7 +232,8 @@ details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
 .verb-side { flex: 1 1 150px; max-width: 180px; }
 .verb-side .verb-chips { flex-direction: column; flex-wrap: nowrap; align-items: stretch; margin: 0; }
 .verb-side .verb-chips button { text-align: left; }
-.verb-cols { flex: 1 1 620px; min-width: 0; }
+.verb-main { flex: 1 1 620px; min-width: 0; }
+.verb-cols { flex: 1 1 100%; min-width: 0; }
 .verb-chips button { border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink); border-radius: 10px; padding: 5px 12px; font-size: 13.5px; cursor: pointer; }
 .verb-chips button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .verb-cols { display: flex; flex-wrap: wrap; gap: 26px; }
@@ -318,3 +319,25 @@ body.drag-over::after {
 .verb-custom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 14px; }
 .verb-custom input[type=text] { width: 190px; max-width: 60vw; box-sizing: border-box; font-size: 13.5px; }
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
+
+
+/* ---------- Buche: Laub und Rinde ---------- */
+header { position: relative; background: linear-gradient(180deg, #f2f4e3, #e2ead0); border-bottom: 1px solid #b6c694; }
+header h1::after { color: var(--verde); }
+header::after {
+  content: ""; display: block; height: 14px; margin-top: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M1 7C6 1 20 1 27 7 20 13 6 13 1 7Z' fill='%234e7a34'/%3E%3Cpath d='M1 7h26' stroke='%23355123' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center / auto 14px;
+  opacity: .85;
+}
+body {
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%234e7a34' fill-opacity='.07'%3E%3Cpath d='M1 7C6 1 20 1 27 7 20 13 6 13 1 7Z' transform='translate(34 36) rotate(24)'/%3E%3Cpath d='M1 7C6 1 20 1 27 7 20 13 6 13 1 7Z' transform='translate(140 128) rotate(-28) scale(1.4)'/%3E%3Cpath d='M1 7C6 1 20 1 27 7 20 13 6 13 1 7Z' transform='translate(84 196) rotate(75) scale(.9)'/%3E%3C/g%3E%3C/svg%3E") repeat;
+}
+.card h3::after {
+  content: ""; display: inline-block; width: 18px; height: 10px; margin-left: 10px; vertical-align: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M1 7C6 1 20 1 27 7 20 13 6 13 1 7Z' fill='%234e7a34'/%3E%3Cpath d='M1 7h26' stroke='%23355123' stroke-width='1'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: .8;
+}
+.grammar-item { border-left-color: var(--verde); }
+.session-lesson { border-left-color: var(--verde); }
+.lessico { border-bottom-color: var(--verde); }
+.vocab-row .it { color: #52652f; }

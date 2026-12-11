@@ -351,6 +351,7 @@ Q.viewVerbi = function () {
     '<div class="verb-layout">' +
     '<div class="verb-side"><div class="verb-chips">' + chips + "</div>" +
     '<p class="hint" style="font-size:11.5px;margin:8px 0 0">* stark oder unregelmäßig</p></div>' +
+    '<div class="verb-main">' +
     '<div class="verb-cols">' +
     '<div class="vcol">' +
       "<h4>Indikativ</h4>" +
@@ -360,11 +361,11 @@ Q.viewVerbi = function () {
       "</div>" +
     '<div class="vcol">' +
       "<h4>Konjunktiv</h4>" +
-      coppia(blocco("Konjunktiv II", v.t.konj2), blocco("Konjunktiv II, Vergangenheit", C.konj2Perf)) +
-      coppia(blocco("Konjunktiv I", v.t.KI), blocco("Konjunktiv I, Vergangenheit", C.kiPerf)) +
+      coppia(blocco("Konjunktiv II", v.t.konj2), blocco("Konjunktiv II Perfekt", C.konj2Perf)) +
+      coppia(blocco("Konjunktiv I", v.t.KI), blocco("Konjunktiv I Perfekt", C.kiPerf)) +
       "<h4>Imperativ</h4>" +
       (v.t.impr ? blocco("Gegenwart", v.t.impr, persImp) : '<p class="hint">Ohne Imperativ.</p>') +
-      "</div></div></div>" +
+      "</div></div>" +
     '<div class="verb-formi">' +
     "<div><h5>Infinitiv</h5>" +
       '<div class="vrow"><span class="vper">Gegenwart</span> <span class="vform">' + Q.esc(v.inf) + "</span></div>" +
@@ -374,6 +375,7 @@ Q.viewVerbi = function () {
       '<div class="vrow"><span class="vper">Partizip I</span> <span class="vform">' + Q.esc((v.pI || v.t.pI || "-").trim()) + "</span></div>" +
       '<div class="vrow"><span class="vper">Partizip II</span> <span class="vform">' + Q.esc(v.pp) + "</span></div></div>" +
     "</div>" +
+    "</div></div>" +
     (v.suMisura ? '<p class="hint">Nach den Regeln der schwachen Verben gebaut (Hilfsverb haben' +
       (v.rifl ? ", reflexives Verbum" : "") +
       '); die berühmten unregelmäßigen Partizipien werden erkannt (gesprochen, geschrieben, gefunden…). ' +

@@ -233,7 +233,8 @@ details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
 .verb-side { flex: 1 1 150px; max-width: 180px; }
 .verb-side .verb-chips { flex-direction: column; flex-wrap: nowrap; align-items: stretch; margin: 0; }
 .verb-side .verb-chips button { text-align: left; }
-.verb-cols { flex: 1 1 620px; min-width: 0; }
+.verb-main { flex: 1 1 620px; min-width: 0; }
+.verb-cols { flex: 1 1 100%; min-width: 0; }
 .verb-chips button { border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink); border-radius: 10px; padding: 5px 12px; font-size: 13.5px; cursor: pointer; }
 .verb-chips button.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .verb-cols { display: flex; flex-wrap: wrap; gap: 26px; }
