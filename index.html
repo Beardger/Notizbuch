@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notizbuch</title>
+<link rel="icon" type="image/svg+xml" href="app/icon.svg">
+<link rel="stylesheet" id="tema-css" href="app/styles/buche.css?v=2">
+<!-- Alternative Themen: ersetze die Zeile oben durch eine dieser
+<link rel="stylesheet" href="app/styles/tinte.css">
+<link rel="stylesheet" href="app/styles/preussen.css">
+<link rel="stylesheet" href="app/styles/bernstein.css">
+<link rel="stylesheet" href="app/styles/bauhaus.css">
+<link rel="stylesheet" href="app/styles/nordsee.css">
+<link rel="stylesheet" href="app/styles/wald.css">
+<link rel="stylesheet" href="app/styles/herbst.css">
+<link rel="stylesheet" href="app/styles/schwarzrotgold.css">
+-->
+</head>
+<body>
+<header>
+  <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px">
+    <span></span>
+    <h1>Notizbuch</h1>
+    <div style="display:flex;align-items:center;gap:14px;justify-content:flex-end">
+      <span id="notifiche" style="position:relative;display:flex;align-items:center"></span>
+      <span id="tema-scelta" style="display:flex;align-items:center;gap:5px"></span>
+    </div>
+  </div>
+</header>
+<nav id="nav" style="justify-content:center"></nav>
+<main id="app"><div class="empty">Wird geladen…</div></main>
+
+<script src="app/js/roadmap.js"></script>
+<script src="app/js/lessico.js"></script>
+<script src="app/js/parser.js"></script>
+<script src="app/js/srs.js"></script>
+<script src="app/js/storage.js"></script>
+<script src="app/js/verbi.js"></script>
+<script src="app/js/falsi.js"></script>
+<script src="app/js/app.js"></script>
+</body>
+</html>
