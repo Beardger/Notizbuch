@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=16",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=16",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=16",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=16",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=16",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=16",       colore: "#4f8f96" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=16",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=16",     colore: "#c9922f" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=16", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=16",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=16",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=16",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=16",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=16",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=16",        colore: "#c62f2a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=17",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=17",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=17",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=17",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=17",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=17",       colore: "#4f8f96" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=17",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=17",     colore: "#c9922f" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=17", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=17",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=17",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=17",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=17",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=17",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=17",        colore: "#c62f2a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -1843,9 +1843,8 @@ Q.initDrag = function () {
    Ein Wort schickt das Wiktionary: seine Schnittstelle ist offen
    und macht keine CORS-Probleme, eine schnelle Anfrage genügt.
    Das andere kommt aus einer lokalen Liste, jedes mit seiner
-   Adresse im Duden, wo man wirklich liest: kein Proxy, keine
-   Wartezeit. Antwortet das Wiktionary nicht, kommen beide aus
-   der lokalen Liste. */
+   Adresse im Wiktionary: kein Proxy, keine Wartezeit. Antwortet
+   das Wiktionary nicht, kommen beide aus der lokalen Liste. */
 Q._entdecken = null;
 
 Q.entdeckenEinVersuch = function (t) {
@@ -2054,7 +2053,8 @@ Q.entdeckenErklaeren = function (text, wort) {
 
 /* Die lokale Liste: das zweite Wort jedes Tages, und die Reserve,
    wenn das Wiktionary nicht antwortet. Jedes Wort verweist auf
-   seine Duden-Seite; hier nur die Adresse, keine Definitionen. */
+   seine Wiktionary-Seite; hier nur die Adresse, keine
+   Definitionen. */
 Q.ENTDECKEN_FALLBACK = ["Sehnsucht", "Fernweh", "Alltag", "Ehrgeiz", "Gelassenheit", "Torschlusspanik",
   "Zeitgefühl", "Heimweh", "Vorfreude", "Geduld", "Neugier", "Zweifel",
   "Entschlossenheit", "Wanderlust", "Geborgenheit", "Schmetterling", "Blumenkohl", "Kartoffel",
@@ -2066,19 +2066,19 @@ Q.entdeckenFallback = function () {
   for (var i = 0; i < g.length; i++) n = (n * 31 + g.charCodeAt(i)) % 100000;
   return [Q.ENTDECKEN_FALLBACK[n % Q.ENTDECKEN_FALLBACK.length],
           Q.ENTDECKEN_FALLBACK[(n + 7) % Q.ENTDECKEN_FALLBACK.length]].map(function (p) {
-    return { wort: p, url: "https://www.duden.de/rechtschreibung/" + encodeURIComponent(p),
-             quelle: "Duden (lokale Liste)" };
+    return { wort: p, url: "https://de.wiktionary.org/wiki/" + encodeURIComponent(p),
+             quelle: "Wiktionary (lokale Liste)" };
   });
 };
 
 Q.entdeckenCache = function () {
   try {
     var c = JSON.parse(localStorage.getItem("notizbuch-entdecken") || "null");
-    /* v 2: die Caches alter Versionen (auch mit dem heutigen
+    /* v 3: die Caches alter Versionen (auch mit dem heutigen
        Datum) gelten nicht mehr. Und die Reservecaches (Web aus)
        bleiben nicht: beim nächsten Start versucht man das Web
        wieder. */
-    if (c && c.v === 2 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
+    if (c && c.v === 3 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
   } catch (e) {}
   return null;
 };
@@ -2110,7 +2110,7 @@ Q.entdeckenLaden = function () {
     });
     var woerter = [p].concat(freie.slice(0, 2 - 1));
     Q._entdecken = null;
-    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 2, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
+    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 3, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
     if (Q.vista === "entdecken") Q.render();
     /* die volle Definition kommt einen Augenblick später und
        frischt die Karte auf; kommt sie nicht, bleibt das
@@ -2149,8 +2149,7 @@ Q.entdeckenKarte = function (woerter, fallback) {
     : "";
   return '<div class="card"><h3>Wörter von heute</h3>' +
     '<p class="sub scopri-sorgenti">' + Q.i("Wörter aus dem ") +
-    '<a href="https://de.wiktionary.org/wiki/Hauptseite" target="_blank" rel="noopener noreferrer">Wiktionary</a>' + Q.i(" und aus dem ") +
-    '<a href="https://www.duden.de/" target="_blank" rel="noopener noreferrer">Duden</a>.</p>' +
+    '<a href="https://de.wiktionary.org/wiki/Hauptseite" target="_blank" rel="noopener noreferrer">Wiktionary</a>.</p>' +
     '<div class="scopri-griglia">' + woerter.map(function (p) {
       return '<div class="scopri-parola"><span class="scopri-fonte">' + Q.esc(p.quelle) + "</span>" +
         '<div class="scopri-voce">' + Q.sprechknoten(p.wort, "Wort anhören") + '<a href="' + Q.esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + Q.esc(p.wort) + "</a></div>" +
