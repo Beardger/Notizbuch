@@ -3,6 +3,7 @@
    Vespro: il blu-viola del tramonto veneziano, accenti oro.
    ============================================================ */
 :root {
+  color-scheme: only light;
   --bg: #f5ede2;
   --bg-soft: #ece2d3;
   --card: #faf4ea;

@@ -135,6 +135,6 @@ Q.cardFalsi = function () {
     '<div class="grammar-item" style="margin:12px 0">' +
       '<div>' + Q.bandiera("de") + " <b>" + Q.esc(c.a) + '</b> <span style="color:var(--muted)">≠</span> ' +
       Q.bandiera(en ? "en" : "it") + " <b>" + Q.esc(c.b) + "</b></div>" +
-      '<div style="font-size:13.5px;color:var(--muted);margin-top:4px">' + Q.esc(c.nota) + "</div></div>" +
+      '<div style="font-size:13.5px;color:var(--muted, #6d6a63);margin-top:4px">' + Q.esc(c.nota) + "</div></div>" +
     "</div>";
 };
