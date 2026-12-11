@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=13",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=13",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=13",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=13",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=13",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=13",       colore: "#4f8f96" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=13",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=13",     colore: "#c9922f" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=13", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=13",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=13",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=13",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=13",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=13",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=13",        colore: "#c62f2a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=14",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=14",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=14",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=14",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=14",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=14",       colore: "#4f8f96" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=14",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=14",     colore: "#c9922f" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=14", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=14",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=14",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=14",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=14",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=14",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=14",        colore: "#c62f2a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -378,6 +378,12 @@ Q.ui = function () {
 Q.uiSalva = function () { try { localStorage.setItem("notizbuch-ui", JSON.stringify(Q._ui)); } catch (e) {} };
 Q.catAperta = function (id) { var v = Q.ui().cat[id]; return v === undefined ? true : v; };
 Q.toggleCat = function (id) { Q.ui().cat[id] = !Q.catAperta(id); Q.uiSalva(); Q.render(); };
+/* Der gewählte Tab des Lernpfads: ohne Wahl die erste Themenwelt. */
+Q.pfadTab = function () {
+  var t = Q.ui().pfadTab;
+  return Q.CATEGORIE.some(function (c) { return c.id === t; }) ? t : (Q.CATEGORIE[0] || {}).id;
+};
+Q.waehlePfadTab = function (id) { Q.ui().pfadTab = id; Q.uiSalva(); Q.render(); };
 Q.toggleApri = function (chiave) {
   Q.ui().aperta = (Q.ui().aperta === chiave) ? "" : chiave;
   Q.uiSalva(); Q.render();
@@ -564,8 +570,8 @@ Q.viewPfad = function () {
 
   html += '<div class="card"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Der Lernpfad</h3>' +
     Q.schwierigkeitsKnopf() + "</div>" +
-    (Q.LEZIONI.length ? "" : '<p class="hint">' + Q.i("Die hinzugefügten Lektionen erscheinen unten unter ihren Themen.") + "</p>") +
-    '<div class="cat-grid">';
+    (Q.LEZIONI.length ? "" : '<p class="hint">' + Q.i("Die hinzugefügten Lektionen erscheinen unten unter ihren Themen.") + "</p>");
+
   var renderThemen = function (liste) {
     var h = "";
     liste.forEach(function (r, i) {
@@ -608,35 +614,46 @@ Q.viewPfad = function () {
     return h;
   };
 
+  /* Der Pfad ist jetzt ein Tab-Buch: eine Themenwelt pro Tab,
+     groß lesbar, die Wahl bleibt gespeichert. */
+  html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px" role="tablist">';
   Q.CATEGORIE.forEach(function (cat) {
-    var themen = Q.PERCORSO.filter(function (r) { return r.cat === cat.id; });
-    var aperta = Q.catAperta(cat.id);
-    var espandi = "";
-    if (cat.id === "grammatik" && Q.GRUPPI_GRAMM) {
-      espandi = '<button class="btn' + (Q.tuttiGruppiAperti() ? "" : " ghost") + '" style="font-size:12.5px;padding:5px 12px;margin:0 0 0 12px" onclick="event.stopPropagation(); Q.espandiGruppi()">Alles aufklappen</button>';
-    }
-    html += '<div class="cat">' +
-      '<h4 class="cat-h" onclick="Q.toggleCat(\'' + cat.id + '\')"><span class="cat-ico">' + (cat.icona || "") + "</span>" + Q.esc(cat.titolo) +
-      '<span class="cat-n">' + themen.length + "</span>" + espandi +
-      '<span class="cat-fre">' + (aperta ? "▾" : "▸") + "</span></h4>" +
-      '<p class="cat-sub">' + Q.esc(cat.sotto) + "</p>";
-    if (aperta) {
-      if (cat.id === "grammatik" && Q.GRUPPI_GRAMM) {
-        Q.GRUPPI_GRAMM.forEach(function (g) {
-          var drin = themen.filter(function (r) { return r.gruppo === g.id; });
-          if (!drin.length) return;
-          var gAp = Q.gruppoAperto(g.id);
-          html += '<h5 class="grp-h" onclick="Q.toggleGruppo(\'' + g.id + '\')">' + Q.esc(g.titolo) +
-            '<span class="cat-n">' + drin.length + '</span><span class="cat-fre">' + (gAp ? "▾" : "▸") + "</span></h5>";
-          if (gAp) html += renderThemen(drin);
-        });
-      } else {
-        html += renderThemen(themen);
-      }
-    }
-    html += "</div>";
+    var aktiv = cat.id === Q.pfadTab();
+    var n = Q.PERCORSO.filter(function (r) { return r.cat === cat.id; }).length;
+    html += '<button type="button" role="tab" aria-selected="' + aktiv + '" onclick="Q.waehlePfadTab(\'' + cat.id + '\')"' +
+      ' style="display:flex;align-items:center;gap:9px;font-family:inherit;font-weight:600;font-size:16.5px;padding:11px 18px;cursor:pointer;border-radius:12px;' +
+      'border:1.5px solid ' + (aktiv ? "var(--accent)" : "var(--line)") + ";" +
+      'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
+      'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' +
+      '<span style="display:inline-flex;width:20px;height:20px">' + (cat.icona || "") + "</span>" + Q.esc(cat.titolo) +
+      '<span style="font-size:11.5px;font-weight:400;padding:1px 8px;border-radius:999px;' +
+      'background:' + (aktiv ? "var(--accent-ink)" : "var(--line)") + ";color:" + (aktiv ? "var(--accent)" : "var(--ink)") + ';">' + n + "</span></button>";
   });
-  return html + "</div></div>";
+  html += "</div>";
+
+  var cat = Q.CATEGORIE.filter(function (c) { return c.id === Q.pfadTab(); })[0] || Q.CATEGORIE[0];
+  var themen = Q.PERCORSO.filter(function (r) { return r.cat === cat.id; });
+  var espandi = "";
+  if (cat.id === "grammatik" && Q.GRUPPI_GRAMM) {
+    espandi = '<button class="btn' + (Q.tuttiGruppiAperti() ? "" : " ghost") + '" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.espandiGruppi()">Alles aufklappen</button>';
+  }
+  html += '<div class="cat" style="flex:none;min-width:0">' +
+    '<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px">' +
+    '<p class="cat-sub" style="margin:0;flex:1 1 320px">' + Q.esc(cat.sotto) + "</p>" + espandi + "</div>";
+  if (cat.id === "grammatik" && Q.GRUPPI_GRAMM) {
+    Q.GRUPPI_GRAMM.forEach(function (g) {
+      var drin = themen.filter(function (r) { return r.gruppo === g.id; });
+      if (!drin.length) return;
+      var gAp = Q.gruppoAperto(g.id);
+      html += '<h5 class="grp-h" onclick="Q.toggleGruppo(\'' + g.id + '\')">' + Q.esc(g.titolo) +
+        '<span class="cat-n">' + drin.length + '</span><span class="cat-fre">' + (gAp ? "▾" : "▸") + "</span></h5>";
+      if (gAp) html += renderThemen(drin);
+    });
+  } else {
+    html += renderThemen(themen);
+  }
+  html += "</div>";
+  return html + "</div>";
 };
 
 /* Die Lektion in einer Seite ganz für sich: sauber, zum Lesen oder
