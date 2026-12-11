@@ -106,15 +106,18 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=5",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=5",         colore: "#7fa3c9" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=5",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=5",     colore: "#c9922f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=5",       colore: "#cf3a2b" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=5",       colore: "#4f8f96" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=5",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=5",        colore: "#b35c2a" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=5", colore: "#b8912a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=6",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=6",         colore: "#7fa3c9" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=6",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=6",     colore: "#c9922f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=6",       colore: "#cf3a2b" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=6",       colore: "#4f8f96" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=6",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=6",        colore: "#b35c2a" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=6", colore: "#b8912a" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=6",      colore: "#1f5bb5" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=6",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=6",       colore: "#7c2430" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
