@@ -319,3 +319,22 @@ body.drag-over::after {
 .verb-custom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 14px; }
 .verb-custom input[type=text] { width: 190px; max-width: 60vw; box-sizing: border-box; font-size: 13.5px; }
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
+
+/* ---------- Tinte: Kleckse. Große Lachen im Hintergrund, ein
+   Klacks an der Oberkante jeder Karte, als haette die Feder
+   neben dem Heft getropft. ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 12C74 10 88 20 92 34 96 46 108 52 104 66 100 80 84 82 74 92 64 102 48 110 36 100 26 92 30 76 22 66 14 56 10 42 20 32 30 22 46 14 60 12Z' fill='%237fa3c9'/%3E%3Ccircle cx='98' cy='24' r='5' fill='%237fa3c9'/%3E%3Ccircle cx='14' cy='96' r='3.4' fill='%237fa3c9'/%3E%3C/svg%3E") no-repeat -70px -50px / 280px 280px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M62 14C80 8 100 22 102 40 104 56 92 62 90 76 88 92 72 104 56 98 42 92 44 78 32 70 20 62 12 48 22 36 32 24 48 18 62 14Z' fill='%237fa3c9'/%3E%3Ccircle cx='14' cy='22' r='4' fill='%237fa3c9'/%3E%3C/svg%3E") no-repeat right -30px top 16% / 200px 200px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 12C74 10 88 20 92 34 96 46 108 52 104 66 100 80 84 82 74 92 64 102 48 110 36 100 26 92 30 76 22 66 14 56 10 42 20 32 30 22 46 14 60 12Z' fill='%237fa3c9'/%3E%3Ccircle cx='104' cy='100' r='4.6' fill='%237fa3c9'/%3E%3C/svg%3E") no-repeat left 10% bottom -60px / 340px 340px;
+  opacity: .08;
+}
+
+.card { position: relative; }
+.card::after {
+  content: ""; position: absolute; top: -16px; right: 20px; width: 62px; height: 62px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M62 14C80 8 100 22 102 40 104 56 92 62 90 76 88 92 72 104 56 98 42 92 44 78 32 70 20 62 12 48 22 36 32 24 48 18 62 14Z' fill='%237fa3c9'/%3E%3Ccircle cx='14' cy='22' r='4' fill='%237fa3c9'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: .1; pointer-events: none;
+}

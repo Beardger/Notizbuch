@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=10",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=10",         colore: "#7fa3c9" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=10",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=10",     colore: "#c9922f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=10",       colore: "#cf3a2b" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=10",       colore: "#4f8f96" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=10",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=10",        colore: "#b35c2a" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=10", colore: "#b8912a" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=10",      colore: "#1f5bb5" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=10",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=10",       colore: "#7c2430" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=10",    colore: "#d9a441" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=10",     colore: "#6f4a2f" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=10",        colore: "#c62f2a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=11",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=11",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=11",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=11",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=11",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=11",       colore: "#4f8f96" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=11",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=11",     colore: "#c9922f" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=11", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=11",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=11",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=11",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=11",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=11",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=11",        colore: "#c62f2a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -131,6 +131,7 @@ Q.applicaTema = function (id) {
   var link = document.getElementById("tema-css");
   if (link) link.setAttribute("href", t.file);
   Q.schnee();
+  Q.laub();
 };
 
 /* ---------- Schneefall: nur im Weihnachtsthema. Die Flocken sind
@@ -163,6 +164,41 @@ Q.schnee = function () {
     Q._schneeStil = true;
     var st = document.createElement("style");
     st.textContent = "@keyframes q-schnee { 0% { transform: translate3d(0, -12px, 0) } 50% { transform: translate3d(26px, 55vh, 0) } 100% { transform: translate3d(-14px, 110vh, 0) } }";
+    document.head.appendChild(st);
+  }
+};
+
+/* ---------- Laubfall: nur im Herbstthema. Gleiches Prinzip wie der
+   Schneefall: einmal gewürfelte Blätter, Fall und Drehung trägt
+   allein die Grafikkarte (transform-only), und bei reduced-motion
+   bleibt der Himmel still. ---------- */
+Q.laub = function () {
+  var alt = document.getElementById("laub");
+  var gewuenscht = false;
+  try { gewuenscht = Q.tema() === "herbst" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { gewuenscht = Q.tema() === "herbst"; }
+  if (!gewuenscht) { if (alt) alt.remove(); return; }
+  if (alt || !document.body) return;
+  var w = document.createElement("div");
+  w.id = "laub";
+  w.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden";
+  var farben = ["#b35c2a", "#9c481a", "#c98a2e", "#8a6a1e", "#a04a20"];
+  for (var i = 0; i < 16; i++) {
+    var f = document.createElement("span");
+    var g = (7 + Math.random() * 7).toFixed(1);
+    f.style.cssText = "position:absolute;top:-16px;width:" + g + "px;height:" + g + "px;" +
+      "background:" + farben[i % farben.length] + ";" +
+      "border-radius:72% 0 72% 0;" +
+      "left:" + (Math.random() * 100).toFixed(2) + "%;" +
+      "opacity:" + (0.5 + Math.random() * 0.4).toFixed(2) + ";" +
+      "animation:q-laub " + (11 + Math.random() * 10).toFixed(1) + "s linear " + (-Math.random() * 20).toFixed(1) + "s infinite;" +
+      "will-change:transform";
+    w.appendChild(f);
+  }
+  document.body.appendChild(w);
+  if (!Q._laubStil) {
+    Q._laubStil = true;
+    var st = document.createElement("style");
+    st.textContent = "@keyframes q-laub { 0% { transform: translate3d(0, -16px, 0) rotate(0deg) } 50% { transform: translate3d(-38px, 55vh, 0) rotate(210deg) } 100% { transform: translate3d(24px, 110vh, 0) rotate(440deg) } }";
     document.head.appendChild(st);
   }
 };
@@ -454,8 +490,20 @@ Q.quotaRaggiunta = function (chiave) {
 /* Lektion und Thema tragen oft denselben Titel, und zweimal in
    Folge in derselben Zeile wiegt. */
 Q.stessoTitolo = function (a, b) {
-  var n = function (t) { return String(t || "").toLowerCase().replace(/[^a-zäöüßà-ú0-9]/g, ""); };
-  return n(a) === n(b);
+  var tok = function (t) { return String(t || "").toLowerCase().split(/[^a-zäöüßà-ú0-9]+/).filter(Boolean); };
+  var x = tok(a), y = tok(b);
+  if (!x.length || !y.length) return false;
+  if (x.join(" ") === y.join(" ")) return true;
+  /* Fast gleich: ein Titel, der den anderen fast ganz abdeckt
+     („… es, man, dies und das“ neben „… es, man, dies und das Verweisen“),
+     liest sich als Wiederholung und braucht keine zweite Zeile. */
+  var klein = x.length < y.length ? x : y, gross = x.length < y.length ? y : x;
+  var treffer = 0, reste = gross.slice();
+  klein.forEach(function (w) {
+    var i = reste.indexOf(w);
+    if (i >= 0) { treffer++; reste.splice(i, 1); }
+  });
+  return treffer / Math.max(x.length, y.length) >= 0.8;
 };
 
 /* Die echten Lektionen des Themas, in Ankunftsreihenfolge: keine

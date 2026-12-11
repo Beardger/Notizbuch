@@ -319,3 +319,23 @@ body.drag-over::after {
 .verb-custom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 14px; }
 .verb-custom input[type=text] { width: 190px; max-width: 60vw; box-sizing: border-box; font-size: 13.5px; }
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
+
+/* ---------- Bernstein: Glas. Warme Schollen leuchten hinter den
+   Karten, die Karten selbst sind geblaeste Glasplatten, mit
+   Lichtkante oben und tiefem Schatten darunter. ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background:
+    radial-gradient(560px 420px at 12% 8%, rgba(217, 164, 65, .32), transparent 70%),
+    radial-gradient(640px 480px at 88% 22%, rgba(150, 92, 30, .28), transparent 70%),
+    radial-gradient(520px 520px at 20% 85%, rgba(63, 122, 106, .20), transparent 70%),
+    radial-gradient(700px 460px at 80% 92%, rgba(217, 120, 50, .16), transparent 70%);
+}
+
+.card, .mode {
+  background: rgba(58, 45, 22, .42);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid rgba(233, 200, 130, .30);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 226, 160, .16);
+}

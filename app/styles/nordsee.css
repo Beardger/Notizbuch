@@ -319,3 +319,48 @@ body.drag-over::after {
 .verb-custom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 14px; }
 .verb-custom input[type=text] { width: 190px; max-width: 60vw; box-sizing: border-box; font-size: 13.5px; }
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
+
+/* ---------- Nordsee: Wellen und Gezeiten. Zwei Wellenbaender
+   unter dem Kopf laufen gegeneinander, jede Karte traegt eine
+   leise Wasserlinie, die Uebungsgruppen und Lernkarten liegen
+   zwischen Wellen. ---------- */
+header { position: relative; }
+header::after {
+  content: ""; display: block; height: 12px; margin-top: 12px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12' viewBox='0 0 60 12'%3E%3Cpath d='M0 6Q7.5 0 15 6T30 6T45 6T60 6' fill='none' stroke='%23d8b25f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 60px 12px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='12' viewBox='0 0 60 12'%3E%3Cpath d='M0 6Q7.5 0 15 6T30 6T45 6T60 6' fill='none' stroke='%234f8f96' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 60px 12px;
+  animation: q-gezeiten 14s linear infinite;
+}
+@keyframes q-gezeiten { to { background-position: 120px 0, -120px 0; } }
+
+.card { position: relative; }
+.card::after {
+  content: ""; position: absolute; left: 22px; right: 22px; bottom: 8px; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 5Q7.5 0 15 5T30 5T45 5T60 5' fill='none' stroke='%234f8f96' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 60px 10px;
+  opacity: .32; pointer-events: none;
+}
+
+.flashcard { position: relative; overflow: hidden; }
+.flashcard::before, .flashcard::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 13px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='13' viewBox='0 0 60 13'%3E%3Cpath d='M0 6.5Q7.5 1 15 6.5T30 6.5T45 6.5T60 6.5' fill='none' stroke='%23d8b25f' stroke-width='1.8' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") repeat-x left center / 60px 13px;
+  opacity: .5; pointer-events: none;
+}
+.flashcard::before { top: 0; }
+.flashcard::after { bottom: 0; }
+
+.choices::before {
+  content: ""; display: block; height: 9px; margin-bottom: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='9' viewBox='0 0 46 9'%3E%3Cpath d='M0 4.5Q5.75 0 11.5 4.5T23 4.5T34.5 4.5T46 4.5' fill='none' stroke='%234f8f96' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 46px 9px;
+  opacity: .45;
+}
+
+body {
+  background-image:
+    radial-gradient(1100px 480px at 50% 118%, rgba(216, 178, 95, .10), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='46' viewBox='0 0 140 46'%3E%3Cpath d='M0 12Q17.5 4 35 12T70 12T105 12T140 12' fill='none' stroke='%234f8f96' stroke-width='1.4' stroke-linecap='round' opacity='.09'/%3E%3Cpath d='M0 32Q17.5 24 35 32T70 32T105 32T140 32' fill='none' stroke='%23d8b25f' stroke-width='1.2' stroke-linecap='round' opacity='.06'/%3E%3C/svg%3E");
+  background-size: auto, 140px 46px;
+  background-repeat: no-repeat, repeat;
+  background-position: left bottom, 0 0;
+}
