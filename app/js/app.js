@@ -106,24 +106,42 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=18",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=18",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=18",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=18",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=18",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=18",       colore: "#4f8f96" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=18",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=18",     colore: "#c9922f" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=18", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=18",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=18",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=18",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=18",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=18",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=18",        colore: "#c62f2a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=19",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=19",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=19",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=19",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=19",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=19",       colore: "#4f8f96" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=19",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=19",     colore: "#c9922f" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=19", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=19",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=19",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=19",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=19",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=19",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=19",        colore: "#c62f2a" }
 ];
+/* ---------- Weihnachten: kein normales Thema, sondern eines,
+   das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
+   steht es in der Themenwahl, wer es zuletzt hatte, behält es
+   nicht über die Zeit hinaus. */
+Q.weihnachtenZeit = function () {
+  try {
+    var d = new Date(), m = d.getMonth(), t = d.getDate();
+    return (m === 11 && t >= 10) || (m === 0 && t <= 10);
+  } catch (e) { return false; }
+};
+Q.weihnachtenSaison = function () {
+  try { var d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); }
+  catch (e) { return 0; }
+};
 Q.tema = function () {
-  try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
+  try {
+    var t = localStorage.getItem("notizbuch-tema") || "buche";
+    if (t === "weihnachten" && !Q.weihnachtenZeit()) return "buche";
+    return t;
+  } catch (e) { return "buche"; }
 };
 Q.applicaTema = function (id) {
   var t = Q.TEMI[0];
@@ -244,7 +262,8 @@ Q.toggleMenuTemi = function () {
 Q.renderTemi = function () {
   var el = document.getElementById("tema-scelta");
   if (!el) return;
-  var corrente = Q.TEMI.filter(function (t) { return t.id === Q.tema(); })[0] || Q.TEMI[0];
+  var wahl = Q.TEMI.filter(function (t) { return t.id !== "weihnachten" || Q.weihnachtenZeit(); });
+  var corrente = wahl.filter(function (t) { return t.id === Q.tema(); })[0] || wahl[0];
   var pallino = function (t, attivo) {
     return '<svg width="15" height="15" viewBox="0 0 15 15">' +
       '<circle cx="7.5" cy="7.5" r="5" fill="' + t.colore + '" stroke="' + (attivo ? "currentColor" : "transparent") + '" stroke-width="1.6"/>' +
@@ -258,6 +277,7 @@ Q.renderTemi = function () {
     h += '<div onclick="Q.chiudiTemi()" style="position:fixed;inset:0;z-index:55"></div>';
     h += '<div style="position:absolute;top:calc(100% + 8px);right:0;z-index:60;background:var(--card, #ffffff);color:var(--ink, #1d1d1b);border:1px solid var(--line, #cccccc);border-radius:12px;padding:6px;min-width:132px;box-shadow:0 6px 18px rgba(0,0,0,.35);font-family:Arial, \'Helvetica Neue\', sans-serif;font-size:14.5px">';
     Q.TEMI.forEach(function (t) {
+      if (t.id === "weihnachten" && !Q.weihnachtenZeit()) return;
       var attivo = t.id === Q.tema();
       h += '<div onclick="Q.scegliTema(\'' + t.id + '\')" title="' + Q.esc(t.nome) + '"' +
         ' style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:14.5px;white-space:nowrap;color:var(' + (attivo ? "--accent" : "--ink") + ', #1d1d1b);' +
@@ -317,7 +337,11 @@ Q.renderNotifiche = function () {
   var el = document.getElementById("notifiche");
   if (!el) return;
   var backupZeigt = (Q.stato.lezioniDaBackup || 0) >= 5 && (Q.stato.lezioniDaBackup || 0) > (Q.stato.backupHinweisGezeigt || 0);
-  var n = (Q.stato.notifiche || []).length + (backupZeigt ? 1 : 0);
+  /* die Einladung kommt einmal pro Weihnachtszeit, bis man sie
+     wegwünscht oder das Thema annimmt */
+  var weihnachtenEinl = Q.weihnachtenZeit() && Q.tema() !== "weihnachten" &&
+    (Q.stato.weihnachtenEinladung || 0) !== Q.weihnachtenSaison();
+  var n = (Q.stato.notifiche || []).length + (backupZeigt ? 1 : 0) + (weihnachtenEinl ? 1 : 0);
   var aperto = Q._menuNotifiche !== false;
   var inSchliessen = Q._menuNotifiche === "schliessen";
   var klingel = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
@@ -345,6 +369,16 @@ Q.renderNotifiche = function () {
     if (backupZeigt) {
       corpo += riga("Es sind " + Q.stato.lezioniDaBackup + " neue Lektionen seit dem letzten Backup: sichere es, wann du kannst.", -1, "", "Q.togliBackupHinweis()");
     }
+    if (weihnachtenEinl) {
+      corpo += '<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:13.5px;line-height:1.5;color:var(--ink);border-bottom:1px solid var(--line)">' +
+        '<span style="flex:1">' +
+        '<b style="display:block;text-align:center;font-size:14.5px;letter-spacing:.02em;margin:2px 0 4px">Weihnachtszeit</b>' +
+        '<span style="display:block;text-align:justify">Vom 10. Dezember bis zum 10. Januar wartet das Thema Weihnachten mit Lichtern, Schnee und einem Wald voller Tannen. Probiere es an, wenn du magst.</span>' +
+        '<button class="btn ghost" style="font-size:12.5px;padding:4px 12px;margin:6px 0 0" onclick="Q.chiudiNotifiche(); Q.scegliTema(\'weihnachten\')">Anprobieren</button></span>' +
+        '<button title="Ausblenden, bis zur nächsten Weihnachtszeit" onclick="Q.togliWeihnachtenEinladung()"' +
+        ' style="background:none;border:none;color:var(--rosso);cursor:pointer;font-size:15px;line-height:1;padding:5px 7px;margin:-4px -6px 0 0;border-radius:8px">✕</button>' +
+        "</div>";
+    }
     (Q.stato.notifiche || []).forEach(function (a, i) { corpo += riga(a.t, i, a.titel); });
     h += '<div style="position:absolute;top:calc(100% + 8px);right:0;z-index:60;background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:250px;max-width:300px;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:left' +
       (inSchliessen ? ';animation:q-vergeht .14s ease-out forwards;pointer-events:none' : "") + '">' +
@@ -358,6 +392,13 @@ Q.renderNotifiche = function () {
    weg, bis wieder neue Lektionen dazugekommen sind. */
 Q.togliBackupHinweis = function () {
   Q.stato.backupHinweisGezeigt = Q.stato.lezioniDaBackup || 0;
+  Q.speichereZustand();
+  Q.render();
+};
+
+/* die Weihnachtseinladung schweigt bis zur nächsten Saison */
+Q.togliWeihnachtenEinladung = function () {
+  Q.stato.weihnachtenEinladung = Q.weihnachtenSaison();
   Q.speichereZustand();
   Q.render();
 };
@@ -617,11 +658,6 @@ Q.viewPfad = function () {
         ' cliccabile" data-tip="Lektionen darunter öffnen" onclick="Q.toggleApri(\'' + Q.esc(r.chiave) + '\')' : "") + '">' +
         num + fre + "</div>" +
         '<div class="t"><b class="lezione-link" data-tip="Diese Lektion mit dem Tutor machen" onclick="Q.kopiereLektion(\'' + Q.esc(r.chiave) + '\', this)">' + Q.esc(r.titolo) + "</b>" + meta + "</div>" + badge + "</div>";
-      if (ls.length && Q.ui().aperta === r.chiave) {
-        h += '<div style="padding:8px 0 8px 42px">';
-        ls.forEach(function (x, ord) { h += Q.lektionKoerper(x, r.chiave, ls.length > 1, ord); });
-        h += "</div>";
-      }
     });
     return h;
   };
@@ -649,7 +685,7 @@ Q.viewPfad = function () {
   if (cat.id === "grammatik" && Q.GRUPPI_GRAMM) {
     espandi = '<button class="btn' + (Q.tuttiGruppiAperti() ? "" : " ghost") + '" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.espandiGruppi()">Alles aufklappen</button>';
   }
-  html += '<div class="cat" style="flex:none;min-width:0">' +
+  var linke = '<div class="cat" style="flex:1 1 330px;min-width:280px">' +
     '<div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px">' +
     '<p class="cat-sub" style="margin:0;flex:1 1 320px">' + Q.esc(cat.sotto) + "</p>" + espandi + "</div>";
   if (cat.id === "grammatik" && Q.GRUPPI_GRAMM) {
@@ -657,14 +693,32 @@ Q.viewPfad = function () {
       var drin = themen.filter(function (r) { return r.gruppo === g.id; });
       if (!drin.length) return;
       var gAp = Q.gruppoAperto(g.id);
-      html += '<h5 class="grp-h" onclick="Q.toggleGruppo(\'' + g.id + '\')">' + Q.esc(g.titolo) +
+      linke += '<h5 class="grp-h" onclick="Q.toggleGruppo(\'' + g.id + '\')">' + Q.esc(g.titolo) +
         '<span class="cat-n">' + drin.length + '</span><span class="cat-fre">' + (gAp ? "▾" : "▸") + "</span></h5>";
-      if (gAp) html += renderThemen(drin);
+      if (gAp) linke += renderThemen(drin);
     });
   } else {
-    html += renderThemen(themen);
+    linke += renderThemen(themen);
   }
-  html += "</div>";
+  linke += "</div>";
+
+  /* Rechts der Inhalt der gewählten Lektion, erst wenn man links
+     geklickt hat; auf schmalen Bildschirmen rutscht die Spalte
+     unter die Liste. */
+  var gewaehlt = null;
+  themen.forEach(function (r) { if (r.chiave === Q.ui().aperta) gewaehlt = r; });
+  var rechte = "";
+  if (gewaehlt) {
+    var ls = Q.lezioniDiArgomento(gewaehlt.chiave);
+    rechte = '<h4 style="margin:0 0 4px;font-family:Georgia,serif;font-size:19px">' + Q.esc(gewaehlt.titolo) + "</h4>";
+    ls.forEach(function (x, ord) { rechte += Q.lektionKoerper(x, gewaehlt.chiave, ls.length > 1, ord); });
+    if (!ls.length) rechte += '<p class="hint" style="margin:6px 0 0">Für dieses Thema ist noch keine Lektion importiert.</p>';
+  } else {
+    rechte = '<p class="hint" style="margin:0">' + Q.i("Klicke links auf eine Lektion, um ihren Inhalt hier zu sehen.") + "</p>";
+  }
+
+  html += '<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">' + linke +
+    '<div class="cat" style="flex:1.4 1 360px;min-width:280px">' + rechte + "</div></div>";
   return html + "</div>";
 };
 
