@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=8",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=8",         colore: "#7fa3c9" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=8",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=8",     colore: "#c9922f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=8",       colore: "#cf3a2b" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=8",       colore: "#4f8f96" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=8",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=8",        colore: "#b35c2a" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=8", colore: "#b8912a" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=8",      colore: "#1f5bb5" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=8",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=8",       colore: "#7c2430" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=8",    colore: "#d9a441" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=8",     colore: "#6f4a2f" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=8",        colore: "#c62f2a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=9",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=9",         colore: "#7fa3c9" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=9",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=9",     colore: "#c9922f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=9",       colore: "#cf3a2b" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=9",       colore: "#4f8f96" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=9",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=9",        colore: "#b35c2a" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=9", colore: "#b8912a" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=9",      colore: "#1f5bb5" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=9",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=9",       colore: "#7c2430" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=9",    colore: "#d9a441" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=9",     colore: "#6f4a2f" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=9",        colore: "#c62f2a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -149,10 +149,11 @@ Q.schnee = function () {
   for (var i = 0; i < 34; i++) {
     var f = document.createElement("span");
     var groesse = (2 + Math.random() * 3).toFixed(1);
-    f.style.cssText = "position:absolute;top:-10px;border-radius:50%;background:rgba(244,246,251,.9);" +
+    f.style.cssText = "position:absolute;top:-10px;border-radius:50%;background:#ffffff;" +
       "width:" + groesse + "px;height:" + groesse + "px;" +
+      "box-shadow:0 0 4px rgba(255,255,255,.55);" +
       "left:" + (Math.random() * 100).toFixed(2) + "%;" +
-      "opacity:" + (0.3 + Math.random() * 0.5).toFixed(2) + ";" +
+      "opacity:" + (0.45 + Math.random() * 0.45).toFixed(2) + ";" +
       "animation:q-schnee " + (9 + Math.random() * 9).toFixed(1) + "s linear " + (-Math.random() * 18).toFixed(1) + "s infinite;" +
       "will-change:transform";
     w.appendChild(f);
@@ -285,8 +286,7 @@ Q.renderNotifiche = function () {
   var klingel = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
   var h = '<button title="Hinweise" aria-label="Hinweise" onclick="Q.toggleNotifiche()"' +
-    ' style="background:var(--bg-soft);border:1px solid var(--line);padding:8px;margin:-2px 0;cursor:pointer;line-height:0;border-radius:50%;color:' +
-    (n ? "var(--accent)" : "var(--ink)") + '">' + klingel + "</button>";
+    ' style="background:' + (n ? "var(--accent)" : "var(--ink)") + ';color:' + (n ? "var(--accent-ink)" : "var(--bg)") + ';border:1px solid var(--line);padding:8px;margin:-2px 0;cursor:pointer;line-height:0;border-radius:50%">' + klingel + "</button>";
   if (n) h += '<span style="font-size:11.5px;color:var(--accent);margin-left:3px">' + n + "</span>";
   if (aperto) {
     /* Ein Klick außerhalb des Panels schließt es: der unsichtbare
