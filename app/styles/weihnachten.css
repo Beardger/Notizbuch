@@ -361,16 +361,16 @@ footer { position: relative; }
 footer::before {
   content: ""; display: block; height: 9px; margin-bottom: 8px;
   background: var(--lichter-kette) repeat-x left center / 150px 9px;
-  opacity: .75;
+  opacity: .55;
 }
 .mode, .cat { position: relative; }
 .mode::before {
   content: ""; position: absolute; top: 7px; left: 12px; right: 12px; height: 9px;
   background: var(--lichter-kette) repeat-x left center / 150px 9px;
-  opacity: .85; pointer-events: none;
+  opacity: .55; pointer-events: none;
 }
 .cat::before {
   content: ""; position: absolute; bottom: 6px; left: 14px; right: 14px; height: 9px;
   background: var(--lichter-kette) repeat-x left center / 150px 9px;
-  opacity: .8; pointer-events: none;
+  opacity: .5; pointer-events: none;
 }

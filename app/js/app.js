@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=17",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=17",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=17",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=17",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=17",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=17",       colore: "#4f8f96" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=17",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=17",     colore: "#c9922f" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=17", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=17",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=17",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=17",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=17",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=17",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=17",        colore: "#c62f2a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=18",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=18",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=18",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=18",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=18",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=18",       colore: "#4f8f96" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=18",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=18",     colore: "#c9922f" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=18", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=18",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=18",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=18",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=18",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=18",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=18",        colore: "#c62f2a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -1966,6 +1966,51 @@ Q.entdeckenDefinition = function (slug) {
   });
 };
 
+/* DWDS: das beste Woerterbuch des Deutschen, prima Quelle der
+   Definition. Seine Schnittstelle gibt JSON; daraus holt
+   Q.entdeckenErklaeren den ersten sinnvollen Satz rund ums Wort.
+   Antwortet das DWDS nicht oder kennt das Wort nicht, bleibt das
+   Wiktionary. */
+Q.entdeckenDwds = function (wort) {
+  if (!wort) return Promise.reject(new Error("kein Wort"));
+  var url = "https://www.dwds.de/api/wb/snippet?format=json&q=" + encodeURIComponent(wort);
+  return Q.entdeckenEinVersuch({ url: url, zeit: 12000 }).then(function (text) {
+    var daten = JSON.parse(text);
+    var roh = JSON.stringify(daten).replace(/[{}\[\]"]+/g, " ").replace(/,+/g, " ");
+    var def = Q.entdeckenErklaeren(roh, wort);
+    if (!def) throw new Error("keine Definition");
+    return def;
+  });
+};
+
+/* BEOLINGUS (TU Chemnitz): die Übersetzung des Wortes, ein Blick
+   neben der Definition. Kommt sie nicht, bleibt die Karte ohne
+   sie: kein Fehler, kein Geräusch. */
+Q.entdeckenUebersetzung = function (wort) {
+  if (!wort) return Promise.reject(new Error("kein Wort"));
+  var url = "https://dict.tu-chemnitz.de/dings.cgi?service=dicts&count=10&query=" + encodeURIComponent(wort);
+  var normal = function (s) {
+    return String(s).toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+  };
+  return Q.entdeckenEinVersuch({ url: url, zeit: 12000 }).then(function (text) {
+    var zeilen = String(text || "").match(/<tr[\s\S]*?<\/tr>/gi) || [];
+    var ziel = normal(wort);
+    for (var i = 0; i < zeilen.length; i++) {
+      var zellen = zeilen[i].match(/<td[\s\S]*?<\/td>/gi) || [];
+      if (zellen.length < 2) continue;
+      var rein = zellen.map(function (z) {
+        return Q.entdeckenDekodieren(z.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+      });
+      for (var j = 0; j < rein.length - 1; j++) {
+        if (normal(rein[j]) === ziel && rein[j + 1] && rein[j + 1].length <= 120) {
+          return rein[j + 1];
+        }
+      }
+    }
+    throw new Error("keine Übersetzung");
+  });
+};
+
 Q.entdeckenErsteDefinition = function (html) {
   var h = String(html || "");
   /* die Sektion auf Deutsch, bis zur nächsten Sprache */
@@ -2112,20 +2157,25 @@ Q.entdeckenLaden = function () {
     Q._entdecken = null;
     try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 3, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
     if (Q.vista === "entdecken") Q.render();
-    /* die volle Definition kommt einen Augenblick später und
-       frischt die Karte auf; kommt sie nicht, bleibt das
-       Kurzfassung des Kastens */
-    Q.entdeckenDefinition(p.slug).then(function (def) {
-      p.spiega = def;
-      try {
-        var c = Q.entdeckenCache();
-        if (c && c.woerter[0] && c.woerter[0].wort === p.wort) {
-          c.woerter[0].spiega = def;
-          localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
-        }
-      } catch (e) {}
-      if (Q.vista === "entdecken") Q.render();
-    }, function () {});
+    /* für beide Wörter: die Definition aus dem DWDS (sonst aus
+       dem Wiktionary) und die Übersetzung aus dem BEOLINGUS;
+       was nicht kommt, kommt nicht, die Karte bleibt trotzdem */
+    woerter.forEach(function (p, idx) {
+      var merke = function (feld, wert) {
+        try {
+          var c = Q.entdeckenCache();
+          if (c && c.woerter[idx] && c.woerter[idx].wort === p.wort) {
+            c.woerter[idx][feld] = wert;
+            localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
+          }
+        } catch (e) {}
+        if (Q.vista === "entdecken") Q.render();
+      };
+      Q.entdeckenDwds(p.wort)
+        .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
+        .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
+      Q.entdeckenUebersetzung(p.wort).then(function (u) { p.uebers = u; merke("uebers", u); }, function () {});
+    });
   });
 };
 
@@ -2154,6 +2204,7 @@ Q.entdeckenKarte = function (woerter, fallback) {
       return '<div class="scopri-parola"><span class="scopri-fonte">' + Q.esc(p.quelle) + "</span>" +
         '<div class="scopri-voce">' + Q.sprechknoten(p.wort, "Wort anhören") + '<a href="' + Q.esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + Q.esc(p.wort) + "</a></div>" +
         (p.spiega ? '<div class="scopri-spiega">' + Q.esc(p.spiega) + "</div>" : "") +
+        (p.uebers ? '<div class="scopri-spiega" style="font-style:italic;opacity:.85">' + Q.esc(p.uebers) + "</div>" : "") +
         "</div>";
     }).join("") + "</div>" + rest + "</div>";
 };

@@ -330,5 +330,5 @@ nav { border-bottom: 1px solid #9db8dc; }
 nav button { background: rgba(246, 250, 255, .6); border-radius: 8px 8px 0 0; }
 nav button.active { background: rgba(255, 255, 255, .92); border-bottom: 3px solid #2657a8; border-image: none; }
 .card::before { content: ""; display: block; height: 9px; margin: -22px -22px 15px;
-  background: repeating-conic-gradient(from 45deg, #2657a8 0% 25%, #f6faff 0% 50%) 0 0 / 15px 15px;
+  background: repeating-conic-gradient(from 45deg, #c4d6ee 0% 25%, #f6faff 0% 50%) 0 0 / 15px 15px;
   border-radius: 13px 13px 0 0; }

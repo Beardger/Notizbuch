@@ -322,8 +322,7 @@ body.drag-over::after {
 
 /* ---------- Nordsee: Wellen und Gezeiten. Zwei Wellenbaender
    unter dem Kopf laufen gegeneinander, jede Karte traegt eine
-   leise Wasserlinie, die Uebungsgruppen und Lernkarten liegen
-   zwischen Wellen. ---------- */
+   leise Wasserlinie, die Lernkarten eine am unteren Rand. ---------- */
 header { position: relative; }
 header::after {
   content: ""; display: block; height: 12px; margin-top: 12px;
@@ -342,18 +341,10 @@ header::after {
 }
 
 .flashcard { position: relative; overflow: hidden; }
-.flashcard::before, .flashcard::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 13px;
+.flashcard::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 13px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='13' viewBox='0 0 60 13'%3E%3Cpath d='M0 6.5Q7.5 1 15 6.5T30 6.5T45 6.5T60 6.5' fill='none' stroke='%23d8b25f' stroke-width='1.8' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") repeat-x left center / 60px 13px;
-  opacity: .5; pointer-events: none;
-}
-.flashcard::before { top: 0; }
-.flashcard::after { bottom: 0; }
-
-.choices::before {
-  content: ""; display: block; height: 9px; margin-bottom: 10px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='9' viewBox='0 0 46 9'%3E%3Cpath d='M0 4.5Q5.75 0 11.5 4.5T23 4.5T34.5 4.5T46 4.5' fill='none' stroke='%234f8f96' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center / 46px 9px;
-  opacity: .45;
+  opacity: .4; pointer-events: none;
 }
 
 body {
