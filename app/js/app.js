@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=11",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=11",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=11",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=11",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=11",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=11",       colore: "#4f8f96" },
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=11",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=11",     colore: "#c9922f" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=11", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=11",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=11",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=11",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=11",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=11",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=11",        colore: "#c62f2a" }
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=12",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=12",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=12",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=12",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=12",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=12",       colore: "#4f8f96" },
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=12",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=12",     colore: "#c9922f" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=12", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=12",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=12",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=12",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=12",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=12",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=12",        colore: "#c62f2a" }
 ];
 Q.tema = function () {
   try { return localStorage.getItem("notizbuch-tema") || "buche"; } catch (e) { return "buche"; }
@@ -562,11 +562,8 @@ Q.viewPfad = function () {
 
   var html = hinweis + keinStore + keineLektionen + willkommen;
 
-  html += '<div class="card"><div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Schwierigkeit des Tutors</h3>' +
-    '<span class="hint">' + Q.i("Wie streng der Tutor beim heutigen Thema ist.") + "</span></div>" +
-    '<div style="margin-top:12px">' + Q.schwierigkeitWahl() + "</div></div>";
-
-  html += '<div class="card"><h3>Der Lernpfad</h3>' +
+  html += '<div class="card"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Der Lernpfad</h3>' +
+    Q.schwierigkeitsKnopf() + "</div>" +
     (Q.LEZIONI.length ? "" : '<p class="hint">' + Q.i("Die hinzugefügten Lektionen erscheinen unten unter ihren Themen.") + "</p>") +
     '<div class="cat-grid">';
   var renderThemen = function (liste) {
@@ -1491,8 +1488,21 @@ Q.niveauSchluessel = function (chiave) {
   return t || "B2";
 };
 
-Q.schwierigkeitWahl = function () {
-  var cur = Q.schwierigkeit();
+/* Ein Wort auf dem Lernpfad, das die Stufe wechselt; die Beschreibungen
+   der Stufen stehen nur in den Werkzeugen, damit der Pfad schmal bleibt. */
+Q.schwierigkeitsKnopf = function () {
+  var cur = Q.SCHWIERIGKEITEN.filter(function (s) { return s.id === Q.schwierigkeit(); })[0] || Q.SCHWIERIGKEITEN[1];
+  return '<button type="button" onclick="Q.dreheSchwierigkeit()" data-tip="Schwierigkeit des Tutors: hier klicken zum Wechseln, die Beschreibungen stehen in den Werkzeugen."' +
+    ' style="font-size:12.5px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg-soft);color:var(--ink);cursor:pointer;font-family:inherit">' + cur.nome + "</button>";
+};
+
+Q.dreheSchwierigkeit = function () {
+  var ids = Q.SCHWIERIGKEITEN.map(function (s) { return s.id; });
+  var i = ids.indexOf(Q.schwierigkeit());
+  Q.waehleSchwierigkeit(ids[(i + 1) % ids.length]);
+};
+
+Q.schwierigkeitWahl = function () {  var cur = Q.schwierigkeit();
   var t = '<div style="display:flex;gap:8px;flex-wrap:wrap">';
   Q.SCHWIERIGKEITEN.forEach(function (s) {
     var aktiv = s.id === cur;
