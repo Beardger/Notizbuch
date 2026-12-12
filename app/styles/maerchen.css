@@ -335,3 +335,6 @@ header h1::after { content: "\2766"; color: #b3944e; font-size: 26px; }
 .roadmap-item .t { font-size: 17.5px; }
 .cat .roadmap-item .t { font-size: 14.5px; }
 .cat-sub { font-size: 13.5px; }
+
+/* Optischer Ausgleich: die Schrift sitzt im Zeilenkasten etwas hoch. */
+header h1 { transform: translateY(2px); }

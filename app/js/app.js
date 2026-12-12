@@ -150,6 +150,9 @@ Q.waehleTempo = function (wert) {
   if (Q.render) Q.render();
 };
 
+/* Die Pfeile neben dem Zahlkasten: grosse Trefferflaeche, bleibt in 1-6. */
+Q.tempoSchritt = function (d) { Q.waehleTempo(Q.tempo() + d); };
+
 /* ---------- Schriften: Titel, Ueberschriften, Text ----------
    Der User waehlt in den Werkzeugen; die Wahl steht ueber dem Thema.
    „Thema“ entfernt die Wahl wieder: dann entscheidet das Thema. */
@@ -237,8 +240,14 @@ Q.menUInhalt = function () {
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px">' +
       '<div><div style="font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Antworten pro Lektion</div>' +
       '<div style="font-size:12px;opacity:.8">meine Antworten, dann kommt der Block</div></div>' +
-      '<input type="number" min="1" max="6" step="1" value="' + Q.tempo() + '" onchange="Q.waehleTempo(this.value)"' +
-      ' style="width:56px;flex:0 0 56px;padding:6px 4px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:15px;text-align:center">' +
+      '<div style="display:flex;align-items:center;gap:6px">' +
+        '<div role="button" tabindex="0" title="Weniger" onclick="Q.tempoSchritt(-1)"' +
+        ' style="cursor:pointer;width:36px;height:36px;line-height:33px;text-align:center;font-size:21px;font-weight:700;user-select:none;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--ink)">&minus;</div>' +
+        '<input type="number" min="1" max="6" step="1" value="' + Q.tempo() + '" onchange="Q.waehleTempo(this.value)"' +
+        ' style="width:44px;flex:0 0 44px;padding:7px 2px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font-size:15px;text-align:center;appearance:textfield">' +
+        '<div role="button" tabindex="0" title="Mehr" onclick="Q.tempoSchritt(1)"' +
+        ' style="cursor:pointer;width:36px;height:36px;line-height:33px;text-align:center;font-size:21px;font-weight:700;user-select:none;border:1px solid var(--line);border-radius:9px;background:var(--bg-soft);color:var(--ink)">+</div>' +
+      "</div>" +
     "</div>" +
     "</div>";
 };
@@ -266,22 +275,22 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=45",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=45",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=45",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=45",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=45",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=45",          colore: "#4e7a52" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=45", colore: "#b8912a" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=45",        colore: "#d98e3a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=45",     colore: "#6f4a2f" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=45",       colore: "#4f8f96" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=45",         colore: "#2657a8" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=45",    colore: "#d9a441" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=45",       colore: "#7c2430" },
-  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=45",     colore: "#d4b05f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=45",       colore: "#cf3a2b" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=45",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=46",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=46",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=46",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=46",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=46",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=46",          colore: "#4e7a52" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=46", colore: "#b8912a" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=46",        colore: "#d98e3a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=46",     colore: "#6f4a2f" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=46",       colore: "#4f8f96" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=46",         colore: "#2657a8" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=46",    colore: "#d9a441" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=46",       colore: "#7c2430" },
+  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=46",     colore: "#d4b05f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=46",       colore: "#cf3a2b" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=46",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar

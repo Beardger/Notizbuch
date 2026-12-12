@@ -351,3 +351,6 @@ body {
   background-repeat: no-repeat, repeat;
   background-position: left bottom, 0 0;
 }
+
+/* Optischer Ausgleich: die Schrift sitzt im Zeilenkasten etwas hoch. */
+header h1 { transform: translateY(2px); }
