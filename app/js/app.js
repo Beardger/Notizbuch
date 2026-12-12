@@ -147,6 +147,58 @@ Q.waehleTempo = function (wert) {
   if (Q.render) Q.render();
 };
 
+/* ---------- Schriften: Titel, Ueberschriften, Text ----------
+   Der User waehlt in den Werkzeugen; die Wahl steht ueber dem Thema.
+   „Thema“ entfernt die Wahl wieder: dann entscheidet das Thema. */
+Q.SCHRIFTEN = [
+  { id: "standard",    nome: "Thema",        stack: null },
+  { id: "georgia",     nome: "Georgia",      stack: "Georgia, serif" },
+  { id: "garamond",    nome: "EB Garamond",  stack: '"EB Garamond", Georgia, serif' },
+  { id: "cormorant",   nome: "Cormorant",    stack: '"Cormorant", Georgia, serif' },
+  { id: "didot",       nome: "Didot",        stack: 'Didot, "Bodoni 72", "Bodoni MT", "Times New Roman", serif' },
+  { id: "palatino",    nome: "Palatino",     stack: '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif' },
+  { id: "charter",     nome: "Charter",      stack: 'Charter, "Bitstream Charter", Cambria, Georgia, serif' },
+  { id: "optima",      nome: "Optima",       stack: 'Optima, "Segoe UI", sans-serif' },
+  { id: "cinzel",      nome: "Cinzel",       stack: '"Cinzel", Georgia, serif' },
+  { id: "staatliches", nome: "Staatliches",  stack: '"Staatliches", Futura, sans-serif' },
+  { id: "unifraktur",  nome: "Unifraktur",   stack: '"UnifrakturMaguntia", Georgia, serif' },
+  { id: "pirata",      nome: "Pirata One",   stack: '"Pirata One", Georgia, serif' },
+  { id: "caveat",      nome: "Caveat",       stack: '"Caveat", "Segoe Print", cursive' },
+  { id: "bahnschrift", nome: "Bahnschrift",  stack: 'Bahnschrift, "DIN Alternate", Arial, sans-serif' },
+  { id: "futura",      nome: "Futura",       stack: 'Futura, "Century Gothic", "Trebuchet MS", sans-serif' }
+];
+
+Q.SCHRIFT_SLOTS = [
+  { id: "titel",         nome: "Titel",        varName: "--font-titel", fonten: ["standard", "unifraktur", "pirata", "cinzel", "staatliches", "cormorant", "garamond", "caveat", "didot", "bahnschrift"] },
+  { id: "ueberschriften", nome: "Überschriften", varName: "--schrift-h", fonten: ["standard", "georgia", "garamond", "cormorant", "cinzel", "didot", "palatino", "optima", "staatliches", "bahnschrift"] },
+  { id: "text",          nome: "Text",         varName: "--schrift-t",  fonten: ["standard", "georgia", "garamond", "palatino", "charter", "optima", "bahnschrift", "futura"] }
+];
+
+Q.schrift = function (slot) {
+  try { return localStorage.getItem("notizbuch-schrift-" + slot) || ""; } catch (e) { return ""; }
+};
+
+Q.schriftenAnwenden = function () {
+  if (!document.documentElement || !document.documentElement.style) return;
+  var st = document.documentElement.style;
+  Q.SCHRIFT_SLOTS.forEach(function (s) {
+    var eintrag = Q.SCHRIFTEN.filter(function (f) { return f.id === Q.schrift(s.id); })[0];
+    if (eintrag && eintrag.stack) st.setProperty(s.varName, eintrag.stack);
+    else st.removeProperty(s.varName);
+  });
+};
+
+Q.waehleSchrift = function (slot, id) {
+  try {
+    if (id) localStorage.setItem("notizbuch-schrift-" + slot, id);
+    else localStorage.removeItem("notizbuch-schrift-" + slot);
+  } catch (e) {}
+  Q.schriftenAnwenden();
+  if (Q.render) Q.render();
+};
+
+Q.schriftenAnwenden();
+
 Q.menUInhalt = function () {
   var nivel = Q.niveau();
   var chips = Q.NIVEAUS.map(function (nv) {
@@ -211,22 +263,22 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=42",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=42",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=42",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=42",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=42",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=42",          colore: "#4e7a52" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=42", colore: "#b8912a" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=42",        colore: "#d98e3a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=42",     colore: "#6f4a2f" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=42",       colore: "#4f8f96" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=42",         colore: "#2657a8" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=42",    colore: "#d9a441" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=42",       colore: "#7c2430" },
-  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=42",     colore: "#d4b05f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=42",       colore: "#cf3a2b" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=42",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=43",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=43",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=43",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=43",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=43",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=43",          colore: "#4e7a52" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=43", colore: "#b8912a" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=43",        colore: "#d98e3a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=43",     colore: "#6f4a2f" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=43",       colore: "#4f8f96" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=43",         colore: "#2657a8" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=43",    colore: "#d9a441" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=43",       colore: "#7c2430" },
+  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=43",     colore: "#d4b05f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=43",       colore: "#cf3a2b" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=43",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -874,7 +926,7 @@ Q.viewPfad = function () {
   var rechte = "";
   if (gewaehlt) {
     var ls = Q.lezioniDiArgomento(gewaehlt.chiave);
-    rechte = '<h4 style="margin:0 0 4px;font-family:Georgia, serif;font-size:19px">' + Q.esc(gewaehlt.titolo) + "</h4>";
+    rechte = '<h4 style="margin:0 0 4px;font-family:var(--schrift-h, Georgia, serif);font-size:19px">' + Q.esc(gewaehlt.titolo) + "</h4>";
     ls.forEach(function (x, ord) { rechte += Q.lektionKoerper(x, gewaehlt.chiave, ls.length > 1, ord); });
     if (!ls.length) rechte += '<p class="hint" style="margin:6px 0 0">Für dieses Thema ist noch keine Lektion importiert.</p>';
   } else {
@@ -903,7 +955,7 @@ Q.lektionNeueSeite = function (chiave, ordnung) {
     return '<button class="parla" data-tip="' + Q.esc(rat || "Anhören") + '" data-p="' + Q.esc(t) + '" onclick="qt(this)">&#128266;</button>';
   };
   var h = '<!doctype html><html lang="de"><head><meta charset="utf-8"><title>' + Q.esc(l.titolo) + '</title><style>' + Q.temaRadice() +
-    'body{font-family:Georgia, serif;max-width:720px;margin:32px auto;padding:0 22px;color:var(--ink,#2a2a24);background:var(--bg,#faf7ef);line-height:1.55}' +
+    'body{font-family:var(--schrift-t, Georgia, serif);max-width:720px;margin:32px auto;padding:0 22px;color:var(--ink,#2a2a24);background:var(--bg,#faf7ef);line-height:1.55}' +
     'h1{font-size:26px;margin:0} .meta{color:var(--muted,#8a8272);font-size:14px;margin:4px 0 0}' +
     'h2{font-size:18px;border-bottom:1px solid var(--line,#d8d2c0);padding-bottom:4px;margin:26px 0 8px}' +
     '.grammar-item{margin:10px 0;overflow-wrap:anywhere;hyphens:auto} .example{color:var(--muted,#6b6455);font-style:italic}' +
@@ -911,7 +963,7 @@ Q.lektionNeueSeite = function (chiave, ordnung) {
     '.vocab-row .it{flex:0 0 170px;min-width:0;font-weight:700;overflow-wrap:anywhere;hyphens:auto} .vocab-row .testo{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto} .vocab-row .def{display:block} .vocab-row .note{display:block;color:var(--muted,#8a8272);font-size:13px}' +
     '.parla{background:none;border:none;cursor:pointer;color:var(--muted,#8a8272);font-size:14px;padding:0 2px;line-height:1;vertical-align:middle;margin-right:5px}' +
     '.ex{margin:10px 0} .ex .q{margin-bottom:2px} .ex .ops{margin:4px 0 0}' +
-    '.op{display:inline-block;border:1px solid var(--line,#b9b2a0);border-radius:8px;padding:2px 9px;margin:3px 4px 0 0;font-size:14px;background:none;cursor:pointer;font-family:Georgia, serif;color:var(--ink,#2a2a24)}' +
+    '.op{display:inline-block;border:1px solid var(--line,#b9b2a0);border-radius:8px;padding:2px 9px;margin:3px 4px 0 0;font-size:14px;background:none;cursor:pointer;font-family:var(--schrift-t, Georgia, serif);color:var(--ink,#2a2a24)}' +
     '.op.giusta{border-color:var(--verde,#5f7d43);color:var(--verde,#3f5c28);font-weight:600} .op.sbagliata{border-color:var(--rosso,#b04a3a);color:var(--rosso,#b04a3a)}' +
     '.op.spenta{opacity:.45;cursor:default} .escount{color:var(--muted,#8a8272);font-size:14px;margin:4px 0 8px}' +
     '</style></head><body>' +
@@ -980,7 +1032,7 @@ Q.lektionKoerper = function (l, chiave, mehrfach, ordnung) {
     '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:2px">' + spruenge +
     '<button class="btn ghost" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.lektionNeueSeite(\'' + Q.esc(chiave) + '\', ' + (ordnung || 0) + ')">In einer neuen Seite öffnen</button></div>';
   if (l.grammatica && l.grammatica.length) {
-    h += '<h4 id="lp-g-' + sektion + '" style="font-family:Georgia, serif;margin:10px 0 4px">Grammatik</h4>';
+    h += '<h4 id="lp-g-' + sektion + '" style="font-family:var(--schrift-h, Georgia, serif);margin:10px 0 4px">Grammatik</h4>';
     l.grammatica.forEach(function (g) {
       h += '<div class="grammar-item"><b>' + Q.esc(g.titolo) + "</b>" +
         '<div class="rule">' + Q.sprechknoten(g.regola, "Regel anhören") + Q.i(Q.esc(g.regola)) + "</div>" +
@@ -988,7 +1040,7 @@ Q.lektionKoerper = function (l, chiave, mehrfach, ordnung) {
     });
   }
   if (l.vocabolario && l.vocabolario.length) {
-    h += '<h4 id="lp-w-' + sektion + '" style="font-family:Georgia, serif;margin:10px 0 4px">Wortschatz</h4>';
+    h += '<h4 id="lp-w-' + sektion + '" style="font-family:var(--schrift-h, Georgia, serif);margin:10px 0 4px">Wortschatz</h4>';
     l.vocabolario.forEach(function (v) {
       h += '<div class="vocab-row"><span class="it">' + Q.sprechknoten(v.it, "Wort anhören") + Q.esc(v.it) +
         '</span><span class="testo"><span class="def">' + Q.sprechknoten(v.def || v.en, "Definition anhören") + Q.i(Q.esc(v.def || v.en)) + "</span>" +
@@ -996,7 +1048,7 @@ Q.lektionKoerper = function (l, chiave, mehrfach, ordnung) {
     });
   }
   var numWahlen = (l.esercizi || []).filter(function (e) { return e.tipo === "scelta" && !Q.esercizioNascosto(e.domanda); }).length;
-  if (numWahlen) h += '<h4 id="lp-u-' + sektion + '" style="font-family:Georgia, serif;margin:12px 0 4px">Übungen (' + numWahlen + ")</h4>" + Q.lektionUebungen(l, chiave);
+  if (numWahlen) h += '<h4 id="lp-u-' + sektion + '" style="font-family:var(--schrift-h, Georgia, serif);margin:12px 0 4px">Übungen (' + numWahlen + ")</h4>" + Q.lektionUebungen(l, chiave);
   var a = Q.accumulo(chiave);
   h += '<p class="hint">Quote des Themas: ' + a.parole + "/" + Q.QUOTA.parole + " Wörter · " +
     a.regole + "/" + Q.QUOTA.regole + " Regeln · " + a.esercizi + "/" + Q.QUOTA.esercizi + " Übungen" +
@@ -1860,6 +1912,20 @@ Q.viewWerkzeuge = function () {
     }).join("") +
     "</select>" +
     (Q.stimmenDeutsch().length ? "" : '<p class="hint">Keine Stimme gefunden: lade die Seite neu.</p>') +
+    "</div>" +
+    '<div class="card"><h3>Die Schriften</h3>' +
+    '<p class="sub">' + Q.i("Die Schrift von Titel, Überschriften und Text — über allen Themen. „Thema“ lässt das Thema entscheiden.") + "</p>" +
+    Q.SCHRIFT_SLOTS.map(function (slot) {
+      var chips = Q.SCHRIFTEN.filter(function (f) { return slot.fonten.indexOf(f.id) >= 0; }).map(function (f) {
+        var aktiv = (Q.schrift(slot.id) || "standard") === f.id;
+        return '<button type="button" onclick="Q.waehleSchrift(\'' + slot.id + '\', \'' + (f.id === "standard" ? "" : f.id) + '\')"' +
+          ' style="cursor:pointer;font-family:' + (f.stack || "inherit") + ';text-align:center;border-radius:10px;padding:7px 13px;' +
+          'border:1.5px solid ' + (aktiv ? "var(--accent)" : "var(--line)") + ';' +
+          'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ';' +
+          'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';font-weight:600;font-size:14.5px">' + Q.esc(f.nome) + "</button>";
+      }).join("");
+      return '<div style="margin:12px 0 0"><b>' + slot.nome + ':</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' + chips + "</div></div>";
+    }).join("") +
     "</div>" +
     Q.karteAdoptierte() +
     Q.karteBackup() +
