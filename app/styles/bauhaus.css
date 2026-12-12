@@ -1,3 +1,5 @@
+@font-face { font-family: "Staatliches"; src: url("/fonts/staatliches/Staatliches-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Staatliches"; src: url("/fonts/staatliches/Staatliches-Regular.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 /* ============================================================
    QUADERNO — tema: "BAUHAUS"
    Bauhaus: il cliché completo — primari, nero, forme geometriche.
@@ -17,7 +19,7 @@
   --blu: #1d4e9e;
   --gelb: #f2c500;
   --flag: linear-gradient(90deg, #1a1a1a, #dd0000, #ffce00);
-  --font-titel: Futura, "Futura PT", "Century Gothic", "Trebuchet MS", sans-serif;
+  --font-titel: "Staatliches", Futura, "Century Gothic", "Trebuchet MS", sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {

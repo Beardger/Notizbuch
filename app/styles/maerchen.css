@@ -1,3 +1,5 @@
+@font-face { font-family: "UnifrakturMaguntia"; src: url("/fonts/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "UnifrakturMaguntia"; src: url("/fonts/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 /* ============================================================
    QUADERNO — tema: "MAERCHEN"
    Märchen: Pergament, Goldlinien, Zutaten wie im alten Buch — Initialen, Doppellinien.
@@ -16,7 +18,7 @@
   --rosso: #8e2f3a;
   --blu: #4a5a7a;
   --flag: linear-gradient(90deg, #1a1a1a, #dd0000, #ffce00);
-  --font-titel: "Bookman Old Style", "Bookman L", Bookman, Georgia, serif;
+  --font-titel: "UnifrakturMaguntia", "Bookman Old Style", Bookman, Georgia, serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {

@@ -1,3 +1,5 @@
+@font-face { font-family: "Pirata One"; src: url("/fonts/pirata-one/PirataOne-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pirata One"; src: url("/fonts/pirata-one/PirataOne-Regular.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 /* ============================================================
    QUADERNO — tema: "VESPRO"
    Vespro: il blu-viola del tramonto veneziano, accenti oro.
@@ -16,7 +18,7 @@
   --rosso: #c47878;
   --blu: #7fa3b8;
   --flag: linear-gradient(90deg, #1a1a1a, #dd0000, #ffce00);
-  --font-titel: "Avenir Next", Avenir, "Segoe UI", Verdana, sans-serif;
+  --font-titel: "Pirata One", "Avenir Next", "Segoe UI", Verdana, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {

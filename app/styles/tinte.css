@@ -1,3 +1,5 @@
+@font-face { font-family: "EB Garamond"; src: url("/fonts/ebgaramond/EBGaramond-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("/fonts/ebgaramond/EBGaramond-Regular.otf") format("opentype"); font-weight: 700; font-display: swap; }
 /* ============================================================
    QUADERNO — tema: "VESPRO"
    Vespro: il blu-viola del tramonto veneziano, accenti oro.
@@ -15,7 +17,7 @@
   --verde: #7fae8f;
   --rosso: #c47878;
   --blu: #8ba0b8;
-  --font-titel: Baskerville, "Baskerville Old Face", "Times New Roman", serif;
+  --font-titel: "EB Garamond", Baskerville, "Times New Roman", serif;
   --flag: linear-gradient(90deg, #1a1a1a, #dd0000, #ffce00);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }

@@ -287,13 +287,21 @@ var TUTOR_PERSONA = {
 
 Q.tutorHeader = function () {
   var p = TUTOR_PERSONA[Q.schwierigkeit()] || TUTOR_PERSONA.mittel;
+  var n = Q.tempo();
+  var regionen = {
+    de: "Language variety: the standard German of Germany (Bundesdeutsches Hochdeutsch). Use German usage, institutions, places and everyday words in your examples; mention Austrian or Swiss variants only briefly when they are interesting.",
+    at: "Language variety: Austrian Standard German. Use Austrian vocabulary and usage consistently (Jänner instead of Januar, Sackerl instead of Tüte, Paradeiser instead of Tomate), Austrian institutions and places in the examples, and point out where Austrian German differs from what Germany uses.",
+    ch: "Language variety: Swiss Standard German. Always write ss instead of ß, use Swiss vocabulary (Velo instead of Fahrrad, Billett instead of Fahrkarte) and Swiss institutions and places in the examples, and point out where Swiss usage differs. Dialect words appear only marked as dialect; the lesson itself stays in standard Swiss German."
+  };
   var zeilen = [
     "--- COPY EVERYTHING BETWEEN THE LINES INTO A NEW CHAT WITH YOUR TUTOR ---",
     "",
     "[GERMAN LESSON CONTEXT]",
     p.eroeffnung,
     "",
-    "Length first: the whole lesson fits in 4 to 6 of your replies, then it closes. Teach dense, drill short, stop while it is still engaging. Good shape: one or two of your messages on the topic, two or three exchanges in which I build my own sentences and you correct them, then the lesson block. If the topic is exhausted early, close early; never stretch a lesson just to fill time.",
+    regionen[Q.region()] || regionen.de,
+    "",
+    "Length first: this lesson lasts exactly " + n + " answer" + (n === 1 ? "" : "s") + " of mine. Count them from now on: with my answer number " + n + " the lesson ends, and that reply of yours carries the lesson block. Until then the lesson keeps going; do not close early, do not drag past it. Teach dense, drill short, stop while it is still engaging.",
     "",
     "What matters most in one lesson:",
     "- Breadth of coverage. Take the suggested topic and give it real width: the rule, but also the exceptions, the register, how usage changes between regions and generations, the words and phrases that orbit the topic.",
@@ -317,7 +325,7 @@ Q.tutorHeader = function () {
     "",
     "Concretely:",
     p.konkret,
-    "- Then invite me to build my own sentences, correct them, and keep the whole lesson within the 4-to-6-replies budget. Deliver the block as soon as the exercise round is done, without waiting to be asked.",
+    "- Then invite me to build my own sentences, correct them, and close the lesson with the lesson block after my answer number " + n + ", as defined above. Deliver the block as soon as the exercise round is done, without waiting to be asked.",
     "- IMPORTANT: do NOT output the lesson block NOW. The lesson block comes ONLY at the very end, after we have genuinely practiced together. If you output it immediately, the lesson has failed.",
     "When the exercise round is finished, output ONE lesson block in exactly this format, so I can save it in my learning app. Put the whole block in a fenced code block (three backticks) so the line breaks survive copying:",
     "",
