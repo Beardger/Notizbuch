@@ -61,7 +61,8 @@ if [ "${1:-}" = "ripara" ]; then
   grep -q '^DefaultModule "piper-generic"' "$CONF_PRINC" \
     || { sudo sed -i -e 's/^DefaultModule/# DefaultModule/' "$CONF_PRINC" \
          && echo 'DefaultModule "piper-generic"' | sudo tee -a "$CONF_PRINC" > /dev/null; }
-  systemctl --user restart speech-dispatcher.socket
+  systemctl --user restart speech-dispatcher.socket 2>/dev/null \
+    || systemctl --user restart speech-dispatcher.service 2>/dev/null || true
   sleep 1
   if spd-say -o piper-generic -y de_DE-thorsten-medium "Repariert."; then
     say "A posto. Riavvia Firefox del tutto: killall firefox"
@@ -71,25 +72,34 @@ if [ "${1:-}" = "ripara" ]; then
   exit 0
 fi
 
-# ---------- 1. piper ----------
-if [ -x "$HOME/.local/bin/piper" ]; then
-  say "Piper è già installato."
+# ---------- 1. piper und Speech Dispatcher ----------
+# Alles Nötige gehört hierher, auch wenn ein piper-Binary schon da
+# ist: ohne das pip-Modul von piper-tts kommt keine Stimme aus dem
+# Katalog, und ohne das Paket speech-dispatcher fehlt der Dienst,
+# über den Firefox die Stimmen sieht.
+if command -v apt >/dev/null 2>&1; then
+  say "Prüfe die Systempakete (pipx, pulseaudio-utils, speech-dispatcher)..."
+  sudo apt update
+  sudo apt install -y pipx pulseaudio-utils speech-dispatcher
 else
-  say "Installo pipx e piper-tts..."
-  if command -v apt >/dev/null 2>&1; then
-    sudo apt update && sudo apt install -y pipx pulseaudio-utils
-  else
-    say "ATTENZIONE: niente apt: installa pipx e pulseaudio-utils a mano e rilancia."
-    exit 1
-  fi
-  pipx ensurepath
-  pipx install piper-tts
+  say "Hinweis: kein apt: sorge selbst für pipx, pulseaudio-utils und speech-dispatcher."
 fi
+if [ -x "$HOME/.local/bin/piper" ]; then
+  say "Piper ist schon da."
+fi
+pipx ensurepath 2>/dev/null || true
+pipx install piper-tts 2>/dev/null || true
 PIPER="$HOME/.local/bin/piper"
 [ -x "$PIPER" ] || { say "ERRORE: piper non risulta in ~/.local/bin/piper"; exit 1; }
 
 PYPIPER="$HOME/.local/share/pipx/venvs/piper-tts/bin/python3"
 [ -x "$PYPIPER" ] || PYPIPER=python3
+if ! "$PYPIPER" -m piper.download_voices --help >/dev/null 2>&1; then
+  say "Das Modul piper fehlt diesem Python: piper-tts kommt über pipx neu."
+  pipx install --force piper-tts 2>/dev/null || true
+  PYPIPER="$HOME/.local/share/pipx/venvs/piper-tts/bin/python3"
+  [ -x "$PYPIPER" ] || say "ACHTUNG: auch danach fehlt das Modul: die Stimmen können nicht geladen werden."
+fi
 
 # ---------- 2. le voci ----------
 mkdir -p "$DIR_VOCI"
@@ -130,7 +140,9 @@ echo 'DefaultModule "piper-generic"' | sudo tee -a "$CONF_PRINC" > /dev/null
 
 # ---------- 6. riavvio e prova ----------
 systemctl --user enable --now speech-dispatcher.socket >/dev/null 2>&1 || true
-systemctl --user restart speech-dispatcher.socket
+systemctl --user restart speech-dispatcher.socket 2>/dev/null \
+  || systemctl --user restart speech-dispatcher.service 2>/dev/null \
+  || say "Hinweis: kein speech-dispatcher-Dienst gefunden: einmal ab- und wieder anmelden, dann dieses Skript noch einmal laufen lassen."
 sleep 1
 say "Prova finale..."
 if spd-say -o piper-generic -y "$DEFAULT" "La voce è pronta. Benvenuto nel Quaderno."; then
