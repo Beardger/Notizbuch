@@ -214,10 +214,10 @@ Q.FORMATO = [
   "example: <one example sentence, in German>",
   "[/GRAMMAR]",
   "[EXERCISE]",
-  "type: choice | fill-blank | translate-en-de | translate-de-en",
+  "type: choice | fill-blank",
   "q: <question, in German>",
   "a: <answer, in German>",
-  "pool: wrong1;;wrong2;;…  (type choice only, MANDATORY for EVERY exercise of type choice: at least 8 wrong answers, closely related to the correct one — same tense or form family, near-identical spellings; the app shows the correct answer plus 4 of these, re-rolled every round, so NO options line: the pool is where the wrong answers come from). fill-blank and translate need no pool; with translate-* the sentence in one language goes in q and its translation in a",
+  "pool: wrong1;;wrong2;;…  (type choice only, MANDATORY for EVERY exercise of type choice: at least 8 wrong answers, closely related to the correct one — same tense or form family, near-identical spellings; the app shows the correct answer plus 4 of these, re-rolled every round, so NO options line: the pool is where the wrong answers come from). fill-blank needs no pool",
   "[/EXERCISE]"
 ].join("\n");
 
