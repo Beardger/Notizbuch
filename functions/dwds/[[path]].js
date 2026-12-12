@@ -12,7 +12,7 @@
    /wb/<Lemma> und liest dort die Bedeutungen heraus. */
 
 const ZIEL = "https://www.dwds.de";
-const WEGE = [/^api\/wb\/snippet$/, /^api\/q\//];
+const WEGE = [/^api\/wb\/snippet$/, /^api\/q\//, /^wb\/[^\/]+$/];
 const KOPF = { "User-Agent": "Notizbuch (private Lern-App)" };
 
 function entzielen(s) {
@@ -30,15 +30,17 @@ function entzielen(s) {
    oder bedeutung trägt. Unterlisten weg, Tags weg, jeder Punkt
    kurz. */
 function bedeutungenAusHtml(html) {
-  var stueck = "", m, re = /<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g;
+  var stueck = "", genau = null, ungefaehr = null, m, re = /<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g;
   while ((m = re.exec(html))) {
     var titel = m[2].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-    if (/^bedeutung(en)?$/i.test(titel)) {
-      var rest = html.slice(re.lastIndex);
-      var danach = rest.search(new RegExp("<h" + m[1] + "[\\s>]"));
-      stueck = danach > 0 ? rest.slice(0, danach) : rest;
-      break;
-    }
+    if (/^bedeutung(en)?$/i.test(titel)) { genau = { m: m, nach: re.lastIndex }; break; }
+    if (!ungefaehr && /bedeutung/i.test(titel)) ungefaehr = { m: m, nach: re.lastIndex };
+  }
+  var fund = genau || ungefaehr;
+  if (fund) {
+    var rest = html.slice(fund.nach);
+    var danach = rest.search(new RegExp("<h" + fund.m[1] + "[\\s>]"));
+    stueck = danach > 0 ? rest.slice(0, danach) : rest;
   }
   if (!stueck) {
     var ol = html.match(/<ol[^>]*(?:definition|bedeutung)[^>]*>[\s\S]*?<\/ol>/i);
@@ -106,6 +108,9 @@ export async function onRequestGet(context) {
   }
   kopf.set("Cache-Control", "public, max-age=600");
   kopf.set("Access-Control-Allow-Origin", url.origin);
+  /* die Handmarke: zeigt im Prüfwerkzeug, welcher Bau des
+     Vermittlers wirklich antwortet */
+  kopf.set("X-Vermittler", "2");
   const weiter = new Response(koerper, { status: 200, headers: kopf });
   await cache.put(anfrage, weiter.clone());
   return weiter;
