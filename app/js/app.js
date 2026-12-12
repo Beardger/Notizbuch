@@ -96,9 +96,12 @@ Q.renderNav = function () {
     (Q.menuOffen ? Q.menUInhalt() : "") + "</span>";
 };
 
-/* Klick irgendwo sonst: das Menue schliesst sich selbst. */
+/* Klick irgendwo sonst: das Menue schliesst sich selbst. Klicks auf
+   beim Rendern entfernte Knoten (z. B. das Zahnrad selbst, dessen
+   onclick die Navigation neu baut) zählen nicht als "daneben". */
 document.addEventListener("click", function (e) {
   if (!Q.menuOffen) return;
+  if (!e.target || (document.contains && !document.contains(e.target))) return;
   var huelle = document.getElementById("menU-huelle");
   if (huelle && !huelle.contains(e.target)) { Q.menuOffen = false; if (Q.render) Q.render(); }
 });
@@ -263,22 +266,22 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=43",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=43",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=43",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=43",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=43",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=43",          colore: "#4e7a52" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=43", colore: "#b8912a" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=43",        colore: "#d98e3a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=43",     colore: "#6f4a2f" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=43",       colore: "#4f8f96" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=43",         colore: "#2657a8" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=43",    colore: "#d9a441" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=43",       colore: "#7c2430" },
-  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=43",     colore: "#d4b05f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=43",       colore: "#cf3a2b" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=43",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=44",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=44",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=44",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=44",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=44",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=44",          colore: "#4e7a52" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=44", colore: "#b8912a" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=44",        colore: "#d98e3a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=44",     colore: "#6f4a2f" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=44",       colore: "#4f8f96" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=44",         colore: "#2657a8" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=44",    colore: "#d9a441" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=44",       colore: "#7c2430" },
+  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=44",     colore: "#d4b05f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=44",       colore: "#cf3a2b" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=44",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -1903,6 +1906,8 @@ Q.viewWerkzeuge = function () {
     '<div style="margin-top:12px"><button class="btn" onclick="Q.kopiere(document.getElementById(\'tutor-block\').textContent, this)">In die Zwischenablage kopieren</button>' +
     '<button class="btn ghost" onclick="Q.scaricaTesto(\'block-tutor.txt\', document.getElementById(\'tutor-block\').textContent)">Als .txt herunterladen</button></div>' +
     "</div>" +
+    Q.karteAdoptierte() +
+    Q.karteBackup() +
     '<div class="card"><h3>Die Stimme</h3>' +
     '<p class="sub">' + Q.i("Die Stimme, die die Wörter liest. „Automatisch“ ist die beste des Rechners.") + "</p>" +
     '<select class="voce-scelta" onchange="Q.waehleStimmeN(parseInt(this.value, 10))">' +
@@ -1919,7 +1924,7 @@ Q.viewWerkzeuge = function () {
       var chips = Q.SCHRIFTEN.filter(function (f) { return slot.fonten.indexOf(f.id) >= 0; }).map(function (f) {
         var aktiv = (Q.schrift(slot.id) || "standard") === f.id;
         return '<button type="button" onclick="Q.waehleSchrift(\'' + slot.id + '\', \'' + (f.id === "standard" ? "" : f.id) + '\')"' +
-          ' style="cursor:pointer;font-family:' + (f.stack || "inherit") + ';text-align:center;border-radius:10px;padding:7px 13px;' +
+          ' style="cursor:pointer;font-family:' + (f.stack || "inherit").replace(/"/g, "&quot;") + ';text-align:center;border-radius:10px;padding:7px 13px;' +
           'border:1.5px solid ' + (aktiv ? "var(--accent)" : "var(--line)") + ';' +
           'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ';' +
           'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';font-weight:600;font-size:14.5px">' + Q.esc(f.nome) + "</button>";
@@ -1927,8 +1932,6 @@ Q.viewWerkzeuge = function () {
       return '<div style="margin:12px 0 0"><b>' + slot.nome + ':</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' + chips + "</div></div>";
     }).join("") +
     "</div>" +
-    Q.karteAdoptierte() +
-    Q.karteBackup() +
     "</div>";
 };
 
