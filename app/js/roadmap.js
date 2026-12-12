@@ -304,7 +304,7 @@ Q.tutorHeader = function () {
     {
       normal: "Language register: normal standard German — clear, natural Hochdeutsch of everyday life and writing. When a word or construction is strongly colloquial or strongly elevated, mark it as such in passing.",
       akademisch: "Language register: gehoben, academic. Write elevated, precise, written-style German — the register of essays, lectures and serious newspapers — and expect the same register from me. Rare words get a brief German explanation right away.",
-      umgangssprachlich: "Language register: umgangssprachlich. Teach and speak in relaxed, spoken German the way educated people actually talk, still correct. When the written standard differs noticeably from what you said, give the standard form in passing; the grammar in the exercises stays standard."
+      alltag: "Language register: everyday German (Alltag). Teach and speak in relaxed, spoken German the way educated people actually talk, still correct. When the written standard differs noticeably from what you said, give the standard form in passing; the grammar in the exercises stays standard."
     }[Q.register()] || "Language register: normal standard German — clear, natural Hochdeutsch of everyday life and writing. When a word or construction is strongly colloquial or strongly elevated, mark it as such in passing.",
     "",
     "Length first: this lesson lasts exactly " + n + " exchanges, then it closes. An exchange is one reply of mine plus one reply of yours. Your reply inside exchange " + n + " — the one that follows my answer number " + n + " — carries the lesson block and ends the lesson. Until then keep teaching: no early close, no dragging. Teach dense, drill short, stop while it is still engaging.",
