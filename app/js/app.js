@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=27",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=27",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=27",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=27",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=27",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=27",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=27",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=27",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=27", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=27",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=27",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=27",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=27",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=27",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=27",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=28",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=28",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=28",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=28",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=28",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=28",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=28",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=28",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=28", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=28",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=28",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=28",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=28",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=28",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=28",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -621,7 +621,28 @@ Q.viewPfad = function () {
 
   var html = hinweis + keinStore + keineLektionen + willkommen;
 
-  html += '<div class="card"><div style="display:flex;align-items:center"><h3 style="margin:0">Der Lernpfad</h3></div>' +
+  /* Die Themenwelten hängen nun am Titel selbst: kleine Griffe
+     mit Kerbe, das gewählte zieht sich hoch und färbt sich; die
+     Wahl bleibt gespeichert. */
+  var griffe = "";
+  Q.CATEGORIE.forEach(function (c2) {
+    var aktiv = c2.id === Q.pfadTab();
+    var n = Q.PERCORSO.filter(function (r) { return r.cat === c2.id; }).length;
+    griffe += '<button type="button" role="tab" aria-selected="' + aktiv + '" data-tip="' + Q.esc(c2.titel) + '"' +
+      ' onclick="Q.waehlePfadTab(\'' + c2.id + '\')"' +
+      ' style="display:flex;align-items:center;gap:7px;font-family:inherit;font-weight:600;font-size:13.5px;' +
+      'padding:8px 13px 17px;margin-bottom:2px;margin-top:' + (aktiv ? "0" : "5px") + ';cursor:pointer;border:none;border-radius:9px 9px 0 0;' +
+      'clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);' +
+      'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
+      'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' +
+      '<span style="display:inline-flex;width:14px;height:14px">' + (c2.icona || "") + "</span>" + Q.esc(c2.titolo) +
+      '<span style="font-size:10.5px;font-weight:400;padding:1px 7px;border-radius:999px;' +
+      'background:' + (aktiv ? "var(--accent-ink)" : "var(--line)") + ";color:" + (aktiv ? "var(--accent)" : "var(--ink)") + ';">' + n + "</span></button>";
+  });
+
+  html += '<div class="card"><div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">' +
+    '<h3 style="margin:0 0 4px">Der Lernpfad</h3>' +
+    '<div role="tablist" style="display:flex;gap:5px;align-items:flex-end;flex-wrap:wrap">' + griffe + "</div></div>" +
     (Q.LEZIONI.length ? "" : '<p class="hint">' + Q.i("Die hinzugefügten Lektionen erscheinen unten unter ihren Themen.") + "</p>");
 
   var renderThemen = function (liste) {
@@ -662,11 +683,8 @@ Q.viewPfad = function () {
     return h;
   };
 
-  /* Die Themenwelten hängen nicht mehr oben, sie kommen aus
-     einer Mappe am rechten Rand: schmale Griffel, das gewählte
-     zieht sich heraus und färbt sich; die Wahl bleibt
-     gespeichert. Aufgebaut wird die Leiste unten, hinter dem
-     Inhalt. */
+  /* Die Themenwelten hängen nun am Titel oben; hier nur der
+     Inhalt der gewählten Welt. */
 
   var cat = Q.CATEGORIE.filter(function (c) { return c.id === Q.pfadTab(); })[0] || Q.CATEGORIE[0];
   var themen = Q.PERCORSO.filter(function (r) { return r.cat === cat.id; });
@@ -675,9 +693,9 @@ Q.viewPfad = function () {
     espandi = '<button class="btn' + (Q.tuttiGruppiAperti() ? "" : " ghost") + '" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.espandiGruppi()">Alles aufklappen</button>';
   }
   var linke = '<div class="cat" style="flex:1 1 330px;min-width:280px">' +
-    '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">' +
+    '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px">' +
     '<p class="cat-sub" style="margin:0;flex:1 1 220px">' + Q.esc(cat.sotto) + "</p>" +
-    Q.schwierigkeitWahl(true) + espandi + "</div>";
+    espandi + "</div>";
   if (cat.id === "grammatik" && Q.GRUPPI_GRAMM) {
     Q.GRUPPI_GRAMM.forEach(function (g) {
       var drin = themen.filter(function (r) { return r.gruppo === g.id; });
@@ -707,24 +725,19 @@ Q.viewPfad = function () {
     rechte = '<p class="hint" style="margin:0">' + Q.i("Klicke links auf eine Lektion, um ihren Inhalt hier zu sehen.") + "</p>";
   }
 
-  /* Die Mappe: schmale Griffel am rechten Rand, die aus der
-     Karte herausragen wie Akten aus einer Mappe; das gewählte
-     blättert sich heraus. Auf schmalen Bildschirmen rutscht die
-     Leiste unter den Inhalt. */
-  var leiste = '<div role="tablist" aria-orientation="vertical" style="display:flex;flex-direction:column;gap:9px;align-items:flex-end;flex:0 0 auto;padding:6px 0;margin:6px -30px 6px 0">';
-  Q.CATEGORIE.forEach(function (c2) {
-    var aktiv = c2.id === Q.pfadTab();
-    var n = Q.PERCORSO.filter(function (r) { return r.cat === c2.id; }).length;
-    leiste += '<button type="button" role="tab" aria-selected="' + aktiv + '" data-tip="' + Q.esc(c2.titel) + '"' +
-      ' onclick="Q.waehlePfadTab(\'' + c2.id + '\')"' +
-      ' style="writing-mode:vertical-rl;display:flex;align-items:center;gap:7px;font-family:inherit;font-weight:600;font-size:14px;' +
-      'padding:' + (aktiv ? "18px 12px" : "12px 9px") + ';cursor:pointer;' +
-      'border:1px solid var(--line);border-radius:0 10px 10px 0;' +
+  /* Der alte Platz der Themenleiste: nun die Schwierigkeit, als
+     schmale Griffel am rechten Rand, die aus der Karte
+     herausragen; das gewählte blättert sich heraus. Auf schma-
+     len Bildschirmen rutscht die Leiste unter den Inhalt. */
+  var leiste = '<div role="group" aria-label="Schwierigkeit" style="display:flex;flex-direction:column;gap:9px;align-items:flex-end;flex:0 0 auto;padding:6px 0;margin:6px -30px 6px 0">';
+  Q.SCHWIERIGKEITEN.forEach(function (s) {
+    var aktiv = s.id === Q.schwierigkeit();
+    leiste += '<button type="button" data-tip="' + Q.esc(s.kurz) + '"' +
+      ' onclick="Q.waehleSchwierigkeit(\'' + s.id + '\')"' +
+      ' style="writing-mode:vertical-rl;font-family:inherit;font-weight:600;font-size:13px;padding:12px 8px;cursor:pointer;' +
+      'border:1px solid var(--line);border-radius:0 9px 9px 0;' +
       'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
-      'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' +
-      '<span style="display:inline-flex;width:15px;height:15px">' + (c2.icona || "") + "</span>" + Q.esc(c2.titolo) +
-      '<span style="font-size:10.5px;font-weight:400;padding:7px 3px;border-radius:999px;' +
-      'background:' + (aktiv ? "var(--accent-ink)" : "var(--line)") + ";color:" + (aktiv ? "var(--accent)" : "var(--ink)") + ';">' + n + "</span></button>";
+      'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' + Q.esc(s.nome) + "</button>";
   });
   leiste += "</div>";
 
@@ -2019,6 +2032,13 @@ Q.entdeckenParse = function (html) {
      Wort des Tages */
   var slug = null, lies = sektion.match(/<a\s[^>]*href="(\/wiki\/[^":#]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?Weiterlesen/i);
   if (lies && lies[1] !== "/wiki/Hauptseite") slug = lies[1].replace(/^\/wiki\//, "");
+  /* das Wort des Tages steht fett: der erste Link in <b>, bevor
+     man den letzten der Sektion nimmt — die Beschreibung verweist
+     gern auf andere Wörter */
+  if (!slug) {
+    var fett = sektion.match(/<b[^>]*>\s*<a\s[^>]*href="\/wiki\/([^":#]+)"/i);
+    if (fett && fett[1] !== "Hauptseite") slug = fett[1];
+  }
   if (!slug) {
     var alle = (sektion.match(/<a\s[^>]*href="\/wiki\/([^":#]+)"/g) || [])
       .filter(function (a) { return a.indexOf("Hauptseite") === -1; });

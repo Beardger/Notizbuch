@@ -14,12 +14,12 @@ set -u
 # (`~/.local/share/pipx/venvs/piper-tts/bin/python3 -m piper.download_voices`
 # senza argomenti lo elenca) e aggiungi una riga qui, con uno slot libero
 # (MALE1..MALE3, FEMALE1..FEMALE3).
-VOCI="MALE1:de_DE-thorsten-medium FEMALE1:de_DE-eva_k-x_low FEMALE2:de_DE-ramona-low"
+VOCI="MALE1:de_DE-thorsten-high FEMALE1:de_DE-eva_k-x_low FEMALE2:de_DE-ramona-low"
 DIR_VOCI="$HOME/.local/share/piper-voices"
 CONF_MODULI="/etc/speech-dispatcher/modules/piper-generic.conf"
 CONF_PRINC="/etc/speech-dispatcher/speechd.conf"
-DEFAULT="${VOCI%% *}"          # MALE1:de_DE-thorsten-medium
-DEFAULT="${DEFAULT#*:}"        # de_DE-thorsten-medium
+DEFAULT="${VOCI%% *}"          # MALE1:de_DE-thorsten-high
+DEFAULT="${DEFAULT#*:}"        # de_DE-thorsten-high
 
 say() { printf '%s\n' "$*"; }
 
@@ -64,7 +64,7 @@ if [ "${1:-}" = "ripara" ]; then
   systemctl --user restart speech-dispatcher.socket 2>/dev/null \
     || systemctl --user restart speech-dispatcher.service 2>/dev/null || true
   sleep 1
-  if spd-say -o piper-generic -y de_DE-thorsten-medium "Repariert."; then
+  if spd-say -o piper-generic -y "$DEFAULT" "Repariert."; then
     say "A posto. Riavvia Firefox del tutto: killall firefox"
   else
     say "Non ancora: guarda journalctl --user -u speech-dispatcher"
