@@ -139,7 +139,7 @@ Q.FORMATO = [
 
 Q.SCHWIERIGKEITEN = [
   { id: "leicht", nome: "Leicht", kurz: "Unterstützend und geduldig." },
-  { id: "mittel", nome: "Mittel", kurz: "Hilft, korrigiert und fordert — im rechten Maß." },
+  { id: "mittel", nome: "Mittel", kurz: "Hilft und fordert." },
   { id: "schwer", nome: "Schwer", kurz: "Fordert Präzision, korrigiert alles." }
 ];
 

@@ -338,7 +338,22 @@ Q.viewVerbi = function () {
       Q.esc(x.inf.charAt(0).toUpperCase() + x.inf.slice(1)) + (irregolare ? "<sup>*</sup>" : "") + "</button>";
   }).join("");
 
-  var coppia = function (b1, b2) { return '<div class="vcoppia">' + b1 + b2 + "</div>"; };
+  /* Zwei Zeiten in einem Raster: die Pronomen und die Formen
+     stehen in gemeinsamen Spalten, Zeile für Zeile — so bleibt
+     das „ich“ des Präsens über dem des Perfekts, und die langen
+     zusammengesetzten Formen bekommen mehr Platz, bevor sie
+     umbrechen. */
+  var coppia = function (tit1, forme1, tit2, forme2) {
+    var h = '<div class="vtense" style="display:grid;grid-template-columns:78px minmax(90px,1fr) 78px minmax(104px,1.15fr);column-gap:12px;row-gap:0;align-items:baseline;margin-bottom:12px">';
+    h += '<h5 style="grid-column:1/3">' + tit1 + '</h5><h5 style="grid-column:3/5">' + tit2 + "</h5>";
+    for (var i = 0; i < pers.length; i++) {
+      h += '<span class="vper" style="border-bottom:1px dotted var(--line)">' + pers[i] + "</span>" +
+        '<span class="vform" style="text-align:left;border-bottom:1px dotted var(--line)">' + Q.esc(forme1[i]) + "</span>" +
+        '<span class="vper" style="border-bottom:1px dotted var(--line)">' + pers[i] + "</span>" +
+        '<span class="vform" style="text-align:left;border-bottom:1px dotted var(--line)">' + Q.esc(forme2[i]) + "</span>";
+    }
+    return h + "</div>";
+  };
 
   var h = '<div class="card"><h3>Verbum: ' + Q.esc(v.inf.charAt(0).toUpperCase() + v.inf.slice(1)) +
     '<span class="badge' + (v.regolare ? " grey" : "") + '" style="margin-left:10px">' + (v.regolare ? "schwach" : "stark/unregelmäßig") + "</span></h3>" +
@@ -355,14 +370,14 @@ Q.viewVerbi = function () {
     '<div class="verb-cols">' +
     '<div class="vcol">' +
       "<h4>Indikativ</h4>" +
-      coppia(blocco("Präsens", v.t.pres), blocco("Perfekt", C.perf)) +
-      coppia(blocco("Präteritum", v.t.prät), blocco("Plusquamperfekt", C.plus)) +
-      coppia(blocco("Futur I", C.fut1), blocco("Futur II", C.fut2)) +
+      coppia("Präsens", v.t.pres, "Perfekt", C.perf) +
+      coppia("Präteritum", v.t.prät, "Plusquamperfekt", C.plus) +
+      coppia("Futur I", C.fut1, "Futur II", C.fut2) +
       "</div>" +
     '<div class="vcol">' +
       "<h4>Konjunktiv</h4>" +
-      coppia(blocco("Konjunktiv II", v.t.konj2), blocco("Konjunktiv II Perfekt", C.konj2Perf)) +
-      coppia(blocco("Konjunktiv I", v.t.KI), blocco("Konjunktiv I Perfekt", C.kiPerf)) +
+      coppia("Konjunktiv I", v.t.KI, "Konjunktiv I Perfekt", C.kiPerf) +
+      coppia("Konjunktiv II", v.t.konj2, "Konjunktiv II Perfekt", C.konj2Perf) +
       "<h4>Imperativ</h4>" +
       (v.t.impr ? blocco("Gegenwart", v.t.impr, persImp) : '<p class="hint">Ohne Imperativ.</p>') +
       "</div></div>" +

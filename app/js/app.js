@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=28",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=28",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=28",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=28",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=28",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=28",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=28",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=28",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=28", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=28",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=28",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=28",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=28",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=28",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=28",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=29",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=29",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=29",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=29",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=29",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=29",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=29",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=29",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=29", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=29",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=29",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=29",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=29",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=29",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=29",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -621,28 +621,35 @@ Q.viewPfad = function () {
 
   var html = hinweis + keinStore + keineLektionen + willkommen;
 
-  /* Die Themenwelten hängen nun am Titel selbst: kleine Griffe
-     mit Kerbe, das gewählte zieht sich hoch und färbt sich; die
-     Wahl bleibt gespeichert. */
+  /* Der Lernpfad liegt als Buch da, die Themenwelten sind seine
+     Lesebänder: sie treten über den Rand des Buches hinaus, das
+     gewählte zieht sich am weitesten heraus und färbt sich; ein
+     Klick zieht das Band und schlägt die Seite auf. */
   var griffe = "";
   Q.CATEGORIE.forEach(function (c2) {
     var aktiv = c2.id === Q.pfadTab();
     var n = Q.PERCORSO.filter(function (r) { return r.cat === c2.id; }).length;
+    var grund = aktiv ? "var(--accent)" : "var(--bg-soft)";
     griffe += '<button type="button" role="tab" aria-selected="' + aktiv + '" data-tip="' + Q.esc(c2.titel) + '"' +
       ' onclick="Q.waehlePfadTab(\'' + c2.id + '\')"' +
-      ' style="display:flex;align-items:center;gap:7px;font-family:inherit;font-weight:600;font-size:13.5px;' +
-      'padding:8px 13px 17px;margin-bottom:2px;margin-top:' + (aktiv ? "0" : "5px") + ';cursor:pointer;border:none;border-radius:9px 9px 0 0;' +
-      'clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);' +
-      'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
+      ' style="display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-weight:600;font-size:13px;' +
+      'padding:' + (aktiv ? "14px 14px 8px" : "10px 12px 7px") + ';cursor:pointer;border:none;' +
+      'margin-top:-32px;align-self:flex-start;' +
+      'clip-path:polygon(0 0,50% 15%,100% 0,100% 100%,0 100%);' +
+      'background:linear-gradient(to bottom,' + grund + ' 0 70%,rgba(0,0,0,.14) 70% 82%,' + grund + ' 82% 100%);' +
       'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' +
       '<span style="display:inline-flex;width:14px;height:14px">' + (c2.icona || "") + "</span>" + Q.esc(c2.titolo) +
       '<span style="font-size:10.5px;font-weight:400;padding:1px 7px;border-radius:999px;' +
       'background:' + (aktiv ? "var(--accent-ink)" : "var(--line)") + ";color:" + (aktiv ? "var(--accent)" : "var(--ink)") + ';">' + n + "</span></button>";
   });
 
-  html += '<div class="card"><div style="display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap">' +
-    '<h3 style="margin:0 0 4px">Der Lernpfad</h3>' +
-    '<div role="tablist" style="display:flex;gap:5px;align-items:flex-end;flex-wrap:wrap">' + griffe + "</div></div>" +
+  html += '<div class="card"><div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;row-gap:28px">' +
+    '<div style="font-family:Georgia,serif;font-size:20px;font-weight:700;position:relative;margin:2px 10px 12px 4px;' +
+    'padding:13px 26px 11px 18px;border:1px solid var(--line);border-radius:3px 10px 10px 3px;' +
+    'background:linear-gradient(to right,var(--bg-soft),var(--card));box-shadow:1px 2px 4px rgba(0,0,0,.12)">Der Lernpfad' +
+    '<span style="position:absolute;top:3px;bottom:3px;right:-7px;width:6px;border-radius:0 3px 3px 0;' +
+    'background:repeating-linear-gradient(to bottom,var(--line) 0 2px,transparent 2px 5px)"></span></div>' +
+    '<div role="tablist" style="display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;margin-left:-6px">' + griffe + "</div></div>" +
     (Q.LEZIONI.length ? "" : '<p class="hint">' + Q.i("Die hinzugefügten Lektionen erscheinen unten unter ihren Themen.") + "</p>");
 
   var renderThemen = function (liste) {
@@ -1927,11 +1934,11 @@ Q.initDrag = function () {
   });
 };
 /* ---------- Entdecken: die Wörter des Tages ----------
-   Ein Wort schickt das Wiktionary: seine Schnittstelle ist offen
-   und macht keine CORS-Probleme, eine schnelle Anfrage genügt.
-   Das andere kommt aus einer lokalen Liste, jedes mit seiner
-   Adresse im Wiktionary: kein Proxy, keine Wartezeit. Antwortet
-   das Wiktionary nicht, kommen beide aus der lokalen Liste. */
+   Beide Wörter kommen aus der lokalen Liste, jedes mit seiner
+   Adresse im Wiktionary; die Erklärungen holt das DWDS über den
+   Vermittler derselben Domain, sonst der Eintrag im Wiktionary.
+   Der frühere Weg über die Hauptseite des Wiktionary (Wort des
+   Tages) ist im Versuch stillgelegt: er hatte sich verrannt. */
 Q._entdecken = null;
 
 Q.entdeckenEinVersuch = function (t) {
@@ -2190,69 +2197,49 @@ Q.entdeckenFallback = function () {
   return [Q.ENTDECKEN_FALLBACK[n % Q.ENTDECKEN_FALLBACK.length],
           Q.ENTDECKEN_FALLBACK[(n + 7) % Q.ENTDECKEN_FALLBACK.length]].map(function (p) {
     return { wort: p, url: "https://de.wiktionary.org/wiki/" + encodeURIComponent(p),
-             quelle: "Wiktionary (lokale Liste)" };
+             quelle: "Notizbuch (lokale Liste)" };
   });
 };
 
 Q.entdeckenCache = function () {
   try {
     var c = JSON.parse(localStorage.getItem("notizbuch-entdecken") || "null");
-    /* v 7: die Caches alter Versionen (auch mit dem heutigen
+    /* v 8: die Caches alter Versionen (auch mit dem heutigen
        Datum) gelten nicht mehr. Und die Reservecaches (Web aus)
        bleiben nicht: beim nächsten Start versucht man das Web
        wieder. */
-    if (c && c.v === 7 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
+    if (c && c.v === 8 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
   } catch (e) {}
   return null;
 };
 
 Q.entdeckenLaden = function () {
-  if (typeof fetch !== "function") {
-    /* ohne Netz kein Cache: die lokalen Wörter zeigen sich, und
-       beim nächsten Start versucht man das Web wieder */
-    Q._entdecken = "fehler";
-    if (Q.vista === "entdecken") Q.render();
-    return;
-  }
-  Q.entdeckenWiktionary().catch(function (e) {
-    if (typeof console !== "undefined" && console.warn) console.warn("Entdecken: das Wiktionary antwortet nicht:", e && e.message);
-    return [];
-  }).then(function (web) {
-    if (!web.length) {
-      /* der Missgriff bleibt nicht im Gedächtnis: kaum startet
-         die App neu, macht sich die Anfrage ans Wiktionary von
-         selbst */
-      Q._entdecken = "fehler";
-      try { localStorage.removeItem("notizbuch-entdecken"); } catch (e) {}
+  /* Versuch: die Wörter kommen nur aus der lokalen Liste. Der
+     Weg über die Hauptseite des Wiktionary hatte sich verrannt
+     (Ripuarisch blieb stehen, wo auch immer er herkam, auch über
+     jeden Cache hinweg). Die Erklärungen kommen weiter erst aus
+     dem DWDS, sonst aus dem deutschen Teil des Wiktionary-
+     Eintrags; was nicht kommt, kommt nicht, die Karte bleibt
+     trotzdem. */
+  Q._entdecken = null;
+  var woerter = Q.entdeckenFallback();
+  try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 8, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
+  if (Q.vista === "entdecken") Q.render();
+  woerter.forEach(function (p, idx) {
+    var merke = function (feld, wert) {
+      try {
+        var c = Q.entdeckenCache();
+        if (c && c.woerter[idx] && c.woerter[idx].wort === p.wort) {
+          c.woerter[idx][feld] = wert;
+          localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
+        }
+      } catch (e) {}
       if (Q.vista === "entdecken") Q.render();
-      return;
-    }
-    var p = web[0];
-    var freie = Q.entdeckenFallback().filter(function (f) {
-      return p.wort.toLowerCase() !== f.wort.toLowerCase();
-    });
-    var woerter = [p].concat(freie.slice(0, 2 - 1));
-    Q._entdecken = null;
-    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 7, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
-    if (Q.vista === "entdecken") Q.render();
-    /* für beide Wörter: die Definition erst aus dem DWDS, sonst
-       aus dem deutschen Teil des Wiktionary-Eintrags; was nicht
-       kommt, kommt nicht, die Karte bleibt trotzdem */
-    woerter.forEach(function (p, idx) {
-      var merke = function (feld, wert) {
-        try {
-          var c = Q.entdeckenCache();
-          if (c && c.woerter[idx] && c.woerter[idx].wort === p.wort) {
-            c.woerter[idx][feld] = wert;
-            localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
-          }
-        } catch (e) {}
-        if (Q.vista === "entdecken") Q.render();
-      };
-      Q.entdeckenDwds(p.wort)
-        .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
-        .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
-    });
+    };
+    if (typeof fetch !== "function") return;
+    Q.entdeckenDwds(p.wort)
+      .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
+      .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
   });
 };
 
@@ -2274,10 +2261,10 @@ Q.entdeckenKarte = function (woerter, fallback) {
   var rest = fallback
     ? '<p class="hint">' + Q.i("Das Wiktionary antwortet nicht: Wörter aus der lokalen Liste.") + ' <button class="btn ghost" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.entdeckenNochmal()">Noch einmal versuchen</button></p>'
     : "";
-  var sorgenti = fallback
-    ? Q.i("Wörter aus dem ") + '<a href="https://de.wiktionary.org/wiki/Hauptseite" target="_blank" rel="noopener noreferrer">Wiktionary</a>.'
-    : Q.i("Wörter aus dem ") + '<a href="https://de.wiktionary.org/wiki/Hauptseite" target="_blank" rel="noopener noreferrer">Wiktionary</a>' +
-      Q.i(", Erklärungen aus dem ") + '<a href="https://www.dwds.de" target="_blank" rel="noopener noreferrer">DWDS</a>.';
+  var sorgenti = Q.i("Wörter aus der lokalen Liste des Notizbuchs, Erklärungen aus dem ") +
+    '<a href="https://www.dwds.de" target="_blank" rel="noopener noreferrer">DWDS</a>' +
+    Q.i(", sonst aus dem ") +
+    '<a href="https://de.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a>.';
   return '<div class="card"><h3>Wörter von heute</h3>' +
     '<p class="sub scopri-sorgenti">' + sorgenti + '</p>' +
     '<div class="scopri-griglia">' + woerter.map(function (p) {
