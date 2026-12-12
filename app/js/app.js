@@ -1936,7 +1936,11 @@ Q.entdeckenWiktionary = function () {
 
 Q.entdeckenAbschnittWiktionary = function () {
   var base = "https://de.wiktionary.org/w/api.php";
-  var verzeichnis = base + "?action=parse&page=Hauptseite&prop=sections&format=json&formatversion=2&origin=*";
+  /* der Tagesstempel an der Adresse hält jede Zwischenschicht
+     (Browser-Cache, CDN) davon ab, gestern zu antworten: dieselbe
+     Adresse gilt nur für denselben Tag */
+  var frisch = "&frisch=" + Q.oggi().replace(/-/g, "");
+  var verzeichnis = base + "?action=parse&page=Hauptseite&prop=sections&format=json&formatversion=2&origin=*" + frisch;
   return Q.entdeckenEinVersuch({ url: verzeichnis, zeit: 10000 }).then(function (text) {
     var daten = JSON.parse(text);
     var liste = (daten && daten.parse && daten.parse.sections) || [];
@@ -1945,7 +1949,7 @@ Q.entdeckenAbschnittWiktionary = function () {
       if (/wort\s+des\s+tages/i.test(liste[i].line || "")) { num = liste[i].index; break; }
     }
     if (num === "") throw new Error("Sektion nicht gefunden");
-    var sektion = base + "?action=parse&page=Hauptseite&prop=text&section=" + num + "&format=json&formatversion=2&origin=*";
+    var sektion = base + "?action=parse&page=Hauptseite&prop=text&section=" + num + "&format=json&formatversion=2&origin=*" + frisch;
     return Q.entdeckenEinVersuch({ url: sektion, zeit: 15000 }).then(function (t2) {
       var d2 = JSON.parse(t2);
       var html = d2 && d2.parse && d2.parse.text;
@@ -1958,7 +1962,7 @@ Q.entdeckenAbschnittWiktionary = function () {
 };
 
 Q.entdeckenGanzeSeite = function () {
-  var api = "https://de.wiktionary.org/w/api.php?action=parse&page=Hauptseite&prop=text&format=json&formatversion=2&origin=*";
+  var api = "https://de.wiktionary.org/w/api.php?action=parse&page=Hauptseite&prop=text&format=json&formatversion=2&origin=*&frisch=" + Q.oggi().replace(/-/g, "");
   return Q.entdeckenEinVersuch({ url: api, zeit: 20000 }).then(function (text) {
     var daten = JSON.parse(text);
     var html = daten && daten.parse && daten.parse.text;
@@ -2149,11 +2153,11 @@ Q.entdeckenFallback = function () {
 Q.entdeckenCache = function () {
   try {
     var c = JSON.parse(localStorage.getItem("notizbuch-entdecken") || "null");
-    /* v 4: die Caches alter Versionen (auch mit dem heutigen
+    /* v 5: die Caches alter Versionen (auch mit dem heutigen
        Datum) gelten nicht mehr. Und die Reservecaches (Web aus)
        bleiben nicht: beim nächsten Start versucht man das Web
        wieder. */
-    if (c && c.v === 4 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
+    if (c && c.v === 5 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
   } catch (e) {}
   return null;
 };
@@ -2185,7 +2189,7 @@ Q.entdeckenLaden = function () {
     });
     var woerter = [p].concat(freie.slice(0, 2 - 1));
     Q._entdecken = null;
-    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 4, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
+    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 5, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
     if (Q.vista === "entdecken") Q.render();
     /* für beide Wörter: die Definition erst aus dem DWDS, sonst
        aus dem deutschen Teil des Wiktionary-Eintrags; was nicht

@@ -138,8 +138,8 @@ Q.FORMATO = [
 ].join("\n");
 
 Q.SCHWIERIGKEITEN = [
-  { id: "leicht", nome: "Leicht", kurz: "Unterstützend, geduldig, folgt dir." },
-  { id: "mittel", nome: "Mittel", kurz: "Ausgewogen — wie bisher." },
+  { id: "leicht", nome: "Leicht", kurz: "Unterstützend und geduldig." },
+  { id: "mittel", nome: "Mittel", kurz: "Hilft, korrigiert und fordert — im rechten Maß." },
   { id: "schwer", nome: "Schwer", kurz: "Fordert Präzision, korrigiert alles." }
 ];
 
