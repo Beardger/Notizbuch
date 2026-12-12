@@ -78,17 +78,64 @@ Q.TABS = [
 /* ---------- Rahmen ---------- */
 Q.renderNav = function () {
   var n = Q.carteScadenza().length;
-  document.getElementById("nav").innerHTML = Q.TABS.map(function (t) {
+  var tabs = Q.TABS.map(function (t) {
     var badge = (t[0] === "wiederholen" && n) ? " (" + n + ")" : "";
     return '<button class="' + (Q.vista === t[0] ? "active" : "") + '" onclick="Q.vai(\'' + t[0] + '\')">' + t[1] + badge + "</button>";
   }).join("");
+  /* Das kleine Menü: Sprachniveau und Tutor-Schwierigkeit. Als div
+     statt button, damit die Tab-Stile der Themen nicht zugreifen. */
+  document.getElementById("nav").innerHTML = tabs +
+    '<span style="position:relative;display:inline-block;margin-left:auto">' +
+    '<div role="button" tabindex="0" aria-expanded="' + (Q.menuOffen ? "true" : "false") + '"' +
+    ' title="Sprachniveau und Tutor-Schwierigkeit"' +
+    ' onclick="Q.menUmschalten()" style="cursor:pointer;padding:12px 12px 10px;font-size:18px;line-height:1;color:' +
+    (Q.menuOffen ? "var(--ink)" : "var(--muted)") + '">⚙</div>' +
+    (Q.menuOffen ? Q.menUInhalt() : "") + "</span>";
+};
+
+Q.NIVEAUS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+Q.niveau = function () {
+  try { return localStorage.getItem("notizbuch-niveau") || "B2"; } catch (e) { return "B2"; }
+};
+
+Q.waehleNiveau = function (nv) {
+  try { if (Q.NIVEAUS.indexOf(nv) >= 0) localStorage.setItem("notizbuch-niveau", nv); } catch (e) {}
+  if (Q.render) Q.render();
+};
+
+Q.menUmschalten = function () { Q.menuOffen = !Q.menuOffen; if (Q.render) Q.render(); };
+
+Q.menUInhalt = function () {
+  var nivel = Q.niveau();
+  var chips = Q.NIVEAUS.map(function (nv) {
+    var a = nv === nivel;
+    return '<div role="button" tabindex="0" onclick="Q.waehleNiveau(\'' + nv + '\')" style="cursor:pointer;text-align:center;padding:6px 0;' +
+      'border:1px solid ' + (a ? "var(--accent)" : "var(--line)") + ';border-radius:8px;' +
+      'background:' + (a ? "var(--accent)" : "transparent") + ';color:' + (a ? "var(--accent-ink)" : "var(--ink)") +
+      ';font-weight:600;font-size:13px">' + nv + "</div>";
+  }).join("");
+  var schw = Q.SCHWIERIGKEITEN.map(function (sv) {
+    var a = sv.id === Q.schwierigkeit();
+    return '<div role="button" tabindex="0" onclick="Q.waehleSchwierigkeit(\'' + sv.id + '\')" style="cursor:pointer;padding:8px 10px;' +
+      'border:1px solid ' + (a ? "var(--accent)" : "var(--line)") + ';border-radius:10px;margin-top:6px;' +
+      (a ? "background:var(--accent);" : "") + 'color:' + (a ? "var(--accent-ink)" : "var(--ink)") + '">' +
+      '<div style="font-weight:700;font-size:13.5px">' + Q.esc(sv.nome) + "</div>" +
+      '<div style="font-size:12px;opacity:.8">' + Q.esc(sv.kurz) + "</div></div>";
+  }).join("");
+  return '<div style="position:absolute;top:calc(100% - 8px);right:0;z-index:90;background:var(--card);' +
+    'border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:14px;min-width:230px">' +
+    '<div style="font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Sprachniveau</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">' + chips + "</div>" +
+    '<div style="font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:14px">Tutor-Schwierigkeit</div>' +
+    schw + "</div>";
 };
 
 Q.vai = function (v) {
   /* Wiederholen erneut, während eine Sitzung läuft: zurück zur
      Wahl, wie „← Zurück“. */
   if (v === Q.vista && v === "wiederholen" && Q._sess) { Q.annulla(); return; }
-  Q.vista = v; Q.ui().vista = v; Q.uiSalva(); Q.render(); window.scrollTo(0, 0);
+  Q.menuOffen = false; Q.vista = v; Q.ui().vista = v; Q.uiSalva(); Q.render(); window.scrollTo(0, 0);
 };
 
 Q.render = function () {
@@ -107,22 +154,22 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=37",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=37",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=37",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=37",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=37",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=37",          colore: "#4e7a52" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=37", colore: "#b8912a" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=37",        colore: "#d98e3a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=37",     colore: "#6f4a2f" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=37",       colore: "#4f8f96" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=37",         colore: "#2657a8" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=37",    colore: "#d9a441" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=37",       colore: "#7c2430" },
-  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=37",     colore: "#d4b05f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=37",       colore: "#cf3a2b" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=37",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=38",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=38",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=38",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=38",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=38",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=38",          colore: "#4e7a52" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=38", colore: "#b8912a" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=38",        colore: "#d98e3a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=38",     colore: "#6f4a2f" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=38",       colore: "#4f8f96" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=38",         colore: "#2657a8" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=38",    colore: "#d9a441" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=38",       colore: "#7c2430" },
+  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=38",     colore: "#d4b05f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=38",       colore: "#cf3a2b" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=38",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -458,10 +505,10 @@ Q.ui = function () {
     try { Q._ui = JSON.parse(localStorage.getItem("notizbuch-ui") || "{}"); } catch (e) { Q._ui = {}; }
     if (!Q._ui.v || Q._ui.v < 3) {
       Q._ui.v = 3;
-      if (!Q._ui.cat) Q._ui.cat = { grammatik: true, kultur: true, kunst: true, musik: true, wissenschaft: true, lebendig: true };
+      if (!Q._ui.cat) Q._ui.cat = { grammatik: true, kultur: true, wissenschaft: true, lebendig: true };
       Q._ui.note = {};
     }
-    if (!Q._ui.cat) Q._ui.cat = { grammatik: true, kultur: true, kunst: true, musik: true, wissenschaft: true, lebendig: true };
+    if (!Q._ui.cat) Q._ui.cat = { grammatik: true, kultur: true, wissenschaft: true, lebendig: true };
     if (typeof Q._ui.aperta !== "string") Q._ui.aperta = "";
   }
   return Q._ui;
@@ -777,29 +824,11 @@ Q.viewPfad = function () {
     rechte = '<p class="hint" style="margin:0">' + Q.i("Klicke links auf eine Lektion, um ihren Inhalt hier zu sehen.") + "</p>";
   }
 
-  /* Der alte Platz der Themenleiste: nun die Schwierigkeit, als
-     schmale Griffel am rechten Rand, die aus der Karte
-     herausragen; das gewählte blättert sich heraus. Auf schma-
-     len Bildschirmen rücken die Griffel neben die Themenliste,
-     der Lektionsinhalt wandert darunter. */
-  var leiste = '<div role="group" aria-label="Schwierigkeit" class="pfad-leiste" style="display:flex;flex-direction:column;gap:9px;align-items:flex-end;flex:0 0 auto;padding:6px 0;margin:6px -30px 6px 0">';
-  Q.SCHWIERIGKEITEN.forEach(function (s) {
-    var aktiv = s.id === Q.schwierigkeit();
-    leiste += '<button type="button" data-tip="' + Q.esc(s.kurz) + '"' +
-      ' onclick="Q.waehleSchwierigkeit(\'' + s.id + '\')"' +
-      ' style="writing-mode:vertical-rl;font-family:inherit;font-weight:600;font-size:13px;padding:12px 8px;cursor:pointer;' +
-      'border:1px solid var(--line);border-radius:0 9px 9px 0;' +
-      'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
-      'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' + Q.esc(s.nome) + "</button>";
-  });
-  leiste += "</div>";
-
   html += '<style>@media (max-width:700px){' +
     '.pfad-links{min-width:0 !important;flex:1 1 190px !important}' +
-    '.pfad-leiste{order:2 !important;margin:6px -18px 6px 0 !important}' +
     '.pfad-rechte{order:3 !important;flex:1 1 100% !important}}</style>';
   html += '<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">' + linke +
-    '<div class="cat pfad-rechte" style="flex:1.4 1 360px;min-width:280px">' + rechte + "</div>" + leiste + "</div>";
+    '<div class="cat pfad-rechte" style="flex:1.4 1 360px;min-width:280px">' + rechte + "</div></div>";
   return html + "</div>";
 };
 
@@ -1629,7 +1658,7 @@ Q.filterKarte = function (id, q) {
 Q.themaDesTages = function () {
   var uebrig = Q.PERCORSO.filter(function (r) { return !Q.isFatto(r.chiave); });
   if (!uebrig.length) return null;
-  var gewicht = { grammatik: 1, kultur: 3, kunst: 3, musik: 3, wissenschaft: 3, lebendig: 3 };
+  var gewicht = { grammatik: 1, kultur: 3, wissenschaft: 3, lebendig: 3 };
   var g = Q.oggi(), h = 0;
   for (var i = 0; i < g.length; i++) h = (h * 31 + g.charCodeAt(i)) % 99991;
   var cats = Q.CATEGORIE.filter(function (c) {
@@ -1665,12 +1694,6 @@ Q.titelSchluessel = function (chiave) {
   return t;
 };
 
-Q.niveauSchluessel = function (chiave) {
-  var t = null;
-  Q.PERCORSO.forEach(function (r) { if (r.chiave === chiave) t = r.livello; });
-  return t || "B2";
-};
-
 /* Ein Wort auf dem Lernpfad, das die Stufe wechselt; die Beschreibungen
    der Stufen stehen nur in den Werkzeugen, damit der Pfad schmal bleibt. */
 Q.schwierigkeitWahl = function (kompakt) {
@@ -1700,7 +1723,7 @@ Q.tutorBlock = function (proChiave) {
   var zeilen = Q.tutorHeader().split("\n");
   zeilen.push("- Topics already completed on the learning path: " + (fertige.length ? fertige.join(", ") : "none yet"));
   if (proChiave) {
-    zeilen.push("- Suggested topic for today: " + (Q.titelSchluessel(proChiave) || proChiave) + " (key: " + proChiave + ", level: " + Q.niveauSchluessel(proChiave) + ")");
+    zeilen.push("- Suggested topic for today: " + (Q.titelSchluessel(proChiave) || proChiave) + " (key: " + proChiave + ")");
     zeilen.push("- Align the whole lesson with this topic.");
     var acc = Q.accumulo(proChiave), mangel = Q.mancaAllaQuota(proChiave), mangeln = [];
     if (mangel.parole) mangeln.push(mangel.parole + " more vocabulary words");
@@ -1714,21 +1737,18 @@ Q.tutorBlock = function (proChiave) {
       "nothing, the quota is full — go deeper or pick a new angle if we keep working on it."));
   } else {
     var wer = Q.themaDesTages();
-    zeilen.push("- Suggested topic for today: " + (wer ? (Q.titelSchluessel(wer) || wer) + " (key: " + wer + ", level: " + Q.niveauSchluessel(wer) + ")" : "free choice — the learning path is complete, repeat and extend"));
+    zeilen.push("- Suggested topic for today: " + (wer ? (Q.titelSchluessel(wer) || wer) + " (key: " + wer + ")" : "free choice — the learning path is complete, repeat and extend"));
   }
   var empfohlen = proChiave || Q.themaDesTages();
-  var niveau = Q.niveauSchluessel(empfohlen);
   var litCat = null;
   Q.PERCORSO.forEach(function (r) { if (r.chiave === empfohlen) litCat = r.cat; });
   var literatur = "";
   Q.CATEGORIE.forEach(function (c) { if (c.id === litCat && c.literatur) literatur = c.literatur; });
   if (literatur) zeilen.push("- Authoritative references for this field (academic German literature; treat them as the canon of this discipline and prefer them over generic web results when grounding the lesson): " + literatur.replace(/\|/g, "; "));
-  zeilen.push("- Level adjustment: this lesson MUST be taught at " + (niveau ? niveau : "the CEFR level of the suggested topic (see below)") +
-    " — the level of the suggested topic. Every sentence you write to me, every example and every exercise must stay in that band: no band-jumping to sound rich. A word or construction above the level appears only if you explain it right away, in German." +
-    (niveau ? " In the lesson block set level: " + niveau + "." : ""));
+  zeilen.push("- Level adjustment: my Sprachniveau is " + Q.niveau() + ". This lesson MUST be taught in that CEFR band. Every sentence you write to me, every example and every exercise must stay in that band: no band-jumping to sound rich. A word or construction above the level appears only if you explain it right away, in German. In the lesson block set level: " + Q.niveau() + ".");
   zeilen.push("- All learning-path keys, by category: " + Q.CATEGORIE.map(function (cat) {
     return cat.id + " [" + Q.PERCORSO.filter(function (r) { return r.cat === cat.id; })
-      .map(function (r) { return r.chiave + " (" + r.livello + ")"; }).join(", ") + "]";
+      .map(function (r) { return r.chiave; }).join(", ") + "]";
   }).join(" | "));
   zeilen.push("- Reviews due now: " + faellig.length + (faellig.length ? " (weave them naturally into the lesson: " +
     faellig.slice(0, 6).map(function (c) { return c.it; }).join("; ") + ")" : ""));
