@@ -4,10 +4,68 @@
    te Wege, und nur Anfragen, die die App mit dem Kopfzeilen-
    stück X-Notizbuch: 1 schickt — so bleibt er kein offenes Tor
    für fremde Seiten. Kein Keks geht hin und her, nichts wird
-   geschrieben, es ist nur ein Blick ins Wörterbuch. */
+   geschrieben, es ist nur ein Blick ins Wörterbuch.
+
+   Die Schnittstelle api/wb/snippet schickt nur Beschreibungen
+   (Lemma, Wortart), keine Erklärungen: der Vermittler holt
+   deshalb für jedes gefundene Lemma auch die Eintrittsseite
+   /wb/<Lemma> und liest dort die Bedeutungen heraus. */
 
 const ZIEL = "https://www.dwds.de";
 const WEGE = [/^api\/wb\/snippet$/, /^api\/q\//];
+const KOPF = { "User-Agent": "Notizbuch (private Lern-App)" };
+
+function entzielen(s) {
+  return String(s || "")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/&quot;/g, "\"").replace(/&#39;|&apos;/g, "'").replace(/&szlig;/g, "ß")
+    .replace(/&auml;/g, "ä").replace(/&ouml;/g, "ö").replace(/&uuml;/g, "ü")
+    .replace(/&Auml;/g, "Ä").replace(/&Ouml;/g, "Ö").replace(/&Uuml;/g, "Ü")
+    .replace(/&#(\d+);/g, function (_, n) { return String.fromCharCode(+n); });
+}
+
+/* Die Bedeutungen aus der Eintrittsseite: der Abschnitt unter
+   der Überschrift „Bedeutungen“, daraus die Punkte der geordne-
+   ten Liste; hält das nicht, eine Liste, deren Name definition
+   oder bedeutung trägt. Unterlisten weg, Tags weg, jeder Punkt
+   kurz. */
+function bedeutungenAusHtml(html) {
+  var stueck = "", m, re = /<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g;
+  while ((m = re.exec(html))) {
+    var titel = m[2].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    if (/^bedeutung(en)?$/i.test(titel)) {
+      var rest = html.slice(re.lastIndex);
+      var danach = rest.search(new RegExp("<h" + m[1] + "[\\s>]"));
+      stueck = danach > 0 ? rest.slice(0, danach) : rest;
+      break;
+    }
+  }
+  if (!stueck) {
+    var ol = html.match(/<ol[^>]*(?:definition|bedeutung)[^>]*>[\s\S]*?<\/ol>/i);
+    if (ol) stueck = ol[0];
+  }
+  if (!stueck) return [];
+  /* der Listenkörper: das äußere <ol> ab (der letzte Abschluss
+     gilt, auch bei verschachtelten Listen), dann die Unterlisten
+     weg, bevor man die Punkte nimmt */
+  var anfang = stueck.search(/<ol[^>]*>/i);
+  if (anfang < 0) return [];
+  var koerper = stueck.slice(anfang).replace(/^<ol[^>]*>/i, " ");
+  var ende = koerper.lastIndexOf("</ol>");
+  if (ende >= 0) koerper = koerper.slice(0, ende);
+  koerper = koerper.replace(/<(ol|ul)[^>]*>[\s\S]*?<\/\1>/gi, " ");
+  var liste = [], lm, reLi = /<li[^>]*>([\s\S]*?)<\/li>/gi;
+  while ((lm = reLi.exec(koerper)) && liste.length < 3) {
+    var text = entzielen(lm[1].replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+    if (text.length < 8) continue;
+    if (text.length > 240) {
+      var schnitt = text.slice(80).search(/[.;:]/);
+      text = schnitt >= 0 ? text.slice(0, 81 + schnitt) : text.slice(0, 220);
+    }
+    liste.push(text);
+  }
+  return liste;
+}
 
 export async function onRequestGet(context) {
   const anfrage = context.request;
@@ -22,16 +80,33 @@ export async function onRequestGet(context) {
   const cache = caches.default;
   const imGedaechtnis = await cache.match(anfrage);
   if (imGedaechtnis) return imGedaechtnis;
-  const antwort = await fetch(ZIEL + "/" + weg + url.search, {
-    headers: { "User-Agent": "Notizbuch (private Lern-App)" }
-  });
+  const antwort = await fetch(ZIEL + "/" + weg + url.search, { headers: KOPF });
   if (antwort.status !== 200) {
     return new Response("DWDS antwortet " + antwort.status, { status: 502 });
   }
-  const weiter = new Response(antwort.body, antwort);
-  weiter.headers.delete("set-cookie");
-  weiter.headers.set("Cache-Control", "public, max-age=600");
-  weiter.headers.set("Access-Control-Allow-Origin", url.origin);
+  let koerper = antwort.body;
+  const kopf = new Headers(antwort.headers);
+  kopf.delete("set-cookie");
+  if (weg === "api/wb/snippet") {
+    try {
+      const daten = JSON.parse(await antwort.text());
+      const eintrag = Array.isArray(daten)
+        ? daten.find(function (e) { return e && (e.lemma || e.input); }) : null;
+      if (eintrag) {
+        const lemma = eintrag.lemma || eintrag.input;
+        const seite = await fetch(ZIEL + "/wb/" + encodeURIComponent(lemma), { headers: KOPF });
+        if (seite.status === 200) {
+          const liste = bedeutungenAusHtml(await seite.text());
+          if (liste.length) eintrag.bedeutungen = liste;
+        }
+      }
+      koerper = JSON.stringify(daten);
+      kopf.set("Content-Type", "application/json; charset=utf-8");
+    } catch (e) { /* die ursprüngliche Antwort bleibt */ }
+  }
+  kopf.set("Cache-Control", "public, max-age=600");
+  kopf.set("Access-Control-Allow-Origin", url.origin);
+  const weiter = new Response(koerper, { status: 200, headers: kopf });
   await cache.put(anfrage, weiter.clone());
   return weiter;
 }
