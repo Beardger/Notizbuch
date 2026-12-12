@@ -15,6 +15,7 @@
   --verde: #7fae8f;
   --rosso: #c47878;
   --blu: #8ba0b8;
+  --font-titel: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --flag: linear-gradient(90deg, #1a1a1a, #dd0000, #ffce00);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +25,7 @@ body {
 }
 
 header { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 26px 28px 18px; }
-header h1 { font-family: Georgia, serif; font-size: 34px; letter-spacing: .02em; display: inline; }
+header h1 { font-family: var(--font-titel, Georgia, serif); font-size: 34px; letter-spacing: .02em; display: inline; }
 header h1::after { content: "."; color: var(--accent); }
 
 nav { display: flex; flex-wrap: wrap; gap: 2px; background: var(--bg-soft); padding: 0 16px; border-bottom: 1px solid var(--line); }
@@ -42,7 +43,7 @@ footer { text-align: center; padding: 18px 0 30px; }
 
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin: 0 0 18px; }
-.card h3 { font-family: Georgia, serif; font-size: 24px; margin-bottom: 10px; }
+.card h3 { font-family: var(--font-titel, Georgia, serif); font-size: 24px; margin-bottom: 10px; }
 .card p.sub { color: var(--muted); font-size: 15px; margin-bottom: 12px; line-height: 1.6; }
 
 button.btn {

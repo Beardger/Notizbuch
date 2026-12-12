@@ -107,22 +107,22 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=36",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=36",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=36",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=36",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=36",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=36",          colore: "#4e7a52" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=36", colore: "#b8912a" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=36",        colore: "#d98e3a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=36",     colore: "#6f4a2f" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=36",       colore: "#4f8f96" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=36",         colore: "#2657a8" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=36",    colore: "#d9a441" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=36",       colore: "#7c2430" },
-  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=36",     colore: "#d4b05f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=36",       colore: "#cf3a2b" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=36",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=37",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=37",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=37",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=37",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=37",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=37",          colore: "#4e7a52" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=37", colore: "#b8912a" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=37",        colore: "#d98e3a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=37",     colore: "#6f4a2f" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=37",       colore: "#4f8f96" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=37",         colore: "#2657a8" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=37",    colore: "#d9a441" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=37",       colore: "#7c2430" },
+  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=37",     colore: "#d4b05f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=37",       colore: "#cf3a2b" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=37",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -152,6 +152,7 @@ Q.applicaTema = function (id) {
   if (link) link.setAttribute("href", t.file);
   Q.schnee();
   Q.laub();
+  Q.bretzel();
 };
 
 /* ---------- Schneefall: nur im Weihnachtsthema. Die Flocken sind
@@ -219,6 +220,41 @@ Q.laub = function () {
     Q._laubStil = true;
     var st = document.createElement("style");
     st.textContent = "@keyframes q-laub { 0% { transform: translate3d(0, -16px, 0) rotate(0deg) } 50% { transform: translate3d(-38px, 55vh, 0) rotate(210deg) } 100% { transform: translate3d(24px, 110vh, 0) rotate(440deg) } }";
+    document.head.appendChild(st);
+  }
+};
+
+/* ---------- Breznfall: nur im Bayern-Thema. Wie der Laubfall:
+   einmal gewürfelte Brezn, deren Fall die Grafikkarte allein
+   trägt (transform-only, keine Timer); wer weniger Bewegung
+   will, bekommt keine. Die Brezn schwebt langsamer als ein
+   Laubblatt — schwerer Teig, ruhiger Wurf. ---------- */
+Q.bretzel = function () {
+  var alt = document.getElementById("bretzel");
+  var gewuenscht = false;
+  try { gewuenscht = Q.tema() === "bayern" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { gewuenscht = Q.tema() === "bayern"; }
+  if (!gewuenscht) { if (alt) alt.remove(); return; }
+  if (alt || !document.body) return;
+  var w = document.createElement("div");
+  w.id = "bretzel";
+  w.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden";
+  var brez = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23a35b1e' stroke-width='11' stroke-linecap='round'%3E%3Cellipse cx='50' cy='58' rx='25' ry='21'/%3E%3Cpath d='M30 74 C18 52 34 30 50 38 M70 74 C82 52 66 30 50 38'/%3E%3C/g%3E%3Cg fill='%23f3e2c2'%3E%3Ccircle cx='40' cy='38' r='1.8'/%3E%3Ccircle cx='58' cy='44' r='1.6'/%3E%3Ccircle cx='47' cy='70' r='1.6'/%3E%3Ccircle cx='63' cy='62' r='1.8'/%3E%3Ccircle cx='36' cy='58' r='1.5'/%3E%3C/g%3E%3C/svg%3E\")";
+  for (var i = 0; i < 6; i++) {
+    var b = document.createElement("span");
+    var g = (20 + Math.random() * 14).toFixed(1);
+    b.style.cssText = "position:absolute;top:-36px;width:" + g + "px;height:" + g + "px;" +
+      "background:" + brez + " no-repeat center / contain;" +
+      "left:" + (Math.random() * 100).toFixed(2) + "%;" +
+      "opacity:" + (0.45 + Math.random() * 0.35).toFixed(2) + ";" +
+      "animation:q-bretzel " + (15 + Math.random() * 12).toFixed(1) + "s linear " + (-Math.random() * 25).toFixed(1) + "s infinite;" +
+      "will-change:transform";
+    w.appendChild(b);
+  }
+  document.body.appendChild(w);
+  if (!Q._bretzelStil) {
+    Q._bretzelStil = true;
+    var st = document.createElement("style");
+    st.textContent = "@keyframes q-bretzel { 0% { transform: translate3d(0,-36px,0) rotate(-12deg) } 50% { transform: translate3d(-28px,55vh,0) rotate(9deg) } 100% { transform: translate3d(20px,110vh,0) rotate(-10deg) } }";
     document.head.appendChild(st);
   }
 };
@@ -422,10 +458,10 @@ Q.ui = function () {
     try { Q._ui = JSON.parse(localStorage.getItem("notizbuch-ui") || "{}"); } catch (e) { Q._ui = {}; }
     if (!Q._ui.v || Q._ui.v < 3) {
       Q._ui.v = 3;
-      if (!Q._ui.cat) Q._ui.cat = { grammatik: true, kultur: true, wissenschaft: true, lebendig: true };
+      if (!Q._ui.cat) Q._ui.cat = { grammatik: true, kultur: true, kunst: true, musik: true, wissenschaft: true, lebendig: true };
       Q._ui.note = {};
     }
-    if (!Q._ui.cat) Q._ui.cat = { grammatik: true, kultur: true, wissenschaft: true, lebendig: true };
+    if (!Q._ui.cat) Q._ui.cat = { grammatik: true, kultur: true, kunst: true, musik: true, wissenschaft: true, lebendig: true };
     if (typeof Q._ui.aperta !== "string") Q._ui.aperta = "";
   }
   return Q._ui;
@@ -710,7 +746,8 @@ Q.viewPfad = function () {
   var linke = '<div class="cat pfad-links" style="flex:1 1 330px;min-width:280px">' +
     '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px">' +
     '<p class="cat-sub" style="margin:0;flex:1 1 220px">' + Q.esc(cat.sotto) + "</p>" +
-    espandi + "</div>";
+    espandi + "</div>" +
+    (cat.literatur ? '<p class="cat-sub" style="margin:-4px 0 10px;font-size:12.5px;opacity:.85"><b>Literatur:</b> ' + Q.esc(cat.literatur).replace(/\|/g, " · ") + "</p>" : "");
   if (gruppi) {
     gruppi.forEach(function (g) {
       var drin = themen.filter(function (r) { return r.gruppo === g.id; });
@@ -1592,7 +1629,7 @@ Q.filterKarte = function (id, q) {
 Q.themaDesTages = function () {
   var uebrig = Q.PERCORSO.filter(function (r) { return !Q.isFatto(r.chiave); });
   if (!uebrig.length) return null;
-  var gewicht = { grammatik: 1, kultur: 3, wissenschaft: 3, lebendig: 3 };
+  var gewicht = { grammatik: 1, kultur: 3, kunst: 3, musik: 3, wissenschaft: 3, lebendig: 3 };
   var g = Q.oggi(), h = 0;
   for (var i = 0; i < g.length; i++) h = (h * 31 + g.charCodeAt(i)) % 99991;
   var cats = Q.CATEGORIE.filter(function (c) {
@@ -1681,6 +1718,11 @@ Q.tutorBlock = function (proChiave) {
   }
   var empfohlen = proChiave || Q.themaDesTages();
   var niveau = Q.niveauSchluessel(empfohlen);
+  var litCat = null;
+  Q.PERCORSO.forEach(function (r) { if (r.chiave === empfohlen) litCat = r.cat; });
+  var literatur = "";
+  Q.CATEGORIE.forEach(function (c) { if (c.id === litCat && c.literatur) literatur = c.literatur; });
+  if (literatur) zeilen.push("- Authoritative references for this field (academic German literature; treat them as the canon of this discipline and prefer them over generic web results when grounding the lesson): " + literatur.replace(/\|/g, "; "));
   zeilen.push("- Level adjustment: this lesson MUST be taught at " + (niveau ? niveau : "the CEFR level of the suggested topic (see below)") +
     " — the level of the suggested topic. Every sentence you write to me, every example and every exercise must stay in that band: no band-jumping to sound rich. A word or construction above the level appears only if you explain it right away, in German." +
     (niveau ? " In the lesson block set level: " + niveau + "." : ""));
@@ -2196,13 +2238,7 @@ Q.entdeckenKarte = function (woerter, fallback) {
   var rest = fallback
     ? '<p class="hint">' + Q.i("Das DWDS antwortet gerade nicht: Wörter aus der lokalen Liste.") + ' <button class="btn ghost" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.entdeckenNochmal()">Noch einmal versuchen</button></p>'
     : "";
-  var sorgenti = Q.i("Zwei Wörter sucht der Zufall beim ") +
-    '<a href="https://www.dwds.de" target="_blank" rel="noopener noreferrer">DWDS</a>' +
-    Q.i("; Erklärungen aus dem DWDS, sonst aus dem ") +
-    '<a href="https://de.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a>. ' +
-    Q.i("Kein Wort kehrt binnen eines Jahres wieder.");
   return '<div class="card"><h3>Wörter von heute</h3>' +
-    '<p class="sub scopri-sorgenti">' + sorgenti + '</p>' +
     '<div class="scopri-griglia">' + woerter.map(function (p) {
       return '<div class="scopri-parola"><span class="scopri-fonte">' + Q.esc(p.quelle) + "</span>" +
         '<div class="scopri-voce">' + Q.sprechknoten(p.wort, "Wort anhören") + '<a href="' + Q.esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + Q.esc(p.wort) + "</a></div>" +

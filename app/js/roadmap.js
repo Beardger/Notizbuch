@@ -7,23 +7,36 @@
    ============================================================ */
 window.Q = window.Q || {};
 
-/* Vier Kategorien, je ein roter Faden:
+/* Sechs Kategorien, je ein roter Faden:
    - grammatik: vom Satz zum zusammenhängenden Text, jedes Thema baut auf dem vorigen auf;
-   - kultur: von den Römern bis heute, Geschichte, Orte und Alltag;
+   - kultur: von den Römern bis heute, Geschichte, Literatur, Denken;
+   - kunst und musik: je ein Grundstudium, epochenweise, mit Literatur;
    - wissenschaft: der deutschsprachige Raum, vom Gipfel bis zur Höhle, vom Wolf bis zur Buche;
    - lebendig: die Sprache, wie sie wirklich gesprochen wird. */
 Q.CATEGORIE = [
   { id: "grammatik",   titolo: "Grammatik",
     sotto: "Vom Satz zum Text: Konjunktive, Zeitformen, Pronomen und der komplexe Satz.",
+    literatur: "Duden: Die Grammatik (9. Aufl.) | Helbig/Buscha: Deutsche Grammatik – Ein Handbuch | Eisenberg: Grundriss der deutschen Grammatik",
     icona: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-2-1.5-5-2-8-2v15c3 0 6 .5 8 2 2-1.5 5-2 8-2V3c-3 0-6 .5-8 2z"/><path d="M12 5v15"/></svg>' },
   { id: "kultur",      titolo: "Kultur",
-    sotto: "Von den Römern bis heute: die Geschichte, die Orte und der Tisch der deutschsprachigen Länder.",
+    sotto: "Von den Römern bis heute: Geschichte, Literatur und das Denken des deutschsprachigen Raums.",
+    literatur: "Wehler: Deutsche Gesellschaftsgeschichte | dtv-Atlas zur deutschen Geschichte | Kindlers Literatur Lexikon",
     icona: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9M9.5 21V9M14.5 21V9M19 21V9"/><path d="M3 9l9-5 9 5"/><path d="M4.5 9h15"/></svg>' },
+  { id: "kunst",       titolo: "Kunst",
+    sotto: "Kunstgeschichte als Grundstudium: Epochen, Techniken, Ikonographie — vom Kölner Dom zur documenta.",
+    literatur: "Gombrich: Die Geschichte der Kunst | Panofsky: Sinn und Deutung in der bildenden Kunst | Belting: Bild und Kult",
+    icona: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0 0 20c1.2 0 2-.9 2-2 0-.6-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 11c-.4-5-4.6-9-10-9z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/></svg>' },
+  { id: "musik",       titolo: "Musik",
+    sotto: "Musikwissenschaft als Grundstudium: Harmonielehre, Formenlehre und Musikgeschichte des deutschen Raums.",
+    literatur: "Die Musik in Geschichte und Gegenwart (MGG) | Dahlhaus: Grundlagen der Musikgeschichte | Handwörterbuch der musikalischen Terminologie",
+    icona: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>' },
   { id: "wissenschaft", titolo: "Wissenschaft",
     sotto: "Der deutschsprachige Raum: Alpen, Meere, Wälder, Flüsse, Klima und Tiere.",
+    literatur: "Lexikon der Geowissenschaften (Spektrum) | Grzimeks Tierleben | Kosmos: Was blüht denn da?",
     icona: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20L10 7l4 7 2-3.5L21 20z"/><path d="M10 20a2 2 0 0 1 4 0"/></svg>' },
   { id: "lebendig",    titolo: "Lebendiges Deutsch",
     sotto: "Die Sprache, wie sie gesprochen wird: Redewendungen, Dialekte, Alltag.",
+    literatur: "Duden: Redewendungen | Ammon u. a.: Variantenwörterbuch des Deutschen | Eichhoff: Wortatlas der deutschen Umgangssprachen",
     icona: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>' }
 ];
 
@@ -56,24 +69,20 @@ Q.PERCORSO = [
   { chiave: "wechselpraep", cat: "grammatik", gruppo: "nomen", titolo: "Wechselpräpositionen: in, an, auf — Dativ oder Akkusativ?", livello: "B1" },
   { chiave: "infinitivsaetze", cat: "grammatik", gruppo: "satz", titolo: "Infinitivsätze mit zu und um … zu", livello: "B1" },
   /* ---- kultur ---- */
-  { chiave: "brot-bier",      cat: "kultur", gruppo: "tisch", titolo: "Brot, Bier und Kaffee: die Tische der deutschsprachigen Länder", livello: "B1" },
-  { chiave: "feste",          cat: "kultur", gruppo: "tisch", titolo: "Feste und Bräuche: Weihnachtsmärkte, Karneval, Silvester", livello: "B1" },
-  { chiave: "staedte",        cat: "kultur", gruppo: "laender", titolo: "Städte: Berlin, Hamburg, München, Wien, Zürich", livello: "B1" },
-  { chiave: "kaffeeklatsch",  cat: "kultur", gruppo: "tisch", titolo: "Zwischenmenschliches: Gastfreundschaft, Schrebergarten, Feierabend", livello: "B1" },
   { chiave: "romer-alemannen", cat: "kultur", gruppo: "geschichte", titolo: "Römer und Germanen: Limes, Varusschlacht und die Wörter, die blieben", livello: "B2" },
   { chiave: "mittelalter-hanse", cat: "kultur", gruppo: "geschichte", titolo: "Mittelalter und Hanse: Klöster, Städtebünde, Landstriche im Aufbruch", livello: "B2" },
   { chiave: "reformation",    cat: "kultur", gruppo: "geschichte", titolo: "Reformation: Luther, die Bibelübersetzung und die eine deutsche Sprache", livello: "B2" },
-  { chiave: "goethezeit",     cat: "kultur", gruppo: "kuenste", titolo: "Goethezeit und Romantik: Weimar, Faust, die Brüder Grimm", livello: "B2" },
+  { chiave: "goethezeit",     cat: "kultur", gruppo: "literatur", titolo: "Goethezeit und Romantik: Weimar, Faust, die Brüder Grimm", livello: "B2" },
   { chiave: "kaiserreich",    cat: "kultur", gruppo: "geschichte", titolo: "1871–1918: Kaiserreich, Industrie und die Sprache der Maschinen", livello: "B2" },
   { chiave: "weimarer-republik", cat: "kultur", gruppo: "geschichte", titolo: "Weimarer Republik: Goldene Zwanziger, Aufbruch und Krise", livello: "B2" },
   { chiave: "ddr-brd",        cat: "kultur", gruppo: "geschichte", titolo: "DDR und BRD: zwei Staaten, zwei Wörterbücher", livello: "B2" },
   { chiave: "wende",          cat: "kultur", gruppo: "geschichte", titolo: "Die Wende: 1989, Mauerfall und das vereinte Land", livello: "B2" },
-  { chiave: "musik-film",     cat: "kultur", gruppo: "kuenste", titolo: "Musik und Film: von Bach bis Neue Deutsche Welle", livello: "B2" },
-  { chiave: "österreich-schweiz", cat: "kultur", gruppo: "laender", titolo: "Österreich und die Schweiz: die Nachbarn im Sprachraum", livello: "B2" },
+  { chiave: "musik-film",     cat: "kunst",  gruppo: "heute", titolo: "Film: vom expressionistischen Kino bis zur Gegenwart", livello: "B2" },
   { chiave: "auswanderung",   cat: "kultur", gruppo: "geschichte", titolo: "Auswanderung: Auswandererbräuche, Texasdeutsch und Rückkehr", livello: "C1" },
-  { chiave: "design-autos",   cat: "kultur", gruppo: "kuenste", titolo: "Autos, Design und Handwerk: die Marke „Made in Germany“", livello: "C1" },
   { chiave: "erfinder-denker", cat: "kultur", gruppo: "geschichte", titolo: "Erfinder und Denker: Gutenberg, Humboldt, Einstein", livello: "B1" },
-  { chiave: "sagen-mythen", cat: "kultur", gruppo: "kuenste", titolo: "Sagen und Mythen: Nibelungen, Loreley, Faust", livello: "B2" },
+  { chiave: "literatur-20jh", cat: "kultur", gruppo: "literatur", titolo: "Literatur des 20. Jahrhunderts: Thomas Mann, Kafka, Brecht, Celan", livello: "C1" },
+  { chiave: "literatur-gegenwart", cat: "kultur", gruppo: "literatur", titolo: "Gegenwartsliteratur: Grass, Böll, Herta Müller, Erinnerungskultur", livello: "C1" },
+  { chiave: "sagen-mythen", cat: "kultur", gruppo: "literatur", titolo: "Sagen und Mythen: Nibelungen, Loreley, Faust", livello: "B2" },
   { chiave: "aufklaerung", cat: "kultur", gruppo: "denken", titolo: "Die Aufklärung in Deutschland: Lessing, Herder, Humboldt", livello: "B2" },
   { chiave: "kant",        cat: "kultur", gruppo: "denken", titolo: "Kant: Pflicht, Vernunft und der kategorische Imperativ", livello: "B2" },
   { chiave: "leibniz",     cat: "kultur", gruppo: "denken", titolo: "Leibniz: die besten aller möglichen Welten", livello: "C1" },
@@ -86,6 +95,32 @@ Q.PERCORSO = [
   { chiave: "frankfurter-schule", cat: "kultur", gruppo: "denken", titolo: "Die Frankfurter Schule: Adorno, Horkheimer, Kritische Theorie", livello: "C1" },
   { chiave: "habermas",    cat: "kultur", gruppo: "denken", titolo: "Habermas: Verständigung, Diskurs und die Öffentlichkeit", livello: "C1" },
   { chiave: "arendt",      cat: "kultur", gruppo: "denken", titolo: "Arendt: das Böse, die Macht und das Handeln", livello: "C1" },
+  /* ---- kunst: ein Grundstudium Kunstgeschichte, in Etappen ---- */
+  { chiave: "kunst-epochen",        cat: "kunst", gruppo: "grundlagen", titolo: "Was ist Kunstgeschichte: Epochen, Stile und Begriffe", livello: "B2" },
+  { chiave: "kunst-techniken",      cat: "kunst", gruppo: "grundlagen", titolo: "Technik und Material: Fresko, Ölfarbe, Holzschnitt, Radierung", livello: "B2" },
+  { chiave: "kunst-ikonographie",   cat: "kunst", gruppo: "grundlagen", titolo: "Ikonographie: Bilder lesen nach Panofsky — Symbole, Attribute, Sinn", livello: "C1" },
+  { chiave: "kunst-romanik-gotik",  cat: "kunst", gruppo: "epochen", titolo: "Romanik und Gotik: die Dome von Speyer, Bamberg und Köln", livello: "B2" },
+  { chiave: "kunst-duerer",         cat: "kunst", gruppo: "epochen", titolo: "Renaissance nördlich der Alpen: Dürer, Cranach, Holbein", livello: "B2" },
+  { chiave: "kunst-barock",         cat: "kunst", gruppo: "epochen", titolo: "Barock und Rokoko: Wies, Zwiefalten, Balthasar Neumann", livello: "B2" },
+  { chiave: "kunst-romantik",       cat: "kunst", gruppo: "epochen", titolo: "Caspar David Friedrich und die deutsche Romantik: Landschaft als Seelenzustand", livello: "B2" },
+  { chiave: "kunst-expressionismus", cat: "kunst", gruppo: "epochen", titolo: "Jugendstil und Expressionismus: Die Brücke, der Blaue Reiter, Kandinsky", livello: "B2" },
+  { chiave: "kunst-bauhaus",        cat: "kunst", gruppo: "epochen", titolo: "Bauhaus und Neues Bauen: Gropius, Klee, Moholy-Nagy", livello: "B2" },
+  { chiave: "kunst-nach1945",       cat: "kunst", gruppo: "heute", titolo: "Entartete Kunst und Wiederaufbau: Beuys, Baselitz, documenta", livello: "C1" },
+  { chiave: "kunst-museen",         cat: "kunst", gruppo: "heute", titolo: "Museumsinsel, Pinakotheken, Kunsthaus: das deutsche Ausstellungswesen", livello: "C1" },
+  /* ---- musik: ein Grundstudium Musikwissenschaft ---- */
+  { chiave: "musik-notation",       cat: "musik", gruppo: "grundlagen", titolo: "Notation und Metrum: Noten, Takte, Rhythmen lesen", livello: "B2" },
+  { chiave: "musik-harmonielehre",  cat: "musik", gruppo: "grundlagen", titolo: "Harmonielehre: Intervalle, Dreiklänge, Kadenzen", livello: "B2" },
+  { chiave: "musik-formenlehre",    cat: "musik", gruppo: "grundlagen", titolo: "Formenlehre: Liedform, Rondo und der Sonatenhauptsatz", livello: "C1" },
+  { chiave: "musik-mittelalter",    cat: "musik", gruppo: "epochen", titolo: "Gregorianik, Minnesang und Vokalpolyphonie: Musik bis 1600", livello: "B2" },
+  { chiave: "musik-barock",         cat: "musik", gruppo: "epochen", titolo: "Barock: Bach, Händel, Telemann und der kontrapunktische Stil", livello: "B2" },
+  { chiave: "musik-klassik",        cat: "musik", gruppo: "epochen", titolo: "Die Wiener Klassik: Haydn, Mozart, Beethoven", livello: "B2" },
+  { chiave: "musik-romantik",       cat: "musik", gruppo: "epochen", titolo: "Romantik: Schubert, Schumann, Brahms, Wagner", livello: "B2" },
+  { chiave: "musik-moderne",        cat: "musik", gruppo: "epochen", titolo: "Die Zweite Wiener Schule: Schönberg, Berg, Webern und die Zwölftonmusik", livello: "C1" },
+  { chiave: "musik-nach1945",       cat: "musik", gruppo: "epochen", titolo: "Neue Musik nach 1945: Darmstadt, Stockhausen, Minimalismus", livello: "C1" },
+  { chiave: "musik-oper",           cat: "musik", gruppo: "gattungen", titolo: "Oper und Operette: von Weber über Wagner bis Richard Strauss", livello: "C1" },
+  { chiave: "musik-kirchenmusik",   cat: "musik", gruppo: "gattungen", titolo: "Choral, Kantate und Oratorium: Kirchenmusik im deutschen Raum", livello: "C1" },
+  { chiave: "musik-lied",           cat: "musik", gruppo: "gattungen", titolo: "Volkslied und Kunstlied: Des Knaben Wunderhorn, das deutsche Lied", livello: "B2" },
+  { chiave: "musik-pop",            cat: "musik", gruppo: "gattungen", titolo: "Schlager, Liedermacher, Pop: Kraftwerk, Rammstein und die deutsche Popgeschichte", livello: "B2" },
   /* ---- wissenschaft ---- */
   { chiave: "klima",          cat: "wissenschaft", gruppo: "erde", titolo: "Klima und Jahreszeiten: atlantisch, kontinental, alpin", livello: "B1" },
   { chiave: "meere",          cat: "wissenschaft", gruppo: "gewaesser", titolo: "Nordsee und Ostsee: Gezeiten, Küsten, Wattenmeer", livello: "B1" },
@@ -135,10 +170,18 @@ Q.GRUPPI = {
   ],
   kultur: [
     { id: "geschichte", titolo: "Geschichte und Erinnerung" },
-    { id: "tisch",      titolo: "Tisch und Alltag" },
-    { id: "kuenste",    titolo: "Kunst, Musik und Medien" },
-    { id: "laender",    titolo: "Länder und Städte" },
+    { id: "literatur",  titolo: "Literatur und Mythos" },
     { id: "denken",     titolo: "Philosophie und Denken" }
+  ],
+  kunst: [
+    { id: "grundlagen", titolo: "Grundlagen: Begriffe und Techniken" },
+    { id: "epochen",    titolo: "Epochen: Romanik bis Bauhaus" },
+    { id: "heute",      titolo: "Gegenwart: Museen und Film" }
+  ],
+  musik: [
+    { id: "grundlagen", titolo: "Grundlagen: Notation, Harmonie, Form" },
+    { id: "epochen",    titolo: "Epochen: Bach bis Stockhausen" },
+    { id: "gattungen",  titolo: "Gattungen: Oper, Lied, Pop" }
   ],
   wissenschaft: [
     { id: "erde",      titolo: "Gebirge, Erde und Klima" },
