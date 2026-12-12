@@ -12,8 +12,37 @@
    /wb/<Lemma> und liest dort die Bedeutungen heraus. */
 
 const ZIEL = "https://www.dwds.de";
-const WEGE = [/^api\/wb\/snippet$/, /^api\/q\//, /^wb\/[^\/]+$/];
+const WEGE = [/^api\/wb\/snippet$/, /^api\/wb\/zufall$/, /^api\/q\//, /^wb\/[^\/]+$/];
 const KOPF = { "User-Agent": "Notizbuch (private Lern-App)" };
+
+/* Der Zufallswort-Finder: das DWDS kennt keinen Weg für einen
+   zufälligen Eintrag, also fragt der Vermittler die Suche mit
+   zufälligen Anfangsbuchstaben und sammelt, was zurückkommt.
+   Der Tag in der Adresse hält die Zwischenschicht davon ab, den
+   ersten Wurf den ganzen Tag zu wiederholen. */
+function zufallsAnfang() {
+  const zeichen = "abcdefghijklmnopqrstuvwxyz";
+  return zeichen[Math.floor(Math.random() * 26)] + zeichen[Math.floor(Math.random() * 26)];
+}
+
+async function zufallsWoerter(anzahl) {
+  const kandidaten = [];
+  for (let versuch = 0; versuch < 8 && kandidaten.length < anzahl; versuch++) {
+    try {
+      const antwort = await fetch(ZIEL + "/api/wb/snippet?format=json&q=" + zufallsAnfang(), { headers: KOPF });
+      if (antwort.status !== 200) continue;
+      const daten = await antwort.json();
+      for (const e of (Array.isArray(daten) ? daten : [])) {
+        if (e && e.lemma && e.wortart && !kandidaten.some(function (k) { return k.lemma === e.lemma; })) {
+          kandidaten.push({ input: e.lemma, lemma: e.lemma, wortart: e.wortart,
+            url: ZIEL + "/wb/" + encodeURIComponent(e.lemma) });
+          if (kandidaten.length >= anzahl) break;
+        }
+      }
+    } catch (e) { /* der nächste Versuch */ }
+  }
+  return kandidaten;
+}
 
 function entzielen(s) {
   return String(s || "")
@@ -105,6 +134,18 @@ export async function onRequestGet(context) {
   const cache = caches.default;
   const imGedaechtnis = await cache.match(anfrage);
   if (imGedaechtnis) return imGedaechtnis;
+  if (weg === "api/wb/zufall") {
+    const anzahl = Math.min(Math.max(parseInt(url.searchParams.get("n") || "8", 10) || 8, 1), 20);
+    const liste = await zufallsWoerter(anzahl);
+    const zufallKopf = new Headers();
+    zufallKopf.set("Content-Type", "application/json; charset=utf-8");
+    zufallKopf.set("Cache-Control", "public, max-age=600");
+    zufallKopf.set("Access-Control-Allow-Origin", url.origin);
+    zufallKopf.set("X-Vermittler", "4");
+    const zufall = new Response(JSON.stringify(liste), { status: 200, headers: zufallKopf });
+    await cache.put(anfrage, zufall.clone());
+    return zufall;
+  }
   const antwort = await fetch(ZIEL + "/" + weg + url.search, { headers: KOPF });
   if (antwort.status !== 200) {
     return new Response("DWDS antwortet " + antwort.status, { status: 502 });
@@ -135,7 +176,7 @@ export async function onRequestGet(context) {
   kopf.set("Access-Control-Allow-Origin", url.origin);
   /* die Handmarke: zeigt im Prüfwerkzeug, welcher Bau des
      Vermittlers wirklich antwortet */
-  kopf.set("X-Vermittler", "3");
+  kopf.set("X-Vermittler", "4");
   const weiter = new Response(koerper, { status: 200, headers: kopf });
   await cache.put(anfrage, weiter.clone());
   return weiter;

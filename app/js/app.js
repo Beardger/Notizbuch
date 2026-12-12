@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=33",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=33",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=33",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=33",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=33",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=33",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=33",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=33",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=33", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=33",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=33",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=33",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=33",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=33",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=33",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=34",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=34",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=34",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=34",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=34",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=34",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=34",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=34",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=34", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=34",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=34",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=34",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=34",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=34",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=34",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -2215,21 +2215,55 @@ Q.entdeckenFallback = function () {
 Q.entdeckenCache = function () {
   try {
     var c = JSON.parse(localStorage.getItem("notizbuch-entdecken") || "null");
-    /* v 10: die Caches alter Versionen (auch mit dem heutigen
+    /* v 11: die Caches alter Versionen (auch mit dem heutigen
        Datum) gelten nicht mehr. Und die Reservecaches (Web aus)
        bleiben nicht: beim nächsten Start versucht man das Web
        wieder. */
-    if (c && c.v === 10 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
+    if (c && c.v === 11 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
   } catch (e) {}
   return null;
 };
 
+Q.entdeckenZufall = function (n) {
+  var url = "/dwds/api/wb/zufall?tag=" + Q.oggi() + "&n=" + (n || 8);
+  return Q.entdeckenEinVersuch({ url: url, zeit: 15000, kopf: { "X-Notizbuch": "1" } }).then(function (text) {
+    var daten = JSON.parse(text);
+    if (!Array.isArray(daten)) throw new Error("Unerwartete Antwort");
+    return daten.filter(function (e) { return e && e.lemma; });
+  });
+};
+
+/* Der Verlauf: jedes gezeigte Wort mit seinem Tag, ein Jahr
+   lang stumm — erst danach darf das Zufallswort es wieder
+   bringen. Nur das Zufallswort gehorcht: die lokale Liste ist
+   klein, sie würde sich sonst leerlaufen. */
+Q.entdeckenVerlauf = function () {
+  try {
+    var liste = JSON.parse(localStorage.getItem("notizbuch-entdecken-verlauf") || "[]");
+    if (!Array.isArray(liste)) return [];
+    var grenze = new Date(Q.oggi());
+    grenze.setDate(grenze.getDate() - 365);
+    return liste.filter(function (e) { return e && e.wort && new Date(e.tag) >= grenze; });
+  } catch (e) { return []; }
+};
+
+Q.entdeckenVerlaufMerken = function (woerter) {
+  try {
+    var liste = Q.entdeckenVerlauf();
+    woerter.forEach(function (p) {
+      if (p && p.wort) liste.push({ wort: String(p.wort).toLowerCase(), tag: Q.oggi() });
+    });
+    localStorage.setItem("notizbuch-entdecken-verlauf", JSON.stringify(liste));
+  } catch (e) {}
+};
+
 Q.entdeckenLaden = function () {
   /* Das erste Wort kommt vom Wiktionary (das Wort der Woche der
-     Hauptseite), das zweite aus der lokalen Liste. Die Erklärun-
-     gen kommen erst aus dem DWDS, sonst aus dem deutschen Teil
-     des Wiktionary-Eintrags; was nicht kommt, kommt nicht, die
-     Karte bleibt trotzdem. */
+     Hauptseite), das zweite sucht der Zufall beim DWDS — Wörter,
+     die ein Jahr lang nicht da waren; hält das nicht, springt
+     die lokale Liste ein. Die Erklärungen kommen erst aus dem
+     DWDS, sonst aus dem deutschen Teil des Wiktionary-Eintrags;
+     was nicht kommt, kommt nicht, die Karte bleibt trotzdem. */
   if (typeof fetch !== "function") {
     Q._entdecken = "fehler";
     if (Q.vista === "entdecken") Q.render();
@@ -2249,28 +2283,43 @@ Q.entdeckenLaden = function () {
       return;
     }
     var p = web[0];
-    var freie = Q.entdeckenFallback().filter(function (f) {
-      return p.wort.toLowerCase() !== f.wort.toLowerCase();
-    });
-    var woerter = [p].concat(freie.slice(0, 2 - 1));
-    Q._entdecken = null;
-    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 10, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
-    if (Q.vista === "entdecken") Q.render();
-    woerter.forEach(function (p, idx) {
-      var merke = function (feld, wert) {
-        try {
-          var c = Q.entdeckenCache();
-          if (c && c.woerter[idx] && c.woerter[idx].wort === p.wort) {
-            c.woerter[idx][feld] = wert;
-            localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
-          }
-        } catch (e) {}
-        if (Q.vista === "entdecken") Q.render();
-      };
-      if (typeof fetch !== "function") return;
-      Q.entdeckenDwds(p.wort)
-        .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
-        .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
+    var verlauf = Q.entdeckenVerlauf().map(function (e) { return e.wort; });
+    Q.entdeckenZufall(8).catch(function () { return []; }).then(function (kandidaten) {
+      var frische = kandidaten.filter(function (k) {
+        return verlauf.indexOf(String(k.lemma).toLowerCase()) < 0 &&
+          String(k.lemma).toLowerCase() !== p.wort.toLowerCase();
+      });
+      var zwei;
+      if (frische.length) {
+        var k = frische[Math.floor(Math.random() * frische.length)];
+        zwei = { wort: k.lemma, url: k.url || ("https://www.dwds.de/wb/" + encodeURIComponent(k.lemma)), quelle: "DWDS" };
+      } else {
+        var freie = Q.entdeckenFallback().filter(function (f) {
+          return p.wort.toLowerCase() !== f.wort.toLowerCase();
+        });
+        zwei = freie[0] || Q.entdeckenFallback()[0];
+      }
+      var woerter = [p, zwei];
+      Q._entdecken = null;
+      try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 11, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
+      Q.entdeckenVerlaufMerken(woerter);
+      if (Q.vista === "entdecken") Q.render();
+      woerter.forEach(function (p, idx) {
+        var merke = function (feld, wert) {
+          try {
+            var c = Q.entdeckenCache();
+            if (c && c.woerter[idx] && c.woerter[idx].wort === p.wort) {
+              c.woerter[idx][feld] = wert;
+              localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
+            }
+          } catch (e) {}
+          if (Q.vista === "entdecken") Q.render();
+        };
+        if (typeof fetch !== "function") return;
+        Q.entdeckenDwds(p.wort)
+          .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
+          .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
+      });
     });
   });
 };
@@ -2293,10 +2342,11 @@ Q.entdeckenKarte = function (woerter, fallback) {
   var rest = fallback
     ? '<p class="hint">' + Q.i("Das Wiktionary antwortet nicht: Wörter aus der lokalen Liste.") + ' <button class="btn ghost" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.entdeckenNochmal()">Noch einmal versuchen</button></p>'
     : "";
-  var sorgenti = Q.i("Wörter aus der lokalen Liste des Notizbuchs, Erklärungen aus dem ") +
+  var sorgenti = Q.i("Ein Wort kommt vom ") +
+    '<a href="https://de.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a>' +
+    Q.i(" (Wort der Woche), ein Wort sucht der Zufall beim ") +
     '<a href="https://www.dwds.de" target="_blank" rel="noopener noreferrer">DWDS</a>' +
-    Q.i(", sonst aus dem ") +
-    '<a href="https://de.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a>.';
+    Q.i("; Erklärungen aus dem DWDS, sonst aus dem Wiktionary. Kein Wort kehrt binnen eines Jahres wieder.");
   return '<div class="card"><h3>Wörter von heute</h3>' +
     '<p class="sub scopri-sorgenti">' + sorgenti + '</p>' +
     '<div class="scopri-griglia">' + woerter.map(function (p) {
