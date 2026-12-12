@@ -330,15 +330,17 @@ Q.viewVerbi = function () {
      schirmen rutscht eine Hälfte unter die andere. */
   var vgstil = '<style>' +
     '.vgrid8{display:grid;grid-template-columns:64px minmax(76px,1fr) 64px minmax(88px,1.15fr) 16px 64px minmax(76px,1fr) 64px minmax(88px,1.15fr);column-gap:8px;align-items:baseline}' +
-    '.vg-i{grid-column:1/5;grid-row:1}.vg-k{grid-column:6/10;grid-row:1}' +
+    '.vg-i{grid-column:1/5;grid-row:1;text-align:center;text-transform:uppercase;letter-spacing:.05em}.vg-k{grid-column:6/10;grid-row:1;text-align:center;text-transform:uppercase;letter-spacing:.05em}' +
     '.vg-l1{grid-column:1/3}.vg-l2{grid-column:3/5}.vg-r1{grid-column:6/8}.vg-r2{grid-column:8/10}' +
     '.vg-pl{grid-column:1}.vg-fl{grid-column:2}.vg-pl2{grid-column:3}.vg-fl2{grid-column:4}' +
     '.vg-pr{grid-column:6}.vg-fr{grid-column:7}.vg-pr2{grid-column:8}.vg-fr2{grid-column:9}' +
+    '.vg-inf{grid-column:8/10;grid-row:16/19}.vg-part{grid-column:8/10;grid-row:19/22}' +
     '@media(max-width:900px){' +
     '.vgrid8{grid-template-columns:64px minmax(76px,1fr) 64px minmax(88px,1.15fr)}' +
     '.vgrid8>*{grid-row:auto;grid-column:auto}' +
     '.vg-k{display:none}' +
     '.vg-i,.vg-l1,.vg-l2,.vg-r1,.vg-r2{grid-column:1/5}' +
+    '.vg-inf,.vg-part{grid-column:2/5}' +
     '.vg-pl,.vg-pr,.vg-pl2,.vg-pr2{grid-column:1}' +
     '.vg-fl,.vg-fr,.vg-fl2,.vg-fr2{grid-column:2/5}}' +
     '</style>';
@@ -391,23 +393,22 @@ Q.viewVerbi = function () {
       paar("r", "Konjunktiv II", v.t.konj2, "Konjunktiv II Perfekt", C.konj2Perf, 9) +
       (v.t.impr
         ? (function () {
-            var ih = '<h5 style="grid-column:6/10;grid-row:16;color:var(--accent);font-size:15px;letter-spacing:.02em;font-weight:600;margin:5px 0 4px">Imperativ</h5>';
+            var kopfMo = 'color:var(--accent);font-size:15px;letter-spacing:.05em;text-transform:uppercase;text-align:center;font-weight:600;margin:5px 0 4px';
+            var ih = '<h5 style="grid-column:6/8;grid-row:16;' + kopfMo + '">Imperativ</h5>';
             for (var i = 0; i < persImp.length; i++) {
               ih += zper("vg-pr", persImp[i], 17 + i) + zform("vg-fr", v.t.impr[i], 17 + i);
             }
             return ih;
           })()
-        : '<p class="hint" style="grid-column:6/10;grid-row:16">Ohne Imperativ.</p>') +
-      "</div>" +
-    '<div class="verb-formi">' +
-    "<div><h5>Infinitiv</h5>" +
+        : '<p class="hint" style="grid-column:6/8;grid-row:16">Ohne Imperativ.</p>') +
+      '<div class="vg-inf"><h5 style="color:var(--accent);font-size:15px;letter-spacing:.05em;text-transform:uppercase;text-align:center;font-weight:600;margin:5px 0 4px">Infinitiv</h5>' +
       '<div class="vrow"><span class="vper">Gegenwart</span> <span class="vform">' + Q.esc(v.inf) + "</span></div>" +
       '<div class="vrow"><span class="vper">zu-Infinitiv</span> <span class="vform">' + Q.esc("zu " + v.inf) + "</span></div>" +
       '<div class="vrow"><span class="vper">Vergangenheit</span> <span class="vform">' + Q.esc(C.infPerf) + "</span></div></div>" +
-    "<div><h5>Partizip</h5>" +
+      '<div class="vg-part"><h5 style="color:var(--accent);font-size:15px;letter-spacing:.05em;text-transform:uppercase;text-align:center;font-weight:600;margin:5px 0 4px">Partizip</h5>' +
       '<div class="vrow"><span class="vper">Partizip I</span> <span class="vform">' + Q.esc((v.pI || v.t.pI || "-").trim()) + "</span></div>" +
       '<div class="vrow"><span class="vper">Partizip II</span> <span class="vform">' + Q.esc(v.pp) + "</span></div></div>" +
-    "</div>" +
+      "</div>" +
     "</div></div>" +
     (v.suMisura ? '<p class="hint">Nach den Regeln der schwachen Verben gebaut (Hilfsverb haben' +
       (v.rifl ? ", reflexives Verbum" : "") +

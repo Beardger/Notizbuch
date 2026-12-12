@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=32",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=32",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=32",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=32",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=32",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=32",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=32",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=32",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=32", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=32",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=32",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=32",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=32",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=32",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=32",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=33",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=33",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=33",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=33",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=33",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=33",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=33",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=33",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=33", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=33",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=33",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=33",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=33",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=33",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=33",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -640,8 +640,8 @@ Q.viewPfad = function () {
     griffe += '<button type="button" role="tab" aria-selected="' + aktiv + '" data-tip="' + Q.esc(c2.titel) + '"' +
       ' onclick="Q.waehlePfadTab(\'' + c2.id + '\')"' +
       ' style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;' +
-      'font-family:inherit;font-weight:600;font-size:16px;text-align:center;width:126px;box-sizing:border-box;' +
-      'padding:' + (aktiv ? "30px 10px 36px" : "13px 8px 44px") + ';cursor:pointer;border:none;' +
+      'font-family:inherit;font-weight:600;font-size:16px;text-align:center;width:126px;height:150px;box-sizing:border-box;' +
+      'padding:' + (aktiv ? "30px 10px 34px" : "13px 8px 44px") + ';cursor:pointer;border:none;' +
       'margin-top:' + (aktiv ? "-42px" : "-32px") + ';align-self:flex-start;' +
       'position:relative;z-index:2;border-radius:0 0 10px 10px;' +
       'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
@@ -1997,7 +1997,7 @@ Q.entdeckenAbschnittWiktionary = function () {
     var liste = (daten && daten.parse && daten.parse.sections) || [];
     var num = "";
     for (var i = 0; i < liste.length; i++) {
-      if (/wort\s+des\s+tages/i.test(liste[i].line || "")) { num = liste[i].index; break; }
+      if (/wort\s+des\s+(tages|woche)/i.test(liste[i].line || "")) { num = liste[i].index; break; }
     }
     if (num === "") throw new Error("Sektion nicht gefunden");
     var sektion = base + "?action=parse&page=Hauptseite&prop=text&section=" + num + "&format=json&formatversion=2&origin=*" + frisch;
@@ -2030,7 +2030,7 @@ Q.entdeckenParse = function (html) {
      auf der Seite ihren Index hat */
   var mh = null, m, reH = /<h[23][^>]*>[\s\S]*?<\/h[23]>/g;
   while ((m = reH.exec(html))) {
-    if (/wort\s+des\s+tages/i.test(m[0].replace(/<[^>]*>/g, " "))) { mh = m; break; }
+    if (/wort\s+des\s+(tages|woche)/i.test(m[0].replace(/<[^>]*>/g, " "))) { mh = m; break; }
   }
   /* ohne gefundene Kopfzeile ist das angekommene Stück die ganze
      Hauptseite: daraus nur das Wort, keine Erklärung — die wäre
@@ -2215,11 +2215,11 @@ Q.entdeckenFallback = function () {
 Q.entdeckenCache = function () {
   try {
     var c = JSON.parse(localStorage.getItem("notizbuch-entdecken") || "null");
-    /* v 9: die Caches alter Versionen (auch mit dem heutigen
+    /* v 10: die Caches alter Versionen (auch mit dem heutigen
        Datum) gelten nicht mehr. Und die Reservecaches (Web aus)
        bleiben nicht: beim nächsten Start versucht man das Web
        wieder. */
-    if (c && c.v === 9 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
+    if (c && c.v === 10 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
   } catch (e) {}
   return null;
 };
@@ -2254,7 +2254,7 @@ Q.entdeckenLaden = function () {
     });
     var woerter = [p].concat(freie.slice(0, 2 - 1));
     Q._entdecken = null;
-    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 9, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
+    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 10, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
     if (Q.vista === "entdecken") Q.render();
     woerter.forEach(function (p, idx) {
       var merke = function (feld, wert) {
