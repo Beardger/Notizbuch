@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=23",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=23",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=23",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=23",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=23",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=23",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=23",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=23",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=23", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=23",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=23",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=23",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=23",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=23",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=23",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=24",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=24",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=24",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=24",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=24",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=24",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=24",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=24",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=24", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=24",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=24",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=24",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=24",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=24",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=24",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -622,7 +622,7 @@ Q.viewPfad = function () {
   var html = hinweis + keinStore + keineLektionen + willkommen;
 
   html += '<div class="card"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Der Lernpfad</h3>' +
-    Q.schwierigkeitsKnopf() + "</div>" +
+    Q.schwierigkeitWahl(true) + "</div>" +
     (Q.LEZIONI.length ? "" : '<p class="hint">' + Q.i("Die hinzugefügten Lektionen erscheinen unten unter ihren Themen.") + "</p>");
 
   var renderThemen = function (liste) {
@@ -662,15 +662,17 @@ Q.viewPfad = function () {
     return h;
   };
 
-  /* Der Pfad ist jetzt ein Tab-Buch: eine Themenwelt pro Tab,
-     groß lesbar, die Wahl bleibt gespeichert. */
-  html += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px" role="tablist">';
+  /* Der Pfad ist ein Buch: die Themenwelten hängen als
+     Lesezeichen aus dem Kragen, das gewählte zieht sich hoch und
+     färbt sich; die Wahl bleibt gespeichert. */
+  html += '<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end;margin:6px 0 18px;padding:0 6px" role="tablist">';
   Q.CATEGORIE.forEach(function (cat) {
     var aktiv = cat.id === Q.pfadTab();
     var n = Q.PERCORSO.filter(function (r) { return r.cat === cat.id; }).length;
     html += '<button type="button" role="tab" aria-selected="' + aktiv + '" onclick="Q.waehlePfadTab(\'' + cat.id + '\')"' +
-      ' style="display:flex;align-items:center;gap:9px;font-family:inherit;font-weight:600;font-size:16.5px;padding:11px 18px;cursor:pointer;border-radius:12px;' +
-      'border:1.5px solid ' + (aktiv ? "var(--accent)" : "var(--line)") + ";" +
+      ' style="display:flex;align-items:center;gap:9px;font-family:inherit;font-weight:600;font-size:15.5px;padding:11px 16px 26px;margin-top:' + (aktiv ? "0" : "6px") +
+      ';cursor:pointer;border:none;border-radius:9px 9px 0 0;' +
+      'clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);' +
       'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
       'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' +
       '<span style="display:inline-flex;width:20px;height:20px">' + (cat.icona || "") + "</span>" + Q.esc(cat.titolo) +
@@ -1573,29 +1575,19 @@ Q.niveauSchluessel = function (chiave) {
 
 /* Ein Wort auf dem Lernpfad, das die Stufe wechselt; die Beschreibungen
    der Stufen stehen nur in den Werkzeugen, damit der Pfad schmal bleibt. */
-Q.schwierigkeitsKnopf = function () {
-  var cur = Q.SCHWIERIGKEITEN.filter(function (s) { return s.id === Q.schwierigkeit(); })[0] || Q.SCHWIERIGKEITEN[1];
-  return '<button type="button" onclick="Q.dreheSchwierigkeit()" data-tip="Schwierigkeit des Tutors: hier klicken zum Wechseln, die Beschreibungen stehen in den Werkzeugen."' +
-    ' style="font-size:12.5px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg-soft);color:var(--ink);cursor:pointer;font-family:inherit">' + cur.nome + "</button>";
-};
-
-Q.dreheSchwierigkeit = function () {
-  var ids = Q.SCHWIERIGKEITEN.map(function (s) { return s.id; });
-  var i = ids.indexOf(Q.schwierigkeit());
-  Q.waehleSchwierigkeit(ids[(i + 1) % ids.length]);
-};
-
-Q.schwierigkeitWahl = function () {  var cur = Q.schwierigkeit();
+Q.schwierigkeitWahl = function (kompakt) {
+  var cur = Q.schwierigkeit();
   var t = '<div style="display:flex;gap:8px;flex-wrap:wrap">';
   Q.SCHWIERIGKEITEN.forEach(function (s) {
     var aktiv = s.id === cur;
     t += '<button type="button" onclick="Q.waehleSchwierigkeit(\'' + s.id + '\')" title="' + Q.esc(s.kurz) + '"' +
-      ' style="flex:1 1 150px;cursor:pointer;font-family:inherit;text-align:left;border-radius:10px;padding:9px 13px;' +
+      ' style="' + (kompakt ? '' : 'flex:1 1 150px;') + 'cursor:pointer;font-family:inherit;text-align:' + (kompakt ? 'center' : 'left') + ';' +
+      'border-radius:10px;padding:' + (kompakt ? '7px 16px' : '9px 13px') + ';' +
       'border:1.5px solid ' + (aktiv ? 'var(--accent)' : 'var(--line)') + ';' +
       'background:' + (aktiv ? 'var(--accent)' : 'var(--bg-soft)') + ';' +
-      'color:' + (aktiv ? 'var(--accent-ink)' : 'var(--ink)') + ';">' +
-      '<b style="font-size:14.5px">' + s.nome + '</b><br>' +
-      '<span style="font-size:11.5px;opacity:.8">' + Q.esc(s.kurz) + '</span></button>';
+      'color:' + (aktiv ? 'var(--accent-ink)' : 'var(--ink)') + ';font-weight:600;">' +
+      '<span style="font-size:14.5px">' + s.nome + '</span>' +
+      (kompakt ? '' : '<br><span style="font-size:11.5px;font-weight:400;opacity:.8">' + Q.esc(s.kurz) + '</span>') + '</button>';
   });
   return t + '</div>';
 };

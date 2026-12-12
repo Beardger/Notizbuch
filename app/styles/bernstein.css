@@ -23,11 +23,11 @@ body {
   background: var(--bg); color: var(--ink); min-height: 100vh; font-size: 17px;
 }
 
-header { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 26px 28px 18px; }
+header { background: radial-gradient(760px 340px at 16% 130%, rgba(63, 122, 106, .16), transparent 70%), rgba(30, 23, 13, .8); border-bottom: 1px solid var(--line); padding: 26px 28px 18px; }
 header h1 { font-family: Georgia, serif; font-size: 34px; letter-spacing: .02em; display: inline; }
 header h1::after { content: "."; color: var(--accent); }
 
-nav { display: flex; flex-wrap: wrap; gap: 2px; background: var(--bg-soft); padding: 0 16px; border-bottom: 1px solid var(--line); }
+nav { display: flex; flex-wrap: wrap; gap: 2px; background: radial-gradient(640px 300px at 84% -70%, rgba(63, 122, 106, .2), transparent 72%), rgba(30, 23, 13, .8); padding: 0 16px; border-bottom: 1px solid var(--line); }
 nav button {
   background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted);
   padding: 14px 16px; font-size: 16px; cursor: pointer; font-family: inherit; margin-bottom: -1px;
