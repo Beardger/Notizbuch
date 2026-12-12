@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=22",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=22",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=22",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=22",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=22",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=22",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=22",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=22",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=22", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=22",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=22",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=22",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=22",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=22",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=22",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=23",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=23",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=23",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=23",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=23",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=23",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=23",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=23",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=23", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=23",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=23",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=23",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=23",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=23",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=23",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -1905,7 +1905,9 @@ Q.entdeckenEinVersuch = function (t) {
   return new Promise(function (auf, zu) {
     var ctl = (typeof AbortController === "function") ? new AbortController() : null;
     var ablauf = setTimeout(function () { if (ctl) ctl.abort(); zu(new Error("Zeit abgelaufen")); }, t.zeit || 8000);
-    fetch(t.url, ctl ? { signal: ctl.signal } : {})
+    var beginn = { headers: t.kopf || {} };
+    if (ctl) beginn.signal = ctl.signal;
+    fetch(t.url, beginn)
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function (text) {
         clearTimeout(ablauf);
@@ -2017,6 +2019,23 @@ Q.entdeckenDefinition = function (slug) {
     var html = daten && daten.parse && daten.parse.text;
     if (!html) throw new Error("Unerwartete Antwort");
     var def = Q.entdeckenErsteDefinition(html);
+    if (!def) throw new Error("keine Definition");
+    return def;
+  });
+};
+
+/* DWDS: das beste Woerterbuch des Deutschen, prima Quelle der
+   Definition. Der Weg läuft über den Vermittler derselben Domain
+   (functions/dwds), denn das DWDS selbst schickt keine
+   CORS-Kopfzeilen. Liegt der Vermittler krank oder kennt das
+   Wort nicht, bleibt das Wiktionary. */
+Q.entdeckenDwds = function (wort) {
+  if (!wort) return Promise.reject(new Error("kein Wort"));
+  var url = "/dwds/api/wb/snippet?format=json&q=" + encodeURIComponent(wort);
+  return Q.entdeckenEinVersuch({ url: url, zeit: 12000, kopf: { "X-Notizbuch": "1" } }).then(function (text) {
+    var daten = JSON.parse(text);
+    var roh = JSON.stringify(daten).replace(/[{}\[\]"]+/g, " ").replace(/,+/g, " ");
+    var def = Q.entdeckenErklaeren(roh, wort);
     if (!def) throw new Error("keine Definition");
     return def;
   });
@@ -2168,9 +2187,9 @@ Q.entdeckenLaden = function () {
     Q._entdecken = null;
     try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 4, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
     if (Q.vista === "entdecken") Q.render();
-    /* für beide Wörter: die Definition aus dem deutschen Teil
-       des Wiktionary-Eintrags; was nicht kommt, kommt nicht,
-       die Karte bleibt trotzdem */
+    /* für beide Wörter: die Definition erst aus dem DWDS, sonst
+       aus dem deutschen Teil des Wiktionary-Eintrags; was nicht
+       kommt, kommt nicht, die Karte bleibt trotzdem */
     woerter.forEach(function (p, idx) {
       var merke = function (feld, wert) {
         try {
@@ -2182,7 +2201,8 @@ Q.entdeckenLaden = function () {
         } catch (e) {}
         if (Q.vista === "entdecken") Q.render();
       };
-      Q.entdeckenDefinition(p.slug || p.wort)
+      Q.entdeckenDwds(p.wort)
+        .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
         .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
     });
   });
