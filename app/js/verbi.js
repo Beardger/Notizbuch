@@ -384,8 +384,8 @@ Q.viewVerbi = function () {
     '<p class="hint" style="font-size:11.5px;margin:8px 0 0">* stark oder unregelmäßig</p></div>' +
     '<div class="verb-main">' + vgstil +
     '<div class="vgrid8">' +
-      '<h4 class="vg-i" style="grid-row:1;font-family:var(--font-texto, Georgia, serif);font-size:22px;margin:14px 0 10px">Indikativ</h4>' +
-      '<h4 class="vg-k" style="grid-row:1;font-family:var(--font-texto, Georgia, serif);font-size:22px;margin:14px 0 10px">Konjunktiv</h4>' +
+      '<h4 class="vg-i" style="grid-row:1;font-family:Georgia, serif;font-size:22px;margin:14px 0 10px">Indikativ</h4>' +
+      '<h4 class="vg-k" style="grid-row:1;font-family:Georgia, serif;font-size:22px;margin:14px 0 10px">Konjunktiv</h4>' +
       paar("l", "Präsens", v.t.pres, "Perfekt", C.perf, 2) +
       paar("l", "Präteritum", v.t.prät, "Plusquamperfekt", C.plus, 9) +
       paar("l", "Futur I", C.fut1, "Futur II", C.fut2, 16) +
@@ -393,7 +393,7 @@ Q.viewVerbi = function () {
       paar("r", "Konjunktiv II", v.t.konj2, "Konjunktiv II Perfekt", C.konj2Perf, 9) +
       (v.t.impr
         ? (function () {
-            var kopfMo = 'font-family:var(--font-texto, Georgia, serif);font-size:22px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:600;margin:14px 0 10px';
+            var kopfMo = 'font-family:Georgia, serif;font-size:22px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:600;margin:14px 0 10px';
             var ih = '<h5 style="grid-column:6/8;grid-row:16;' + kopfMo + '">Imperativ</h5>';
             for (var i = 0; i < persImp.length; i++) {
               ih += zper("vg-pr", persImp[i], 17 + i) + zform("vg-fr", v.t.impr[i], 17 + i);
@@ -401,11 +401,11 @@ Q.viewVerbi = function () {
             return ih;
           })()
         : '<p class="hint" style="grid-column:6/8;grid-row:16">Ohne Imperativ.</p>') +
-      '<div class="vg-inf"><h5 style="font-family:var(--font-texto, Georgia, serif);font-size:22px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:600;margin:14px 0 10px">Infinitiv</h5>' +
+      '<div class="vg-inf"><h5 style="font-family:Georgia, serif;font-size:22px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:600;margin:14px 0 10px">Infinitiv</h5>' +
       '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">Gegenwart</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc(v.inf) + "</span></div>" +
       '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">zu-Infinitiv</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc("zu " + v.inf) + "</span></div>" +
       '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">Vergangenheit</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc(C.infPerf) + "</span></div></div>" +
-      '<div class="vg-part"><h5 style="font-family:var(--font-texto, Georgia, serif);font-size:22px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:600;margin:14px 0 10px">Partizip</h5>' +
+      '<div class="vg-part"><h5 style="font-family:Georgia, serif;font-size:22px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:600;margin:14px 0 10px">Partizip</h5>' +
       '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">Partizip I</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc((v.pI || v.t.pI || "-").trim()) + "</span></div>" +
       '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">Partizip II</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc(v.pp) + "</span></div></div>" +
       "</div>" +

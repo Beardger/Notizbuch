@@ -84,11 +84,14 @@ Q.renderNav = function () {
   }).join("");
   /* Das kleine Menü: Sprachniveau und Tutor-Schwierigkeit. Als div
      statt button, damit die Tab-Stile der Themen nicht zugreifen. */
-  document.getElementById("nav").innerHTML = tabs +
-    '<span style="position:relative;display:inline-block;margin-left:auto">' +
+  /* Zwei gleich breite Randstuecke mit je einem auto-Margin halten die
+     Tabs exakt in der Mitte; das Zahnrad bleibt im Textfluss. */
+  document.getElementById("nav").innerHTML =
+    '<span aria-hidden="true" style="flex:0 0 40px;margin-left:auto"></span>' + tabs +
+    '<span style="position:relative;display:inline-block;flex:0 0 40px;margin-right:auto;box-sizing:border-box">' +
     '<div role="button" tabindex="0" aria-expanded="' + (Q.menuOffen ? "true" : "false") + '"' +
     ' title="Sprachniveau und Tutor-Schwierigkeit"' +
-    ' onclick="Q.menUmschalten()" style="cursor:pointer;padding:12px 12px 10px;font-size:18px;line-height:1;color:' +
+    ' onclick="Q.menUmschalten()" style="cursor:pointer;width:40px;box-sizing:border-box;padding:12px 0 10px;text-align:center;font-size:18px;line-height:1;color:' +
     (Q.menuOffen ? "var(--ink)" : "var(--muted)") + '">⚙</div>' +
     (Q.menuOffen ? Q.menUInhalt() : "") + "</span>";
 };
@@ -154,22 +157,22 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=40",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=40",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=40",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=40",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=40",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=40",          colore: "#4e7a52" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=40", colore: "#b8912a" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=40",        colore: "#d98e3a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=40",     colore: "#6f4a2f" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=40",       colore: "#4f8f96" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=40",         colore: "#2657a8" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=40",    colore: "#d9a441" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=40",       colore: "#7c2430" },
-  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=40",     colore: "#d4b05f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=40",       colore: "#cf3a2b" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=40",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=41",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=41",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=41",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=41",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=41",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=41",          colore: "#4e7a52" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=41", colore: "#b8912a" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=41",        colore: "#d98e3a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=41",     colore: "#6f4a2f" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=41",       colore: "#4f8f96" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=41",         colore: "#2657a8" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=41",    colore: "#d9a441" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=41",       colore: "#7c2430" },
+  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=41",     colore: "#d4b05f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=41",       colore: "#cf3a2b" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=41",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -817,7 +820,7 @@ Q.viewPfad = function () {
   var rechte = "";
   if (gewaehlt) {
     var ls = Q.lezioniDiArgomento(gewaehlt.chiave);
-    rechte = '<h4 style="margin:0 0 4px;font-family:var(--font-texto, Georgia, serif);font-size:19px">' + Q.esc(gewaehlt.titolo) + "</h4>";
+    rechte = '<h4 style="margin:0 0 4px;font-family:Georgia, serif;font-size:19px">' + Q.esc(gewaehlt.titolo) + "</h4>";
     ls.forEach(function (x, ord) { rechte += Q.lektionKoerper(x, gewaehlt.chiave, ls.length > 1, ord); });
     if (!ls.length) rechte += '<p class="hint" style="margin:6px 0 0">Für dieses Thema ist noch keine Lektion importiert.</p>';
   } else {
@@ -846,7 +849,7 @@ Q.lektionNeueSeite = function (chiave, ordnung) {
     return '<button class="parla" data-tip="' + Q.esc(rat || "Anhören") + '" data-p="' + Q.esc(t) + '" onclick="qt(this)">&#128266;</button>';
   };
   var h = '<!doctype html><html lang="de"><head><meta charset="utf-8"><title>' + Q.esc(l.titolo) + '</title><style>' + Q.temaRadice() +
-    'body{font-family:var(--font-texto, Georgia, serif);max-width:720px;margin:32px auto;padding:0 22px;color:var(--ink,#2a2a24);background:var(--bg,#faf7ef);line-height:1.55}' +
+    'body{font-family:Georgia, serif;max-width:720px;margin:32px auto;padding:0 22px;color:var(--ink,#2a2a24);background:var(--bg,#faf7ef);line-height:1.55}' +
     'h1{font-size:26px;margin:0} .meta{color:var(--muted,#8a8272);font-size:14px;margin:4px 0 0}' +
     'h2{font-size:18px;border-bottom:1px solid var(--line,#d8d2c0);padding-bottom:4px;margin:26px 0 8px}' +
     '.grammar-item{margin:10px 0;overflow-wrap:anywhere;hyphens:auto} .example{color:var(--muted,#6b6455);font-style:italic}' +
@@ -854,7 +857,7 @@ Q.lektionNeueSeite = function (chiave, ordnung) {
     '.vocab-row .it{flex:0 0 170px;min-width:0;font-weight:700;overflow-wrap:anywhere;hyphens:auto} .vocab-row .testo{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto} .vocab-row .def{display:block} .vocab-row .note{display:block;color:var(--muted,#8a8272);font-size:13px}' +
     '.parla{background:none;border:none;cursor:pointer;color:var(--muted,#8a8272);font-size:14px;padding:0 2px;line-height:1;vertical-align:middle;margin-right:5px}' +
     '.ex{margin:10px 0} .ex .q{margin-bottom:2px} .ex .ops{margin:4px 0 0}' +
-    '.op{display:inline-block;border:1px solid var(--line,#b9b2a0);border-radius:8px;padding:2px 9px;margin:3px 4px 0 0;font-size:14px;background:none;cursor:pointer;font-family:var(--font-texto, Georgia, serif);color:var(--ink,#2a2a24)}' +
+    '.op{display:inline-block;border:1px solid var(--line,#b9b2a0);border-radius:8px;padding:2px 9px;margin:3px 4px 0 0;font-size:14px;background:none;cursor:pointer;font-family:Georgia, serif;color:var(--ink,#2a2a24)}' +
     '.op.giusta{border-color:var(--verde,#5f7d43);color:var(--verde,#3f5c28);font-weight:600} .op.sbagliata{border-color:var(--rosso,#b04a3a);color:var(--rosso,#b04a3a)}' +
     '.op.spenta{opacity:.45;cursor:default} .escount{color:var(--muted,#8a8272);font-size:14px;margin:4px 0 8px}' +
     '</style></head><body>' +
@@ -923,7 +926,7 @@ Q.lektionKoerper = function (l, chiave, mehrfach, ordnung) {
     '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:2px">' + spruenge +
     '<button class="btn ghost" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.lektionNeueSeite(\'' + Q.esc(chiave) + '\', ' + (ordnung || 0) + ')">In einer neuen Seite öffnen</button></div>';
   if (l.grammatica && l.grammatica.length) {
-    h += '<h4 id="lp-g-' + sektion + '" style="font-family:var(--font-texto, Georgia, serif);margin:10px 0 4px">Grammatik</h4>';
+    h += '<h4 id="lp-g-' + sektion + '" style="font-family:Georgia, serif;margin:10px 0 4px">Grammatik</h4>';
     l.grammatica.forEach(function (g) {
       h += '<div class="grammar-item"><b>' + Q.esc(g.titolo) + "</b>" +
         '<div class="rule">' + Q.sprechknoten(g.regola, "Regel anhören") + Q.i(Q.esc(g.regola)) + "</div>" +
@@ -931,7 +934,7 @@ Q.lektionKoerper = function (l, chiave, mehrfach, ordnung) {
     });
   }
   if (l.vocabolario && l.vocabolario.length) {
-    h += '<h4 id="lp-w-' + sektion + '" style="font-family:var(--font-texto, Georgia, serif);margin:10px 0 4px">Wortschatz</h4>';
+    h += '<h4 id="lp-w-' + sektion + '" style="font-family:Georgia, serif;margin:10px 0 4px">Wortschatz</h4>';
     l.vocabolario.forEach(function (v) {
       h += '<div class="vocab-row"><span class="it">' + Q.sprechknoten(v.it, "Wort anhören") + Q.esc(v.it) +
         '</span><span class="testo"><span class="def">' + Q.sprechknoten(v.def || v.en, "Definition anhören") + Q.i(Q.esc(v.def || v.en)) + "</span>" +
@@ -939,7 +942,7 @@ Q.lektionKoerper = function (l, chiave, mehrfach, ordnung) {
     });
   }
   var numWahlen = (l.esercizi || []).filter(function (e) { return e.tipo === "scelta" && !Q.esercizioNascosto(e.domanda); }).length;
-  if (numWahlen) h += '<h4 id="lp-u-' + sektion + '" style="font-family:var(--font-texto, Georgia, serif);margin:12px 0 4px">Übungen (' + numWahlen + ")</h4>" + Q.lektionUebungen(l, chiave);
+  if (numWahlen) h += '<h4 id="lp-u-' + sektion + '" style="font-family:Georgia, serif;margin:12px 0 4px">Übungen (' + numWahlen + ")</h4>" + Q.lektionUebungen(l, chiave);
   var a = Q.accumulo(chiave);
   h += '<p class="hint">Quote des Themas: ' + a.parole + "/" + Q.QUOTA.parole + " Wörter · " +
     a.regole + "/" + Q.QUOTA.regole + " Regeln · " + a.esercizi + "/" + Q.QUOTA.esercizi + " Übungen" +
