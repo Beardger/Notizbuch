@@ -24,8 +24,8 @@ body {
   background: var(--bg); color: var(--ink); min-height: 100vh; font-size: 17px;
 }
 
-header { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 26px 28px 18px; }
-header h1 { font-family: var(--font-titel, Georgia, serif); font-size: 34px; letter-spacing: .02em; display: inline; }
+header { background: var(--bg-soft); border-bottom: 1px solid var(--line); padding: 14px 28px 10px; }
+header h1 { font-family: var(--font-titel, Georgia, serif); font-size: clamp(38px, 6vw, 50px); line-height: 1.05; letter-spacing: .02em; display: inline; }
 header h1::after { content: "."; color: var(--accent); }
 
 nav { display: flex; flex-wrap: wrap; gap: 2px; background: var(--bg-soft); padding: 0 16px; border-bottom: 1px solid var(--line); }

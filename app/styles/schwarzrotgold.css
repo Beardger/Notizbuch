@@ -25,8 +25,8 @@ body {
   background: var(--bg); color: var(--ink); min-height: 100vh; font-size: 17px;
 }
 
-header { background: #17130d; border-bottom: 4px solid; border-image: var(--flag) 1; padding: 26px 28px 18px; }
-header h1 { font-family: var(--font-titel, Georgia, serif); font-size: 34px; letter-spacing: .02em; display: inline; color: #e8b923; }
+header { background: #17130d; border-bottom: 4px solid; border-image: var(--flag) 1; padding: 14px 28px 10px; }
+header h1 { font-family: var(--font-titel, Georgia, serif); font-size: clamp(38px, 6vw, 50px); line-height: 1.05; letter-spacing: .02em; display: inline; color: #e8b923; }
 header h1::after { content: "."; color: #c01212; }
 
 nav { display: flex; flex-wrap: wrap; gap: 2px; background: #17130d; padding: 0 16px; border-bottom: 1px solid #17130d; }
