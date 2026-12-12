@@ -14,6 +14,9 @@ Q.normalizzaBlocco = function (t) {
   s = s.replace(/^\s*```[a-zA-Z]*\s*$/gm, "");
   s = s.replace(/\s*\[(LESSON|VOCAB|GRAMMAR|EXERCISE)\]/g, "\n[$1]");
   s = s.replace(/\s*\[\/(LESSON|VOCAB|GRAMMAR|EXERCISE)\]/g, "\n[/$1]");
+  /* Manche Tutoren verabschieden sich mit einem Plural-Zaun, den es
+     im Format nicht gibt: [/EXERCISES] und Freunde fliegen weg. */
+  s = s.replace(/\s*\[\/(EXERCISES|GRAMMARS|VOCABS)\]/gi, "");
   s = s.replace(/([^\n|])\s+((?:title|topic|level|type|q|a|options|rule|example)\s*:)/g, "$1\n$2");
   return s;
 };
