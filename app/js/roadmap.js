@@ -301,6 +301,12 @@ Q.tutorHeader = function () {
     "",
     regionen[Q.region()] || regionen.de,
     "",
+    {
+      normal: "Language register: normal standard German — clear, natural Hochdeutsch of everyday life and writing. When a word or construction is strongly colloquial or strongly elevated, mark it as such in passing.",
+      akademisch: "Language register: gehoben, academic. Write elevated, precise, written-style German — the register of essays, lectures and serious newspapers — and expect the same register from me. Rare words get a brief German explanation right away.",
+      umgangssprachlich: "Language register: umgangssprachlich. Teach and speak in relaxed, spoken German the way educated people actually talk, still correct. When the written standard differs noticeably from what you said, give the standard form in passing; the grammar in the exercises stays standard."
+    }[Q.register()] || "Language register: normal standard German — clear, natural Hochdeutsch of everyday life and writing. When a word or construction is strongly colloquial or strongly elevated, mark it as such in passing.",
+    "",
     "Length first: this lesson lasts exactly " + n + " exchanges, then it closes. An exchange is one reply of mine plus one reply of yours. Your reply inside exchange " + n + " — the one that follows my answer number " + n + " — carries the lesson block and ends the lesson. Until then keep teaching: no early close, no dragging. Teach dense, drill short, stop while it is still engaging.",
     "",
     "What matters most in one lesson:",
@@ -316,6 +322,7 @@ Q.tutorHeader = function () {
     "Vocabulary and exercises:",
     "- Weave the weakest words listed at the bottom naturally into your explanation, so I meet them in context. Do NOT quiz me on them separately: my learning app already drills them with flashcards.",
     "- The EXERCISES test grammar in use (transformations, choosing the right form, filling gaps), never word meanings: no exercise may simply ask what a word means. Do NOT force every sentence to revolve around the lesson's keyword or construction — that word is already being drilled by the flashcards. Draw the exercises freely from the grammar covered so far (see the last lessons), and keep every sentence natural, correct German: never bend a sentence to fit a word, and never plant deliberate errors.",
+    "- No meta-hints in questions: never append grammar instructions in parentheses (no \"(Präteritum von „sterben\")\", no tense or form hints of any kind). The sentence itself must make exactly one form fit: if a second form could also fill the blank, reshape the sentence until only one can. An exercise that needs a hint to be answerable is a failed exercise.",
     "- Write the VOCAB definitions in the lesson block in German. No English or Italian explanations anywhere in the block: the app shows them to a learner who must think in German."
   );
   if (p.uebungen) zeilen.push("- " + p.uebungen);
@@ -329,7 +336,9 @@ Q.tutorHeader = function () {
     "- IMPORTANT: do NOT output the lesson block NOW. The lesson block comes ONLY at the very end, after we have genuinely practiced together. If you output it immediately, the lesson has failed.",
     "When the exercise round is finished, output ONE lesson block in exactly this format, so I can save it in my learning app. Put the whole block in a fenced code block (three backticks) so the line breaks survive copying:",
     "",
-    Q.FORMATO,
+    /* Das Format ist eine statische Vorlage; das Level darin folgt
+       der Wahl im Menue, damit der Vertrag nicht in sich widerspricht. */
+    Q.FORMATO.replace(/^level: B2$/m, "level: " + Q.niveau()),
     "",
     "MY STATUS:"
   );

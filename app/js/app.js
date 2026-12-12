@@ -134,6 +134,23 @@ Q.waehleRegion = function (id) {
   if (Q.render) Q.render();
 };
 
+/* Sprachregister: wie sich der Tutor ausdrueckt und was er von mir
+   erwartet. Von unten nach oben. */
+Q.REGISTER = [
+  { id: "umgangssprachlich", nome: "Umgangssprachlich", kurz: "locker, wie gesprochen" },
+  { id: "normal", nome: "Normal", kurz: "Standard von Alltag und Schrift" },
+  { id: "akademisch", nome: "Akademisch", kurz: "gehoben und präzise" }
+];
+
+Q.register = function () {
+  try { return localStorage.getItem("notizbuch-register") || "normal"; } catch (e) { return "normal"; }
+};
+
+Q.waehleRegister = function (id) {
+  try { if (Q.REGISTER.some(function (r) { return r.id === id; })) localStorage.setItem("notizbuch-register", id); } catch (e) {}
+  if (Q.render) Q.render();
+};
+
 /* Antworten pro Lektion: nach so vielen Antworten des Users kommt der
    Lektionsblock. Genau gezählt, im Tutorspruch wörtlich übernommen. */
 Q.tempo = function () {
@@ -221,6 +238,13 @@ Q.menUInhalt = function () {
       'background:' + (a ? "var(--accent)" : "transparent") + ';color:' + (a ? "var(--accent-ink)" : "var(--ink)") +
       ';font-weight:600;font-size:12.5px">' + Q.esc(r.nome) + "</div>";
   }).join("");
+  var registerChips = Q.REGISTER.map(function (r) {
+    var a = r.id === Q.register();
+    return '<div role="button" tabindex="0" title="' + Q.esc(r.kurz) + '" onclick="Q.waehleRegister(\'' + r.id + '\')" style="cursor:pointer;text-align:center;padding:6px 0;' +
+      'border:1px solid ' + (a ? "var(--accent)" : "var(--line)") + ';border-radius:8px;' +
+      'background:' + (a ? "var(--accent)" : "transparent") + ';color:' + (a ? "var(--accent-ink)" : "var(--ink)") +
+      ';font-weight:600;font-size:12px">' + Q.esc(r.nome) + "</div>";
+  }).join("");
   var schw = Q.SCHWIERIGKEITEN.map(function (sv) {
     var a = sv.id === Q.schwierigkeit();
     return '<div role="button" tabindex="0" onclick="Q.waehleSchwierigkeit(\'' + sv.id + '\')" style="cursor:pointer;padding:8px 10px;' +
@@ -237,6 +261,8 @@ Q.menUInhalt = function () {
     schw +
     '<div style="font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:14px">Region</div>' +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">' + regionen + "</div>" +
+    '<div style="font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:14px">Register</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">' + registerChips + "</div>" +
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px">' +
       '<div><div style="font-weight:700;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">Antworten pro Lektion</div>' +
       '<div style="font-size:12px;opacity:.8">meine Antworten, dann kommt der Block</div></div>' +
@@ -275,22 +301,22 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=48",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=48",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=48",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=48",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=48",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=48",          colore: "#4e7a52" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=48", colore: "#b8912a" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=48",        colore: "#d98e3a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=48",     colore: "#6f4a2f" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=48",       colore: "#4f8f96" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=48",         colore: "#2657a8" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=48",    colore: "#d9a441" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=48",       colore: "#7c2430" },
-  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=48",     colore: "#d4b05f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=48",       colore: "#cf3a2b" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=48",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=49",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=49",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=49",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=49",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=49",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=49",          colore: "#4e7a52" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=49", colore: "#b8912a" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=49",        colore: "#d98e3a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=49",     colore: "#6f4a2f" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=49",       colore: "#4f8f96" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=49",         colore: "#2657a8" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=49",    colore: "#d9a441" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=49",       colore: "#7c2430" },
+  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=49",     colore: "#d4b05f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=49",       colore: "#cf3a2b" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=49",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
