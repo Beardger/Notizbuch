@@ -1,20 +1,21 @@
 /* ============================================================
    QUADERNO — tema: "HERBST"
-   Herbst: piu' cupo, foglie secche al tramonto.
+   Herbst: dunkel, die Stunde nach Sonnenuntergang im Wald,
+   letztes Bernsteinlicht auf trockenem Laub.
    ============================================================ */
 :root {
   color-scheme: only light;
-  --bg: #e2d3b8;
-  --bg-soft: #d6c5a3;
-  --card: #eadcbe;
-  --ink: #292013;
-  --muted: #6f5f45;
-  --line: #c2ac84;
-  --accent: #9c481a;
-  --accent-ink: #f9f0e0;
-  --verde: #66763a;
-  --rosso: #99381e;
-  --blu: #5a6a7a;
+  --bg: #20180d;
+  --bg-soft: #19120a;
+  --card: #291f12;
+  --ink: #ecdcbc;
+  --muted: #a38c62;
+  --line: #473620;
+  --accent: #d98e3a;
+  --accent-ink: #241605;
+  --verde: #93a45c;
+  --rosso: #cc6a3e;
+  --blu: #7d92a8;
   --flag: linear-gradient(90deg, #1a1a1a, #dd0000, #ffce00);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }

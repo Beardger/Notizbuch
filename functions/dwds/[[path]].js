@@ -18,18 +18,22 @@ const KOPF = { "User-Agent": "Notizbuch (private Lern-App)" };
 /* Der Zufallswort-Finder: das DWDS kennt keinen Weg für einen
    zufälligen Eintrag, also fragt der Vermittler die Suche mit
    zufälligen Anfangsbuchstaben und sammelt, was zurückkommt.
-   Der Tag in der Adresse hält die Zwischenschicht davon ab, den
-   ersten Wurf den ganzen Tag zu wiederholen. */
-function zufallsAnfang() {
+   Ein Buchstabe bringt die volleren Trefferlisten, zwei die
+   selteneren Wörter: abwechselnd beides. Der Tag in der Adresse
+   hält die Zwischenschicht davon ab, den ersten Wurf den ganzen
+   Tag zu wiederholen. */
+function zufallsAnfang(versuch) {
   const zeichen = "abcdefghijklmnopqrstuvwxyz";
-  return zeichen[Math.floor(Math.random() * 26)] + zeichen[Math.floor(Math.random() * 26)];
+  const erster = zeichen[Math.floor(Math.random() * 26)];
+  if (versuch % 2 === 0) return erster;
+  return erster + zeichen[Math.floor(Math.random() * 26)];
 }
 
 async function zufallsWoerter(anzahl) {
   const kandidaten = [];
-  for (let versuch = 0; versuch < 8 && kandidaten.length < anzahl; versuch++) {
+  for (let versuch = 0; versuch < 14 && kandidaten.length < anzahl; versuch++) {
     try {
-      const antwort = await fetch(ZIEL + "/api/wb/snippet?format=json&q=" + zufallsAnfang(), { headers: KOPF });
+      const antwort = await fetch(ZIEL + "/api/wb/snippet?format=json&q=" + zufallsAnfang(versuch), { headers: KOPF });
       if (antwort.status !== 200) continue;
       const daten = await antwort.json();
       for (const e of (Array.isArray(daten) ? daten : [])) {
@@ -141,7 +145,7 @@ export async function onRequestGet(context) {
     zufallKopf.set("Content-Type", "application/json; charset=utf-8");
     zufallKopf.set("Cache-Control", "public, max-age=600");
     zufallKopf.set("Access-Control-Allow-Origin", url.origin);
-    zufallKopf.set("X-Vermittler", "4");
+    zufallKopf.set("X-Vermittler", "5");
     const zufall = new Response(JSON.stringify(liste), { status: 200, headers: zufallKopf });
     await cache.put(anfrage, zufall.clone());
     return zufall;
@@ -176,7 +180,7 @@ export async function onRequestGet(context) {
   kopf.set("Access-Control-Allow-Origin", url.origin);
   /* die Handmarke: zeigt im Prüfwerkzeug, welcher Bau des
      Vermittlers wirklich antwortet */
-  kopf.set("X-Vermittler", "4");
+  kopf.set("X-Vermittler", "5");
   const weiter = new Response(koerper, { status: 200, headers: kopf });
   await cache.put(anfrage, weiter.clone());
   return weiter;

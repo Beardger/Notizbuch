@@ -4,9 +4,9 @@
    ============================================================ */
 :root {
   color-scheme: only light;
-  --bg: #eff1e0;
-  --bg-soft: #e4ebd1;
-  --card: #f7f9ec;
+  --bg: #e3e6cf;
+  --bg-soft: #d8dfc2;
+  --card: #edefdc;
   --ink: #2c2a24;
   --muted: #75805f;
   --line: #ccd7b2;
@@ -322,7 +322,7 @@ body.drag-over::after {
 
 
 /* ---------- Buche: foglie e corteccia ---------- */
-header { position: relative; background: linear-gradient(180deg, #f2f4e3, #e2ead0); border-bottom: 1px solid #b6c694; }
+header { position: relative; background: linear-gradient(180deg, #e7ead6, #d9e1c4); border-bottom: 1px solid #b6c694; }
 header h1::after { color: var(--verde); }
 header::after {
   content: ""; display: block; height: 14px; margin-top: 10px;
