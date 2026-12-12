@@ -393,7 +393,7 @@ Q.viewVerbi = function () {
       paar("r", "Konjunktiv II", v.t.konj2, "Konjunktiv II Perfekt", C.konj2Perf, 9) +
       (v.t.impr
         ? (function () {
-            var kopfMo = 'color:var(--accent);font-size:15px;letter-spacing:.05em;text-transform:uppercase;text-align:center;font-weight:600;margin:5px 0 4px';
+            var kopfMo = 'font-family:Georgia,serif;font-size:22px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:600;margin:14px 0 10px';
             var ih = '<h5 style="grid-column:6/8;grid-row:16;' + kopfMo + '">Imperativ</h5>';
             for (var i = 0; i < persImp.length; i++) {
               ih += zper("vg-pr", persImp[i], 17 + i) + zform("vg-fr", v.t.impr[i], 17 + i);
@@ -401,13 +401,13 @@ Q.viewVerbi = function () {
             return ih;
           })()
         : '<p class="hint" style="grid-column:6/8;grid-row:16">Ohne Imperativ.</p>') +
-      '<div class="vg-inf"><h5 style="color:var(--accent);font-size:15px;letter-spacing:.05em;text-transform:uppercase;text-align:center;font-weight:600;margin:5px 0 4px">Infinitiv</h5>' +
-      '<div class="vrow"><span class="vper">Gegenwart</span> <span class="vform">' + Q.esc(v.inf) + "</span></div>" +
-      '<div class="vrow"><span class="vper">zu-Infinitiv</span> <span class="vform">' + Q.esc("zu " + v.inf) + "</span></div>" +
-      '<div class="vrow"><span class="vper">Vergangenheit</span> <span class="vform">' + Q.esc(C.infPerf) + "</span></div></div>" +
-      '<div class="vg-part"><h5 style="color:var(--accent);font-size:15px;letter-spacing:.05em;text-transform:uppercase;text-align:center;font-weight:600;margin:5px 0 4px">Partizip</h5>' +
-      '<div class="vrow"><span class="vper">Partizip I</span> <span class="vform">' + Q.esc((v.pI || v.t.pI || "-").trim()) + "</span></div>" +
-      '<div class="vrow"><span class="vper">Partizip II</span> <span class="vform">' + Q.esc(v.pp) + "</span></div></div>" +
+      '<div class="vg-inf"><h5 style="font-family:Georgia,serif;font-size:22px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:600;margin:14px 0 10px">Infinitiv</h5>' +
+      '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">Gegenwart</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc(v.inf) + "</span></div>" +
+      '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">zu-Infinitiv</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc("zu " + v.inf) + "</span></div>" +
+      '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">Vergangenheit</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc(C.infPerf) + "</span></div></div>" +
+      '<div class="vg-part"><h5 style="font-family:Georgia,serif;font-size:22px;text-transform:uppercase;letter-spacing:.05em;text-align:center;font-weight:600;margin:14px 0 10px">Partizip</h5>' +
+      '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">Partizip I</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc((v.pI || v.t.pI || "-").trim()) + "</span></div>" +
+      '<div class="vrow" style="display:block;padding:3px 0"><span class="vper" style="display:block;font-size:11.5px;opacity:.75;border-bottom:none;padding:0">Partizip II</span> <span class="vform" style="display:block;text-align:left;border-bottom:none;padding:1px 0 0">' + Q.esc(v.pp) + "</span></div></div>" +
       "</div>" +
     "</div></div>" +
     (v.suMisura ? '<p class="hint">Nach den Regeln der schwachen Verben gebaut (Hilfsverb haben' +

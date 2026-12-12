@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=34",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=34",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=34",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=34",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=34",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=34",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=34",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=34",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=34", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=34",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=34",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=34",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=34",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=34",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=34",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=35",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=35",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=35",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=35",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=35",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=35",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=35",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=35",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=35", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=35",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=35",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=35",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=35",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=35",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=35",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -1971,107 +1971,6 @@ Q.entdeckenEinVersuch = function (t) {
   });
 };
 
-/* Das Wiktionary: seine Schnittstelle schickt die
-   CORS-Kopfzeilen, wenn man ihr origin=* mitgibt, also ist die
-   Anfrage direkt und schnell. Das Wort des Tages steht auf der
-   Hauptseite. Die ganze Seite ist schwer (Hunderte Kilobyte):
-   zuerst fragt man nur das Verzeichnis der Sektionen (wenige
-   Byte), dann nur die Sektion des Wortes des Tages. Geht etwas
-   schief, versucht man es noch einmal mit der ganzen Seite. */
-Q.entdeckenWiktionary = function () {
-  return Q.entdeckenAbschnittWiktionary().catch(function (e1) {
-    if (typeof console !== "undefined" && console.warn) console.warn("Entdecken: Sektion nicht genommen, Versuch mit der ganzen Seite:", e1 && e1.message);
-    return Q.entdeckenGanzeSeite();
-  });
-};
-
-Q.entdeckenAbschnittWiktionary = function () {
-  var base = "https://de.wiktionary.org/w/api.php";
-  /* der Tagesstempel an der Adresse hält jede Zwischenschicht
-     (Browser-Cache, CDN) davon ab, gestern zu antworten: dieselbe
-     Adresse gilt nur für denselben Tag */
-  var frisch = "&frisch=" + Q.oggi().replace(/-/g, "");
-  var verzeichnis = base + "?action=parse&page=Hauptseite&prop=sections&format=json&formatversion=2&origin=*" + frisch;
-  return Q.entdeckenEinVersuch({ url: verzeichnis, zeit: 10000 }).then(function (text) {
-    var daten = JSON.parse(text);
-    var liste = (daten && daten.parse && daten.parse.sections) || [];
-    var num = "";
-    for (var i = 0; i < liste.length; i++) {
-      if (/wort\s+des\s+(tages|woche)/i.test(liste[i].line || "")) { num = liste[i].index; break; }
-    }
-    if (num === "") throw new Error("Sektion nicht gefunden");
-    var sektion = base + "?action=parse&page=Hauptseite&prop=text&section=" + num + "&format=json&formatversion=2&origin=*" + frisch;
-    return Q.entdeckenEinVersuch({ url: sektion, zeit: 15000 }).then(function (t2) {
-      var d2 = JSON.parse(t2);
-      var html = d2 && d2.parse && d2.parse.text;
-      if (!html) throw new Error("Unerwartete Antwort");
-      var p = Q.entdeckenParse(html);
-      if (!p) throw new Error("Wort nicht gefunden");
-      return [p];
-    });
-  });
-};
-
-Q.entdeckenGanzeSeite = function () {
-  var api = "https://de.wiktionary.org/w/api.php?action=parse&page=Hauptseite&prop=text&format=json&formatversion=2&origin=*&frisch=" + Q.oggi().replace(/-/g, "");
-  return Q.entdeckenEinVersuch({ url: api, zeit: 20000 }).then(function (text) {
-    var daten = JSON.parse(text);
-    var html = daten && daten.parse && daten.parse.text;
-    if (!html) throw new Error("Unerwartete Antwort");
-    var p = Q.entdeckenParse(html);
-    if (!p) throw new Error("Wort nicht gefunden");
-    return [p];
-  });
-};
-
-Q.entdeckenParse = function (html) {
-  html = String(html || "");
-  /* die echte Kopfzeile der Sektion, nicht der Eintrag, der oben
-     auf der Seite ihren Index hat */
-  var mh = null, m, reH = /<h[23][^>]*>[\s\S]*?<\/h[23]>/g;
-  while ((m = reH.exec(html))) {
-    if (/wort\s+des\s+(tages|woche)/i.test(m[0].replace(/<[^>]*>/g, " "))) { mh = m; break; }
-  }
-  /* ohne gefundene Kopfzeile ist das angekommene Stück die ganze
-     Hauptseite: daraus nur das Wort, keine Erklärung — die wäre
-     Gerümpel aus Referenzen und Navigation. Die echte Definition
-     holt Q.entdeckenDefinition gleich nach. */
-  var gebunden = !!mh, sektion;
-  if (!mh) {
-    if (!/<a\s[^>]*href="\/wiki\//.test(html) && html.indexOf("Weiterlesen") === -1) return null;
-    sektion = html;
-  } else {
-    sektion = html.slice(mh.index);
-    var danach = sektion.slice(mh[0].length).search(/<h[23][^>]*>/);
-    if (danach > 0) sektion = sektion.slice(0, mh[0].length + danach);
-  }
-  /* das Wort: der Verbindung „Weiterlesen“ wenn es ihn gibt,
-     sonst der letzte interne Link; die Hauptseite ist nie das
-     Wort des Tages */
-  var slug = null, lies = sektion.match(/<a\s[^>]*href="(\/wiki\/[^":#]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?Weiterlesen/i);
-  if (lies && lies[1] !== "/wiki/Hauptseite") slug = lies[1].replace(/^\/wiki\//, "");
-  /* das Wort des Tages steht fett: der erste Link in <b>, bevor
-     man den letzten der Sektion nimmt — die Beschreibung verweist
-     gern auf andere Wörter */
-  if (!slug) {
-    var fett = sektion.match(/<b[^>]*>\s*<a\s[^>]*href="\/wiki\/([^":#]+)"/i);
-    if (fett && fett[1] !== "Hauptseite") slug = fett[1];
-  }
-  if (!slug) {
-    var alle = (sektion.match(/<a\s[^>]*href="\/wiki\/([^":#]+)"/g) || [])
-      .filter(function (a) { return a.indexOf("Hauptseite") === -1; });
-    if (!alle.length) return null;
-    slug = alle[alle.length - 1].match(/href="\/wiki\/([^":#]+)"/)[1];
-  }
-  var wort = Q.entdeckenDekodieren(slug.replace(/_/g, " ")).trim();
-  if (!wort) return null;
-  return { wort: wort, slug: slug, url: "https://de.wiktionary.org/wiki/" + slug,
-           quelle: "Wiktionary", spiega: gebunden ? Q.entdeckenErklaeren(sektion, wort) : "" };
-};
-
-/* Die echte Definition, aus dem Eintrag des Wortes: in der
-   Sektion auf Deutsch, die erste geordnete Liste (die unter
-   „Substantiv“, „Verb“, „Adjektiv“…), und nur ihr erster Punkt. */
 Q.entdeckenDefinition = function (slug) {
   if (!slug) return Promise.reject(new Error("kein Wort"));
   var url = "https://de.wiktionary.org/w/api.php?action=parse&page=" + encodeURIComponent(slug) +
@@ -2150,52 +2049,10 @@ Q.entdeckenDekodieren = function (s) {
     .replace(/&#(\d+);/g, function (_, n) { return String.fromCharCode(+n); });
 };
 
-/* Die Erklärung: die Tags weg, BEVOR man die Zeichen putzt,
-   sonst bleiben die `<a href=…>` halb und landen in der Seite. */
-Q.entdeckenErklaeren = function (text, wort) {
-  text = String(text || "")
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<title[\s\S]*?<\/title>/gi, " ")
-    .replace(/<a[^>]*class="[^"]*extiw[^"]*"[^>]*>[\s\S]*?<\/a>/gi, " ")
-    .replace(/<sup[\s\S]*?<\/sup>/gi, " ")
-    .replace(/^Title:.*$/gim, " ")
-    .replace(/^URL Source:.*$/gim, " ")
-    .replace(/^Markdown Content:\s*$/gim, " ")
-    .replace(/<[^>]*>/g, " ");
-  text = Q.entdeckenDekodieren(text)
-    .replace(/https?:\/\/\S+/g, " ")
-    .replace(/[#*`>|]+/g, " ");
-  /* Suche ohne Umlaute: der Eintrag heißt „Goß“, die Adresse „Gross“ */
-  var ohneUmlaute = function (s) {
-    return String(s).replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
-  };
-  var t = text.replace(/\s+/g, " ").trim();
-  var tn = ohneUmlaute(t).toLowerCase();
-  var original = (tn.length === t.length) ? t : tn;
-  var ziel = ohneUmlaute(wort).toLowerCase();
-  var stark = /[–\[]|\bs\.\s*[fmn]\.|\bsubst\.|\bverb\.|\badj\.|\badv\b/;
-  var mm, besser = "", fast = "", lang = "";
-  var re = new RegExp(ziel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
-  while ((mm = re.exec(tn))) {
-    var stueck = original.slice(mm.index, mm.index + 460);
-    var schnitt = stueck.slice(60).search(/[.;]/);
-    if (schnitt >= 0) stueck = stueck.slice(0, 61 + schnitt);
-    else stueck = stueck.slice(0, 300);
-    stueck = stueck.trim();
-    if (stueck.length < 60 || /https?:|markdown|javascript|weiterführende|wikipedia-artikel|free dictionary|spiegel online/i.test(stueck)) continue;
-    if (!lang || stueck.length > lang.length) lang = stueck;
-    if (!fast && /:/.test(stueck.slice(0, 40))) fast = stueck;
-    if (!besser && stark.test(stueck.slice(0, 60))) besser = stueck;
-    if (besser) return besser;
-  }
-  return fast || lang;
-};
 
-/* Die lokale Liste: das zweite Wort jedes Tages, und die Reserve,
-   wenn das Wiktionary nicht antwortet. Jedes Wort verweist auf
-   seine Wiktionary-Seite; hier nur die Adresse, keine
-   Definitionen. */
+/* Die lokale Liste: die Reserve des Notizbuchs, wenn das DWDS
+   nicht antwortet. Jedes Wort verweist auf seine Wiktionary-
+   Seite; hier nur die Adresse, keine Definitionen. */
 Q.ENTDECKEN_FALLBACK = ["Sehnsucht", "Fernweh", "Alltag", "Ehrgeiz", "Gelassenheit", "Torschlusspanik",
   "Zeitgefühl", "Heimweh", "Vorfreude", "Geduld", "Neugier", "Zweifel",
   "Entschlossenheit", "Wanderlust", "Geborgenheit", "Schmetterling", "Blumenkohl", "Kartoffel",
@@ -2215,11 +2072,11 @@ Q.entdeckenFallback = function () {
 Q.entdeckenCache = function () {
   try {
     var c = JSON.parse(localStorage.getItem("notizbuch-entdecken") || "null");
-    /* v 11: die Caches alter Versionen (auch mit dem heutigen
+    /* v 12: die Caches alter Versionen (auch mit dem heutigen
        Datum) gelten nicht mehr. Und die Reservecaches (Web aus)
        bleiben nicht: beim nächsten Start versucht man das Web
        wieder. */
-    if (c && c.v === 11 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
+    if (c && c.v === 12 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
   } catch (e) {}
   return null;
 };
@@ -2258,68 +2115,63 @@ Q.entdeckenVerlaufMerken = function (woerter) {
 };
 
 Q.entdeckenLaden = function () {
-  /* Das erste Wort kommt vom Wiktionary (das Wort der Woche der
-     Hauptseite), das zweite sucht der Zufall beim DWDS — Wörter,
-     die ein Jahr lang nicht da waren; hält das nicht, springt
-     die lokale Liste ein. Die Erklärungen kommen erst aus dem
-     DWDS, sonst aus dem deutschen Teil des Wiktionary-Eintrags;
-     was nicht kommt, kommt nicht, die Karte bleibt trotzdem. */
+  /* Beide Wörter sucht der Zufall beim DWDS — Wörter, die ein
+     Jahr lang nicht da waren; hält das nicht, springt die lokale
+     Liste ein. Die Erklärungen kommen erst aus dem DWDS, sonst
+     aus dem deutschen Teil des Wiktionary-Eintrags; was nicht
+     kommt, kommt nicht, die Karte bleibt trotzdem. */
   if (typeof fetch !== "function") {
     Q._entdecken = "fehler";
     if (Q.vista === "entdecken") Q.render();
     return;
   }
-  Q.entdeckenWiktionary().catch(function (e) {
-    if (typeof console !== "undefined" && console.warn) console.warn("Entdecken: das Wiktionary antwortet nicht:", e && e.message);
+  var verlauf = Q.entdeckenVerlauf().map(function (e) { return e.wort; });
+  Q.entdeckenZufall(10).catch(function (e) {
+    if (typeof console !== "undefined" && console.warn) console.warn("Entdecken: das DWDS antwortet nicht:", e && e.message);
     return [];
-  }).then(function (web) {
-    if (!web.length) {
+  }).then(function (kandidaten) {
+    var frische = kandidaten.filter(function (k) {
+      return verlauf.indexOf(String(k.lemma).toLowerCase()) < 0;
+    });
+    /* zwei verschiedene Wörter aus den frischen ziehen */
+    var woerter = [];
+    for (var i = 0; i < 2; i++) {
+      if (!frische.length) break;
+      var k = frische.splice(Math.floor(Math.random() * frische.length), 1)[0];
+      woerter.push({ wort: k.lemma, url: k.url || ("https://www.dwds.de/wb/" + encodeURIComponent(k.lemma)), quelle: "DWDS" });
+    }
+    /* die lokale Liste füllt auf, was der Zufall hergab */
+    var freie = Q.entdeckenFallback().filter(function (f) {
+      return !woerter.some(function (w) { return w.wort.toLowerCase() === f.wort.toLowerCase(); });
+    });
+    while (woerter.length < 2 && freie.length) woerter.push(freie.shift());
+    if (!woerter.length) {
       /* der Missgriff bleibt nicht im Gedächtnis: kaum startet
-         die App neu, macht sich die Anfrage ans Wiktionary von
-         selbst */
+         die App neu, macht sich die Anfrage von selbst */
       Q._entdecken = "fehler";
       try { localStorage.removeItem("notizbuch-entdecken"); } catch (e) {}
       if (Q.vista === "entdecken") Q.render();
       return;
     }
-    var p = web[0];
-    var verlauf = Q.entdeckenVerlauf().map(function (e) { return e.wort; });
-    Q.entdeckenZufall(8).catch(function () { return []; }).then(function (kandidaten) {
-      var frische = kandidaten.filter(function (k) {
-        return verlauf.indexOf(String(k.lemma).toLowerCase()) < 0 &&
-          String(k.lemma).toLowerCase() !== p.wort.toLowerCase();
-      });
-      var zwei;
-      if (frische.length) {
-        var k = frische[Math.floor(Math.random() * frische.length)];
-        zwei = { wort: k.lemma, url: k.url || ("https://www.dwds.de/wb/" + encodeURIComponent(k.lemma)), quelle: "DWDS" };
-      } else {
-        var freie = Q.entdeckenFallback().filter(function (f) {
-          return p.wort.toLowerCase() !== f.wort.toLowerCase();
-        });
-        zwei = freie[0] || Q.entdeckenFallback()[0];
-      }
-      var woerter = [p, zwei];
-      Q._entdecken = null;
-      try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 11, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
-      Q.entdeckenVerlaufMerken(woerter);
-      if (Q.vista === "entdecken") Q.render();
-      woerter.forEach(function (p, idx) {
-        var merke = function (feld, wert) {
-          try {
-            var c = Q.entdeckenCache();
-            if (c && c.woerter[idx] && c.woerter[idx].wort === p.wort) {
-              c.woerter[idx][feld] = wert;
-              localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
-            }
-          } catch (e) {}
-          if (Q.vista === "entdecken") Q.render();
-        };
-        if (typeof fetch !== "function") return;
-        Q.entdeckenDwds(p.wort)
-          .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
-          .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
-      });
+    Q._entdecken = null;
+    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 12, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
+    Q.entdeckenVerlaufMerken(woerter);
+    if (Q.vista === "entdecken") Q.render();
+    woerter.forEach(function (p, idx) {
+      var merke = function (feld, wert) {
+        try {
+          var c = Q.entdeckenCache();
+          if (c && c.woerter[idx] && c.woerter[idx].wort === p.wort) {
+            c.woerter[idx][feld] = wert;
+            localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
+          }
+        } catch (e) {}
+        if (Q.vista === "entdecken") Q.render();
+      };
+      if (typeof fetch !== "function") return;
+      Q.entdeckenDwds(p.wort)
+        .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
+        .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
     });
   });
 };
@@ -2340,13 +2192,13 @@ Q.entdeckenNochmal = function () {
 
 Q.entdeckenKarte = function (woerter, fallback) {
   var rest = fallback
-    ? '<p class="hint">' + Q.i("Das Wiktionary antwortet nicht: Wörter aus der lokalen Liste.") + ' <button class="btn ghost" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.entdeckenNochmal()">Noch einmal versuchen</button></p>'
+    ? '<p class="hint">' + Q.i("Das DWDS antwortet gerade nicht: Wörter aus der lokalen Liste.") + ' <button class="btn ghost" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.entdeckenNochmal()">Noch einmal versuchen</button></p>'
     : "";
-  var sorgenti = Q.i("Ein Wort kommt vom ") +
-    '<a href="https://de.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a>' +
-    Q.i(" (Wort der Woche), ein Wort sucht der Zufall beim ") +
+  var sorgenti = Q.i("Zwei Wörter sucht der Zufall beim ") +
     '<a href="https://www.dwds.de" target="_blank" rel="noopener noreferrer">DWDS</a>' +
-    Q.i("; Erklärungen aus dem DWDS, sonst aus dem Wiktionary. Kein Wort kehrt binnen eines Jahres wieder.");
+    Q.i("; Erklärungen aus dem DWDS, sonst aus dem ") +
+    '<a href="https://de.wiktionary.org" target="_blank" rel="noopener noreferrer">Wiktionary</a>. ' +
+    Q.i("Kein Wort kehrt binnen eines Jahres wieder.");
   return '<div class="card"><h3>Wörter von heute</h3>' +
     '<p class="sub scopri-sorgenti">' + sorgenti + '</p>' +
     '<div class="scopri-griglia">' + woerter.map(function (p) {
