@@ -306,22 +306,22 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=50",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=50",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=50",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=50",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=50",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=50",          colore: "#4e7a52" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=50", colore: "#b8912a" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=50",        colore: "#d98e3a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=50",     colore: "#6f4a2f" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=50",       colore: "#4f8f96" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=50",         colore: "#2657a8" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=50",    colore: "#d9a441" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=50",       colore: "#7c2430" },
-  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=50",     colore: "#d4b05f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=50",       colore: "#cf3a2b" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=50",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=51",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=51",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=51",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=51",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=51",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=51",          colore: "#4e7a52" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=51", colore: "#b8912a" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=51",        colore: "#d98e3a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=51",     colore: "#6f4a2f" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=51",       colore: "#4f8f96" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=51",         colore: "#2657a8" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=51",    colore: "#d9a441" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=51",       colore: "#7c2430" },
+  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=51",     colore: "#d4b05f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=51",       colore: "#cf3a2b" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=51",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -1889,10 +1889,10 @@ Q.tutorBlock = function (proChiave) {
     if (mangel.esercizi) mangeln.push(mangel.esercizi + " more exercises for the pool");
     zeilen.push("- Progress so far on this topic: " + acc.lektionen + " lesson(s), " + acc.parole + "/" + Q.QUOTA.parole +
       " words, " + acc.regole + "/" + Q.QUOTA.regole + " grammar notes, " + acc.esercizi + "/" + Q.QUOTA.esercizi +
-      " exercises in the pool. Topics need several lessons to count as complete: every new lesson must ADD, not repeat — new angles, new words, deeper rules.");
+      " exercises in the pool. Every new lesson must ADD, not repeat.");
     zeilen.push("- What this topic still lacks to count as complete: " + (mangeln.length ?
       mangeln.join(", ") + ". Run the lesson as usual; only align the LESSON BLOCK with what is missing — more GRAMMAR entries if the grammar notes are short, more EXERCISES if the exercises are short — and do not pad the block with exercises just because they are easy to generate." :
-      "nothing, the quota is full — go deeper or pick a new angle if we keep working on it."));
+      "nothing, the quota is full — go deeper or pick a new angle if the student keeps working on this topic."));
   } else {
     var wer = Q.themaDesTages();
     zeilen.push("- Suggested topic for today: " + (wer ? (Q.titelSchluessel(wer) || wer) + " (key: " + wer + ")" : "free choice — the learning path is complete, repeat and extend"));
@@ -1903,7 +1903,7 @@ Q.tutorBlock = function (proChiave) {
   var literatur = "";
   Q.CATEGORIE.forEach(function (c) { if (c.id === litCat && c.literatur) literatur = c.literatur; });
   if (literatur) zeilen.push("- Authoritative references for this field (academic German literature; treat them as the canon of this discipline and prefer them over generic web results when grounding the lesson): " + literatur.replace(/\|/g, "; "));
-  zeilen.push("- Level adjustment: my Sprachniveau is " + Q.niveau() + ". This lesson MUST be taught in that CEFR band. Every sentence you write to me, every example and every exercise must stay in that band: no band-jumping to sound rich. A word or construction above the level appears only if you explain it right away, in German. In the lesson block set level: " + Q.niveau() + ".");
+  zeilen.push("- Level: the student's Sprachniveau is " + Q.niveau() + "; teach this lesson in that CEFR band. In the lesson block set level: " + Q.niveau() + ".");
   zeilen.push("- All learning-path keys, by category: " + Q.CATEGORIE.map(function (cat) {
     return cat.id + " [" + Q.PERCORSO.filter(function (r) { return r.cat === cat.id; })
       .map(function (r) { return r.chiave; }).join(", ") + "]";
@@ -1911,10 +1911,10 @@ Q.tutorBlock = function (proChiave) {
   zeilen.push("- Reviews due now: " + faellig.length + (faellig.length ? " (weave them naturally into the lesson: " +
     faellig.slice(0, 6).map(function (c) { return c.it; }).join("; ") + ")" : ""));
   zeilen.push("- Weakest words: " + (schwaech.length ? schwaech.map(function (c) { return c.it + " (" + (c.def || c.en) + ")"; }).join("; ") : "none recorded yet"));
-  zeilen.push("- Exercises in the lesson block: " + nEx + " (mostly type choice, each with its pool of at least 8 wrong answers; fill-blank is welcome. EVERYTHING in German, questions and answers alike: no translation exercises in any direction — if a sentence needs reworking, ask for a German periphrase instead (say the same thing in other German words). Grammar in use, never word meanings. An exercise without its pool does not count and leaves the lesson too thin to record). This target grows as I complete more topics, so I keep producing.");
+  zeilen.push("- Exercises in the lesson block: " + nEx + " (mostly type choice, each with its pool line; fill-blank is welcome). This target grows as the student completes more topics.");
   zeilen.push("- Last lessons: " + (letzte.length ? letzte.join(" | ") : "none yet"));
   zeilen.push("- Today: " + Q.oggi());
-  zeilen.push("Begin now with step 1. The lesson block comes only at the end.");
+  zeilen.push("Begin now.");
   zeilen.push("[/GERMAN LESSON CONTEXT]");
   zeilen.push("");
   zeilen.push("--- ENDE DES BLOCKS ---");
