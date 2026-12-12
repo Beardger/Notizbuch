@@ -285,16 +285,37 @@ Q.vai = function (v) {
   Q.menuOffen = false; Q.vista = v; Q.ui().vista = v; Q.uiSalva(); Q.render(); window.scrollTo(0, 0);
 };
 
+/* Innen scrollende Kasten (wie der Tutorblock) behalten ihre
+   Stelle, wenn eine Einstellung die Seite neu baut: der Neubau
+   ersetzt die Knoten, die Stelle muss von Hand zurueck. */
+Q.scrollMerken = function (wurzel) {
+  var liste = [];
+  if (!wurzel || !wurzel.querySelectorAll) return liste;
+  var alle = wurzel.querySelectorAll("*");
+  for (var i = 0; i < alle.length; i++) {
+    if (alle[i].scrollTop > 0) liste.push({ i: i, top: alle[i].scrollTop });
+  }
+  return liste;
+};
+Q.scrollSetzen = function (wurzel, liste) {
+  if (!wurzel || !wurzel.querySelectorAll || !liste || !liste.length) return;
+  var alle = wurzel.querySelectorAll("*");
+  liste.forEach(function (e) { if (alle[e.i]) alle[e.i].scrollTop = e.top; });
+};
+
 Q.render = function () {
   /* Klicken auf eine Einstellung baut die Seite neu: der Sprung
      nach oben gehört nicht dazu — die Stelle bleibt, wo sie war. */
   var y = (typeof window.scrollY === "number") ? window.scrollY :
     (document.documentElement ? document.documentElement.scrollTop : 0);
+  var app = document.getElementById("app");
+  var innen = Q.scrollMerken(app);
   if (document.body) document.body.setAttribute("data-vista", Q.vista);
   Q.renderNav();
   Q.renderTemi();
   Q.renderNotifiche();
-  document.getElementById("app").innerHTML = Q.VISTE[Q.vista]();
+  app.innerHTML = Q.VISTE[Q.vista]();
+  Q.scrollSetzen(document.getElementById("app"), innen);
   if (y > 0 && typeof window.scrollTo === "function") window.scrollTo(0, y);
   if (Q.vista === "werkzeuge" && Q._blocco) {
     var ta = document.getElementById("paste-area");
@@ -306,22 +327,22 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=53",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=53",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=53",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=53",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=53",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=53",          colore: "#4e7a52" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=53", colore: "#b8912a" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=53",        colore: "#d98e3a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=53",     colore: "#6f4a2f" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=53",       colore: "#4f8f96" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=53",         colore: "#2657a8" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=53",    colore: "#d9a441" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=53",       colore: "#7c2430" },
-  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=53",     colore: "#d4b05f" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=53",       colore: "#cf3a2b" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=53",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=54",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=54",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=54",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=54",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=54",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=54",          colore: "#4e7a52" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=54", colore: "#b8912a" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=54",        colore: "#d98e3a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=54",     colore: "#6f4a2f" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=54",       colore: "#4f8f96" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=54",         colore: "#2657a8" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=54",    colore: "#d9a441" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=54",       colore: "#7c2430" },
+  { id: "sternwarte",     nome: "Sternwarte",     file: "app/styles/sternwarte.css?v=54",     colore: "#d4b05f" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=54",       colore: "#cf3a2b" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=54",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -1948,7 +1969,7 @@ Q.viewWerkzeuge = function () {
     '<div class="card"><h3>Der Block für den Tutor</h3>' +
     '<p class="sub">' + Q.i("Das Thema wechselt man im Lernpfad. Hier steht der Block zum Einfügen in den Tutor.") + "</p>" +
     '<div style="margin:0 0 12px"><b>Schwierigkeit:</b><div style="margin-top:8px">' + Q.schwierigkeitWahl() + "</div></div>" +
-    '<pre class="block" id="tutor-block">' + Q.esc(block) + "</pre>" +
+    '<div class="block-wrap"><pre class="block" id="tutor-block">' + Q.esc(block) + "</pre></div>" +
     '<div style="margin-top:12px"><button class="btn" onclick="Q.kopiere(document.getElementById(\'tutor-block\').textContent, this)">In die Zwischenablage kopieren</button>' +
     '<button class="btn ghost" onclick="Q.scaricaTesto(\'block-tutor.txt\', document.getElementById(\'tutor-block\').textContent)">Als .txt herunterladen</button></div>' +
     "</div>" +
