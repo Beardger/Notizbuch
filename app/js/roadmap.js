@@ -74,6 +74,18 @@ Q.PERCORSO = [
   { chiave: "design-autos",   cat: "kultur", gruppo: "kuenste", titolo: "Autos, Design und Handwerk: die Marke „Made in Germany“", livello: "C1" },
   { chiave: "erfinder-denker", cat: "kultur", gruppo: "geschichte", titolo: "Erfinder und Denker: Gutenberg, Humboldt, Einstein", livello: "B1" },
   { chiave: "sagen-mythen", cat: "kultur", gruppo: "kuenste", titolo: "Sagen und Mythen: Nibelungen, Loreley, Faust", livello: "B2" },
+  { chiave: "aufklaerung", cat: "kultur", gruppo: "denken", titolo: "Die Aufklärung in Deutschland: Lessing, Herder, Humboldt", livello: "B2" },
+  { chiave: "kant",        cat: "kultur", gruppo: "denken", titolo: "Kant: Pflicht, Vernunft und der kategorische Imperativ", livello: "B2" },
+  { chiave: "leibniz",     cat: "kultur", gruppo: "denken", titolo: "Leibniz: die besten aller möglichen Welten", livello: "C1" },
+  { chiave: "hegel",       cat: "kultur", gruppo: "denken", titolo: "Hegel: die Dialektik — These, Antithese, Synthese", livello: "C1" },
+  { chiave: "schopenhauer", cat: "kultur", gruppo: "denken", titolo: "Schopenhauer: der Wille und das Leid der Welt", livello: "C1" },
+  { chiave: "marx",        cat: "kultur", gruppo: "denken", titolo: "Marx: Arbeit, Kapital und Klassenkampf", livello: "B2" },
+  { chiave: "nietzsche",   cat: "kultur", gruppo: "denken", titolo: "Nietzsche: Übermensch, Wille zur Macht, Gott ist tot", livello: "B2" },
+  { chiave: "wittgenstein", cat: "kultur", gruppo: "denken", titolo: "Wittgenstein: die Grenzen meiner Sprache", livello: "C1" },
+  { chiave: "heidegger",   cat: "kultur", gruppo: "denken", titolo: "Heidegger: Sein und Zeit, das Man und die Angst", livello: "C1" },
+  { chiave: "frankfurter-schule", cat: "kultur", gruppo: "denken", titolo: "Die Frankfurter Schule: Adorno, Horkheimer, Kritische Theorie", livello: "C1" },
+  { chiave: "habermas",    cat: "kultur", gruppo: "denken", titolo: "Habermas: Verständigung, Diskurs und die Öffentlichkeit", livello: "C1" },
+  { chiave: "arendt",      cat: "kultur", gruppo: "denken", titolo: "Arendt: das Böse, die Macht und das Handeln", livello: "C1" },
   /* ---- wissenschaft ---- */
   { chiave: "klima",          cat: "wissenschaft", gruppo: "erde", titolo: "Klima und Jahreszeiten: atlantisch, kontinental, alpin", livello: "B1" },
   { chiave: "meere",          cat: "wissenschaft", gruppo: "gewaesser", titolo: "Nordsee und Ostsee: Gezeiten, Küsten, Wattenmeer", livello: "B1" },
@@ -125,7 +137,8 @@ Q.GRUPPI = {
     { id: "geschichte", titolo: "Geschichte und Erinnerung" },
     { id: "tisch",      titolo: "Tisch und Alltag" },
     { id: "kuenste",    titolo: "Kunst, Musik und Medien" },
-    { id: "laender",    titolo: "Länder und Städte" }
+    { id: "laender",    titolo: "Länder und Städte" },
+    { id: "denken",     titolo: "Philosophie und Denken" }
   ],
   wissenschaft: [
     { id: "erde",      titolo: "Gebirge, Erde und Klima" },

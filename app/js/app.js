@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=31",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=31",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=31",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=31",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=31",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=31",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=31",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=31",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=31", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=31",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=31",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=31",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=31",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=31",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=31",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=32",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=32",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=32",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=32",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=32",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=32",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=32",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=32",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=32", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=32",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=32",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=32",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=32",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=32",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=32",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -631,7 +631,8 @@ Q.viewPfad = function () {
      breit und runden sich unten; die Einkerbung oben malen wir
      als Dreieck, damit die Ecken unten rund bleiben dürfen. Die
      Bänder liegen über den Zierrahmen der Themen, damit keine
-     Linie sie schneidet. */
+     Linie sie schneidet. Kein Titel darüber: die Bänder selbst
+     sagen, was das Buch enthält. */
   var griffe = "";
   Q.CATEGORIE.forEach(function (c2) {
     var aktiv = c2.id === Q.pfadTab();
@@ -639,26 +640,21 @@ Q.viewPfad = function () {
     griffe += '<button type="button" role="tab" aria-selected="' + aktiv + '" data-tip="' + Q.esc(c2.titel) + '"' +
       ' onclick="Q.waehlePfadTab(\'' + c2.id + '\')"' +
       ' style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;' +
-      'font-family:inherit;font-weight:600;font-size:13px;text-align:center;width:118px;box-sizing:border-box;' +
-      'padding:' + (aktiv ? "36px 10px 40px" : "16px 10px 48px") + ';cursor:pointer;border:none;' +
+      'font-family:inherit;font-weight:600;font-size:16px;text-align:center;width:126px;box-sizing:border-box;' +
+      'padding:' + (aktiv ? "30px 10px 36px" : "13px 8px 44px") + ';cursor:pointer;border:none;' +
       'margin-top:' + (aktiv ? "-42px" : "-32px") + ';align-self:flex-start;' +
       'position:relative;z-index:2;border-radius:0 0 10px 10px;' +
       'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
       'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' +
       '<svg viewBox="0 0 18 8" aria-hidden="true" style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:18px;height:8px;pointer-events:none"><path d="M0 0 H18 L9 8 Z" fill="var(--bg)"/></svg>' +
-      '<span style="display:inline-flex;width:14px;height:14px">' + (c2.icona || "") + "</span>" +
-      '<span style="line-height:1.25">' + Q.esc(c2.titolo) + "</span>" +
-      '<span style="font-size:10.5px;font-weight:400;padding:1px 7px;border-radius:999px;' +
+      '<span style="display:inline-flex;width:16px;height:16px">' + (c2.icona || "") + "</span>" +
+      '<span style="line-height:1.2">' + Q.esc(c2.titolo) + "</span>" +
+      '<span style="font-size:11px;font-weight:400;padding:1px 8px;border-radius:999px;' +
       'background:' + (aktiv ? "var(--accent-ink)" : "var(--line)") + ";color:" + (aktiv ? "var(--accent)" : "var(--ink)") + ';">' + n + "</span></button>";
   });
 
-  html += '<div class="card"><div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;row-gap:28px">' +
-    '<div style="font-family:Georgia,serif;font-size:20px;font-weight:700;position:relative;margin:2px 10px 12px 4px;' +
-    'padding:13px 26px 11px 18px;border:1px solid var(--line);border-radius:3px 10px 10px 3px;' +
-    'background:linear-gradient(to right,var(--bg-soft),var(--card));box-shadow:1px 2px 4px rgba(0,0,0,.12)">Der Lernpfad' +
-    '<span style="position:absolute;top:3px;bottom:3px;right:-7px;width:6px;border-radius:0 3px 3px 0;' +
-    'background:repeating-linear-gradient(to bottom,var(--line) 0 2px,transparent 2px 5px)"></span></div>' +
-    '<div role="tablist" style="display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap;margin-left:-6px">' + griffe + "</div></div>" +
+  html += '<div class="card"><div style="display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;row-gap:28px">' +
+    '<div role="tablist" style="display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap">' + griffe + "</div></div>" +
     (Q.LEZIONI.length ? "" : '<p class="hint">' + Q.i("Die hinzugefügten Lektionen erscheinen unten unter ihren Themen.") + "</p>");
 
   var renderThemen = function (liste) {
@@ -709,7 +705,7 @@ Q.viewPfad = function () {
   if (gruppi) {
     espandi = '<button class="btn' + (Q.tuttiGruppiAperti(cat.id) ? "" : " ghost") + '" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.espandiGruppi(\'' + cat.id + '\')">Alles aufklappen</button>';
   }
-  var linke = '<div class="cat" style="flex:1 1 330px;min-width:280px">' +
+  var linke = '<div class="cat pfad-links" style="flex:1 1 330px;min-width:280px">' +
     '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px">' +
     '<p class="cat-sub" style="margin:0;flex:1 1 220px">' + Q.esc(cat.sotto) + "</p>" +
     espandi + "</div>";
@@ -745,8 +741,9 @@ Q.viewPfad = function () {
   /* Der alte Platz der Themenleiste: nun die Schwierigkeit, als
      schmale Griffel am rechten Rand, die aus der Karte
      herausragen; das gewählte blättert sich heraus. Auf schma-
-     len Bildschirmen rutscht die Leiste unter den Inhalt. */
-  var leiste = '<div role="group" aria-label="Schwierigkeit" style="display:flex;flex-direction:column;gap:9px;align-items:flex-end;flex:0 0 auto;padding:6px 0;margin:6px -30px 6px 0">';
+     len Bildschirmen rücken die Griffel neben die Themenliste,
+     der Lektionsinhalt wandert darunter. */
+  var leiste = '<div role="group" aria-label="Schwierigkeit" class="pfad-leiste" style="display:flex;flex-direction:column;gap:9px;align-items:flex-end;flex:0 0 auto;padding:6px 0;margin:6px -30px 6px 0">';
   Q.SCHWIERIGKEITEN.forEach(function (s) {
     var aktiv = s.id === Q.schwierigkeit();
     leiste += '<button type="button" data-tip="' + Q.esc(s.kurz) + '"' +
@@ -758,8 +755,12 @@ Q.viewPfad = function () {
   });
   leiste += "</div>";
 
+  html += '<style>@media (max-width:700px){' +
+    '.pfad-links{min-width:0 !important;flex:1 1 190px !important}' +
+    '.pfad-leiste{order:2 !important;margin:6px -18px 6px 0 !important}' +
+    '.pfad-rechte{order:3 !important;flex:1 1 100% !important}}</style>';
   html += '<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">' + linke +
-    '<div class="cat" style="flex:1.4 1 360px;min-width:280px">' + rechte + "</div>" + leiste + "</div>";
+    '<div class="cat pfad-rechte" style="flex:1.4 1 360px;min-width:280px">' + rechte + "</div>" + leiste + "</div>";
   return html + "</div>";
 };
 
@@ -2214,42 +2215,63 @@ Q.entdeckenFallback = function () {
 Q.entdeckenCache = function () {
   try {
     var c = JSON.parse(localStorage.getItem("notizbuch-entdecken") || "null");
-    /* v 8: die Caches alter Versionen (auch mit dem heutigen
+    /* v 9: die Caches alter Versionen (auch mit dem heutigen
        Datum) gelten nicht mehr. Und die Reservecaches (Web aus)
        bleiben nicht: beim nächsten Start versucht man das Web
        wieder. */
-    if (c && c.v === 8 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
+    if (c && c.v === 9 && !c.fallback && c.tag === Q.oggi() && c.woerter && c.woerter.length) return c;
   } catch (e) {}
   return null;
 };
 
 Q.entdeckenLaden = function () {
-  /* Versuch: die Wörter kommen nur aus der lokalen Liste. Der
-     Weg über die Hauptseite des Wiktionary hatte sich verrannt
-     (Ripuarisch blieb stehen, wo auch immer er herkam, auch über
-     jeden Cache hinweg). Die Erklärungen kommen weiter erst aus
-     dem DWDS, sonst aus dem deutschen Teil des Wiktionary-
-     Eintrags; was nicht kommt, kommt nicht, die Karte bleibt
-     trotzdem. */
-  Q._entdecken = null;
-  var woerter = Q.entdeckenFallback();
-  try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 8, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
-  if (Q.vista === "entdecken") Q.render();
-  woerter.forEach(function (p, idx) {
-    var merke = function (feld, wert) {
-      try {
-        var c = Q.entdeckenCache();
-        if (c && c.woerter[idx] && c.woerter[idx].wort === p.wort) {
-          c.woerter[idx][feld] = wert;
-          localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
-        }
-      } catch (e) {}
+  /* Das erste Wort kommt vom Wiktionary (das Wort der Woche der
+     Hauptseite), das zweite aus der lokalen Liste. Die Erklärun-
+     gen kommen erst aus dem DWDS, sonst aus dem deutschen Teil
+     des Wiktionary-Eintrags; was nicht kommt, kommt nicht, die
+     Karte bleibt trotzdem. */
+  if (typeof fetch !== "function") {
+    Q._entdecken = "fehler";
+    if (Q.vista === "entdecken") Q.render();
+    return;
+  }
+  Q.entdeckenWiktionary().catch(function (e) {
+    if (typeof console !== "undefined" && console.warn) console.warn("Entdecken: das Wiktionary antwortet nicht:", e && e.message);
+    return [];
+  }).then(function (web) {
+    if (!web.length) {
+      /* der Missgriff bleibt nicht im Gedächtnis: kaum startet
+         die App neu, macht sich die Anfrage ans Wiktionary von
+         selbst */
+      Q._entdecken = "fehler";
+      try { localStorage.removeItem("notizbuch-entdecken"); } catch (e) {}
       if (Q.vista === "entdecken") Q.render();
-    };
-    if (typeof fetch !== "function") return;
-    Q.entdeckenDwds(p.wort)
-      .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
-      .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
+      return;
+    }
+    var p = web[0];
+    var freie = Q.entdeckenFallback().filter(function (f) {
+      return p.wort.toLowerCase() !== f.wort.toLowerCase();
+    });
+    var woerter = [p].concat(freie.slice(0, 2 - 1));
+    Q._entdecken = null;
+    try { localStorage.setItem("notizbuch-entdecken", JSON.stringify({ v: 9, tag: Q.oggi(), woerter: woerter, fallback: false })); } catch (e) {}
+    if (Q.vista === "entdecken") Q.render();
+    woerter.forEach(function (p, idx) {
+      var merke = function (feld, wert) {
+        try {
+          var c = Q.entdeckenCache();
+          if (c && c.woerter[idx] && c.woerter[idx].wort === p.wort) {
+            c.woerter[idx][feld] = wert;
+            localStorage.setItem("notizbuch-entdecken", JSON.stringify(c));
+          }
+        } catch (e) {}
+        if (Q.vista === "entdecken") Q.render();
+      };
+      if (typeof fetch !== "function") return;
+      Q.entdeckenDwds(p.wort)
+        .catch(function () { return Q.entdeckenDefinition(p.slug || p.wort); })
+        .then(function (def) { p.spiega = def; merke("spiega", def); }, function () {});
+    });
   });
 };
 

@@ -24,12 +24,30 @@ function entzielen(s) {
     .replace(/&#(\d+);/g, function (_, n) { return String.fromCharCode(+n); });
 }
 
-/* Die Bedeutungen aus der Eintrittsseite: der Abschnitt unter
-   der Überschrift „Bedeutungen“, daraus die Punkte der geordne-
-   ten Liste; hält das nicht, eine Liste, deren Name definition
-   oder bedeutung trägt. Unterlisten weg, Tags weg, jeder Punkt
-   kurz. */
+/* Die Bedeutungen aus der Eintrittsseite. Erster Weg: die Ele-
+   mente mit der Klasse dwdswb-definition — die kennt jede Sei-
+   te des Wörterbuchs, ohne Rücksicht auf Überschriften und Lis-
+   ten. Hält das nicht: der Abschnitt unter der Überschrift
+   „Bedeutungen“, daraus die Punkte der geordneten Liste; hält
+   auch das nicht, eine Liste, deren Name definition oder bedeu-
+   tung trägt. Unterlisten weg, Tags weg, jeder Punkt kurz. */
+function textAusHtml(s) {
+  return entzielen(String(s || "").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+}
+function kuerze(text) {
+  if (text.length <= 240) return text;
+  var schnitt = text.slice(80).search(/[.;:]/);
+  return schnitt >= 0 ? text.slice(0, 81 + schnitt) : text.slice(0, 220);
+}
 function bedeutungenAusHtml(html) {
+  var liste = [];
+  var dm, reDef = /<(span|div)[^>]*class="[^"]*dwdswb-?definition[^"]*"[^>]*>([\s\S]*?)<\/\1>/gi;
+  while ((dm = reDef.exec(html)) && liste.length < 3) {
+    var text = kuerze(textAusHtml(dm[2]));
+    if (text.length >= 8) liste.push(text);
+  }
+  if (liste.length) return liste;
+
   var stueck = "", genau = null, ungefaehr = null, m, re = /<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g;
   while ((m = re.exec(html))) {
     var titel = m[2].replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
@@ -56,15 +74,20 @@ function bedeutungenAusHtml(html) {
   var ende = koerper.lastIndexOf("</ol>");
   if (ende >= 0) koerper = koerper.slice(0, ende);
   koerper = koerper.replace(/<(ol|ul)[^>]*>[\s\S]*?<\/\1>/gi, " ");
-  var liste = [], lm, reLi = /<li[^>]*>([\s\S]*?)<\/li>/gi;
-  while ((lm = reLi.exec(koerper)) && liste.length < 3) {
-    var text = entzielen(lm[1].replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
-    if (text.length < 8) continue;
-    if (text.length > 240) {
-      var schnitt = text.slice(80).search(/[.;:]/);
-      text = schnitt >= 0 ? text.slice(0, 81 + schnitt) : text.slice(0, 220);
+  /* manche Seiten lassen das Abschlussstück </li> weg (in HTML
+     erlaubt): dann gibt man die Punkte nach dem nächsten <li> */
+  if (/<\/li>/i.test(koerper)) {
+    var lm, reLi = /<li[^>]*>([\s\S]*?)<\/li>/gi;
+    while ((lm = reLi.exec(koerper)) && liste.length < 3) {
+      var text = kuerze(textAusHtml(lm[1]));
+      if (text.length >= 8) liste.push(text);
     }
-    liste.push(text);
+  } else {
+    var stuecke = koerper.split(/<li[^>]*>/i);
+    for (var i = 1; i < stuecke.length && liste.length < 3; i++) {
+      var text = kuerze(textAusHtml(stuecke[i]));
+      if (text.length >= 8) liste.push(text);
+    }
   }
   return liste;
 }
@@ -112,7 +135,7 @@ export async function onRequestGet(context) {
   kopf.set("Access-Control-Allow-Origin", url.origin);
   /* die Handmarke: zeigt im Prüfwerkzeug, welcher Bau des
      Vermittlers wirklich antwortet */
-  kopf.set("X-Vermittler", "2");
+  kopf.set("X-Vermittler", "3");
   const weiter = new Response(koerper, { status: 200, headers: kopf });
   await cache.put(anfrage, weiter.clone());
   return weiter;
