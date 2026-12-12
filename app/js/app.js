@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=29",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=29",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=29",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=29",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=29",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=29",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=29",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=29",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=29", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=29",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=29",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=29",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=29",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=29",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=29",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=30",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=30",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=30",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=30",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=30",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=30",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=30",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=30",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=30", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=30",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=30",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=30",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=30",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=30",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=30",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -622,21 +622,21 @@ Q.viewPfad = function () {
   var html = hinweis + keinStore + keineLektionen + willkommen;
 
   /* Der Lernpfad liegt als Buch da, die Themenwelten sind seine
-     Lesebänder: sie treten über den Rand des Buches hinaus, das
-     gewählte zieht sich am weitesten heraus und färbt sich; ein
-     Klick zieht das Band und schlägt die Seite auf. */
+     Lesebänder: sie treten über den Rand des Buches hinaus und
+     laufen an seiner Seite weit hinab; das gewählte zieht sich am
+     weitesten heraus und färbt sich. Die Schrift liegt unterhalb
+     der Kartenkante, damit keine Linie sie schneidet. */
   var griffe = "";
   Q.CATEGORIE.forEach(function (c2) {
     var aktiv = c2.id === Q.pfadTab();
     var n = Q.PERCORSO.filter(function (r) { return r.cat === c2.id; }).length;
-    var grund = aktiv ? "var(--accent)" : "var(--bg-soft)";
     griffe += '<button type="button" role="tab" aria-selected="' + aktiv + '" data-tip="' + Q.esc(c2.titel) + '"' +
       ' onclick="Q.waehlePfadTab(\'' + c2.id + '\')"' +
       ' style="display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-weight:600;font-size:13px;' +
-      'padding:' + (aktiv ? "14px 14px 8px" : "10px 12px 7px") + ';cursor:pointer;border:none;' +
-      'margin-top:-32px;align-self:flex-start;' +
-      'clip-path:polygon(0 0,50% 15%,100% 0,100% 100%,0 100%);' +
-      'background:linear-gradient(to bottom,' + grund + ' 0 70%,rgba(0,0,0,.14) 70% 82%,' + grund + ' 82% 100%);' +
+      'padding:' + (aktiv ? "36px 14px 40px" : "16px 12px 48px") + ';cursor:pointer;border:none;' +
+      'margin-top:' + (aktiv ? "-42px" : "-32px") + ';align-self:flex-start;' +
+      'clip-path:polygon(0 0,50% 8%,100% 0,100% 100%,0 100%);' +
+      'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
       'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' +
       '<span style="display:inline-flex;width:14px;height:14px">' + (c2.icona || "") + "</span>" + Q.esc(c2.titolo) +
       '<span style="font-size:10.5px;font-weight:400;padding:1px 7px;border-radius:999px;' +

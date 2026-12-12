@@ -323,13 +323,44 @@ Q.viewVerbi = function () {
   var pers = ["ich", "du", "er/sie/es", "wir", "ihr", "sie/Sie"];
   var persImp = ["du", "Sie", "wir", "ihr"];
 
-  var blocco = function (titolo, forme, persone) {
-    var h = '<div class="vtense"><h5>' + titolo + "</h5>";
-    var ps = persone || pers;
-    for (var i = 0; i < ps.length; i++) {
-      h += '<div class="vrow"><span class="vper">' + ps[i] + '</span> <span class="vform">' + Q.esc(forme[i]) + "</span></div>";
+  /* Alles steht in einem einzigen Raster: vier Spalten für das
+     Indikativ, vier für den Konjunktiv, dieselben Zeilen für
+     beide — so bleibt Präteritum über Konjunktiv II und Futur
+     über dem Imperativ, Zeile für Zeile. Auf schmalen Bild-
+     schirmen rutscht eine Hälfte unter die andere. */
+  var vgstil = '<style>' +
+    '.vgrid8{display:grid;grid-template-columns:64px minmax(76px,1fr) 64px minmax(88px,1.15fr) 16px 64px minmax(76px,1fr) 64px minmax(88px,1.15fr);column-gap:8px;align-items:baseline}' +
+    '.vg-i{grid-column:1/5;grid-row:1}.vg-k{grid-column:6/10;grid-row:1}' +
+    '.vg-l1{grid-column:1/3}.vg-l2{grid-column:3/5}.vg-r1{grid-column:6/8}.vg-r2{grid-column:8/10}' +
+    '.vg-pl{grid-column:1}.vg-fl{grid-column:2}.vg-pl2{grid-column:3}.vg-fl2{grid-column:4}' +
+    '.vg-pr{grid-column:6}.vg-fr{grid-column:7}.vg-pr2{grid-column:8}.vg-fr2{grid-column:9}' +
+    '@media(max-width:900px){' +
+    '.vgrid8{grid-template-columns:64px minmax(76px,1fr) 64px minmax(88px,1.15fr)}' +
+    '.vgrid8>*{grid-row:auto;grid-column:auto}' +
+    '.vg-k{display:none}' +
+    '.vg-i,.vg-l1,.vg-l2,.vg-r1,.vg-r2{grid-column:1/5}' +
+    '.vg-pl,.vg-pr,.vg-pl2,.vg-pr2{grid-column:1}' +
+    '.vg-fl,.vg-fr,.vg-fl2,.vg-fr2{grid-column:2/5}}' +
+    '</style>';
+
+  var kopf = function (kl, titel, reihe) {
+    return '<h5 class="' + kl + '" style="grid-row:' + reihe + ';color:var(--accent);font-size:15px;letter-spacing:.02em;font-weight:600;margin:0 0 4px">' + titel + "</h5>";
+  };
+  var zper = function (kl, wer, reihe) {
+    return '<span class="' + kl + ' vper" style="grid-row:' + reihe + ';padding:2.5px 0;border-bottom:1px dotted var(--line)">' + wer + "</span>";
+  };
+  var zform = function (kl, form, reihe) {
+    return '<span class="' + kl + ' vform" style="grid-row:' + reihe + ';padding:2.5px 0;border-bottom:1px dotted var(--line);text-align:left">' + Q.esc(form) + "</span>";
+  };
+  var paar = function (halfe, t1, f1, t2, f2, kopfR) {
+    var kl = halfe === "l" ? ["vg-pl", "vg-fl", "vg-pl2", "vg-fl2"] : ["vg-pr", "vg-fr", "vg-pr2", "vg-fr2"];
+    var hk = halfe === "l" ? ["vg-l1", "vg-l2"] : ["vg-r1", "vg-r2"];
+    var h = kopf(hk[0], t1, kopfR) + kopf(hk[1], t2, kopfR);
+    for (var i = 0; i < pers.length; i++) {
+      var r = kopfR + 1 + i;
+      h += zper(kl[0], pers[i], r) + zform(kl[1], f1[i], r) + zper(kl[2], pers[i], r) + zform(kl[3], f2[i], r);
     }
-    return h + "</div>";
+    return h;
   };
 
   var chips = Q.VERBI.map(function (x) {
@@ -337,23 +368,6 @@ Q.viewVerbi = function () {
     return '<button class="' + (x.inf === v.inf ? "active" : "") + '" onclick="Q.scegliVerbo(\'' + x.inf + '\')">' +
       Q.esc(x.inf.charAt(0).toUpperCase() + x.inf.slice(1)) + (irregolare ? "<sup>*</sup>" : "") + "</button>";
   }).join("");
-
-  /* Zwei Zeiten in einem Raster: die Pronomen und die Formen
-     stehen in gemeinsamen Spalten, Zeile für Zeile — so bleibt
-     das „ich“ des Präsens über dem des Perfekts, und die langen
-     zusammengesetzten Formen bekommen mehr Platz, bevor sie
-     umbrechen. */
-  var coppia = function (tit1, forme1, tit2, forme2) {
-    var h = '<div class="vtense" style="display:grid;grid-template-columns:78px minmax(90px,1fr) 78px minmax(104px,1.15fr);column-gap:12px;row-gap:0;align-items:baseline;margin-bottom:12px">';
-    h += '<h5 style="grid-column:1/3">' + tit1 + '</h5><h5 style="grid-column:3/5">' + tit2 + "</h5>";
-    for (var i = 0; i < pers.length; i++) {
-      h += '<span class="vper" style="border-bottom:1px dotted var(--line)">' + pers[i] + "</span>" +
-        '<span class="vform" style="text-align:left;border-bottom:1px dotted var(--line)">' + Q.esc(forme1[i]) + "</span>" +
-        '<span class="vper" style="border-bottom:1px dotted var(--line)">' + pers[i] + "</span>" +
-        '<span class="vform" style="text-align:left;border-bottom:1px dotted var(--line)">' + Q.esc(forme2[i]) + "</span>";
-    }
-    return h + "</div>";
-  };
 
   var h = '<div class="card"><h3>Verbum: ' + Q.esc(v.inf.charAt(0).toUpperCase() + v.inf.slice(1)) +
     '<span class="badge' + (v.regolare ? " grey" : "") + '" style="margin-left:10px">' + (v.regolare ? "schwach" : "stark/unregelmäßig") + "</span></h3>" +
@@ -366,21 +380,25 @@ Q.viewVerbi = function () {
     '<div class="verb-layout">' +
     '<div class="verb-side"><div class="verb-chips">' + chips + "</div>" +
     '<p class="hint" style="font-size:11.5px;margin:8px 0 0">* stark oder unregelmäßig</p></div>' +
-    '<div class="verb-main">' +
-    '<div class="verb-cols">' +
-    '<div class="vcol">' +
-      "<h4>Indikativ</h4>" +
-      coppia("Präsens", v.t.pres, "Perfekt", C.perf) +
-      coppia("Präteritum", v.t.prät, "Plusquamperfekt", C.plus) +
-      coppia("Futur I", C.fut1, "Futur II", C.fut2) +
+    '<div class="verb-main">' + vgstil +
+    '<div class="vgrid8">' +
+      '<h4 class="vg-i" style="grid-row:1;font-family:Georgia,serif;font-size:22px;margin:14px 0 10px">Indikativ</h4>' +
+      '<h4 class="vg-k" style="grid-row:1;font-family:Georgia,serif;font-size:22px;margin:14px 0 10px">Konjunktiv</h4>' +
+      paar("l", "Präsens", v.t.pres, "Perfekt", C.perf, 2) +
+      paar("l", "Präteritum", v.t.prät, "Plusquamperfekt", C.plus, 9) +
+      paar("l", "Futur I", C.fut1, "Futur II", C.fut2, 16) +
+      paar("r", "Konjunktiv I", v.t.KI, "Konjunktiv I Perfekt", C.kiPerf, 2) +
+      paar("r", "Konjunktiv II", v.t.konj2, "Konjunktiv II Perfekt", C.konj2Perf, 9) +
+      (v.t.impr
+        ? (function () {
+            var ih = '<h5 style="grid-column:6/10;grid-row:16;color:var(--accent);font-size:15px;letter-spacing:.02em;font-weight:600;margin:0 0 4px">Imperativ</h5>';
+            for (var i = 0; i < persImp.length; i++) {
+              ih += zper("vg-pr", persImp[i], 17 + i) + zform("vg-fr", v.t.impr[i], 17 + i);
+            }
+            return ih;
+          })()
+        : '<p class="hint" style="grid-column:6/10;grid-row:16">Ohne Imperativ.</p>') +
       "</div>" +
-    '<div class="vcol">' +
-      "<h4>Konjunktiv</h4>" +
-      coppia("Konjunktiv I", v.t.KI, "Konjunktiv I Perfekt", C.kiPerf) +
-      coppia("Konjunktiv II", v.t.konj2, "Konjunktiv II Perfekt", C.konj2Perf) +
-      "<h4>Imperativ</h4>" +
-      (v.t.impr ? blocco("Gegenwart", v.t.impr, persImp) : '<p class="hint">Ohne Imperativ.</p>') +
-      "</div></div>" +
     '<div class="verb-formi">' +
     "<div><h5>Infinitiv</h5>" +
       '<div class="vrow"><span class="vper">Gegenwart</span> <span class="vform">' + Q.esc(v.inf) + "</span></div>" +

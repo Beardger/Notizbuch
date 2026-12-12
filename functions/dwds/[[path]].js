@@ -97,10 +97,12 @@ export async function onRequestGet(context) {
       if (eintrag) {
         const lemma = eintrag.lemma || eintrag.input;
         const seite = await fetch(ZIEL + "/wb/" + encodeURIComponent(lemma), { headers: KOPF });
-        if (seite.status === 200) {
-          const liste = bedeutungenAusHtml(await seite.text());
-          if (liste.length) eintrag.bedeutungen = liste;
-        }
+        const quell = seite.status === 200 ? await seite.text() : "";
+        const liste = quell ? bedeutungenAusHtml(quell) : [];
+        if (liste.length) eintrag.bedeutungen = liste;
+        else eintrag.pruef = { status: seite.status, zeichen: quell.length,
+          ueberschrift: /bedeutung/i.test(quell), geordneteListe: /<ol[\s>]/i.test(quell),
+          definitionsklasse: /dwdswb-?definition/i.test(quell) };
       }
       koerper = JSON.stringify(daten);
       kopf.set("Content-Type", "application/json; charset=utf-8");
