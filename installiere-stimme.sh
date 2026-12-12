@@ -92,13 +92,34 @@ pipx install piper-tts 2>/dev/null || true
 PIPER="$HOME/.local/bin/piper"
 [ -x "$PIPER" ] || { say "ERRORE: piper non risulta in ~/.local/bin/piper"; exit 1; }
 
-PYPIPER="$HOME/.local/share/pipx/venvs/piper-tts/bin/python3"
-[ -x "$PYPIPER" ] || PYPIPER=python3
+# Das Python von piper-tts: neuere pipx-Arten wohnen in
+# ~/.local/pipx, ältere in ~/.local/share/pipx, manche woanders.
+finde_pypiper() {
+  local basis
+  for basis in "$HOME/.local/pipx" "$HOME/.local/share/pipx"; do
+    if [ -x "$basis/venvs/piper-tts/bin/python3" ]; then
+      printf '%s\n' "$basis/venvs/piper-tts/bin/python3"
+      return 0
+    fi
+  done
+  basis=$(pipx environment 2>/dev/null | sed -n 's/^PIPX_HOME=//p' | tail -1)
+  if [ -n "$basis" ] && [ -x "$basis/venvs/piper-tts/bin/python3" ]; then
+    printf '%s\n' "$basis/venvs/piper-tts/bin/python3"
+    return 0
+  fi
+  return 1
+}
+
+PYPIPER=$(finde_pypiper || true)
+[ -n "$PYPIPER" ] || PYPIPER=python3
 if ! "$PYPIPER" -m piper.download_voices --help >/dev/null 2>&1; then
   say "Das Modul piper fehlt diesem Python: piper-tts kommt über pipx neu."
   pipx install --force piper-tts 2>/dev/null || true
-  PYPIPER="$HOME/.local/share/pipx/venvs/piper-tts/bin/python3"
-  [ -x "$PYPIPER" ] || say "ACHTUNG: auch danach fehlt das Modul: die Stimmen können nicht geladen werden."
+  PYPIPER=$(finde_pypiper || true)
+  if [ -z "$PYPIPER" ]; then
+    say "ACHTUNG: auch danach fehlt das Modul: die Stimmen können nicht geladen werden."
+    PYPIPER=python3
+  fi
 fi
 
 # ---------- 2. le voci ----------
@@ -139,15 +160,21 @@ sudo sed -i -e 's/^DefaultModule/# DefaultModule/' "$CONF_PRINC"
 echo 'DefaultModule "piper-generic"' | sudo tee -a "$CONF_PRINC" > /dev/null
 
 # ---------- 6. riavvio e prova ----------
+if ! command -v speech-dispatcher >/dev/null 2>&1; then
+  say "ACHTUNG: speech-dispatcher ist nicht installiert: 'sudo apt install speech-dispatcher' und noch einmal laufen lassen."
+fi
 systemctl --user enable --now speech-dispatcher.socket >/dev/null 2>&1 || true
-systemctl --user restart speech-dispatcher.socket 2>/dev/null \
-  || systemctl --user restart speech-dispatcher.service 2>/dev/null \
-  || say "Hinweis: kein speech-dispatcher-Dienst gefunden: einmal ab- und wieder anmelden, dann dieses Skript noch einmal laufen lassen."
+if ! systemctl --user restart speech-dispatcher.socket 2>/dev/null \
+   && ! systemctl --user restart speech-dispatcher.service 2>/dev/null; then
+  say "Kein systemd-Dienst für die Stimme: der Dämon startet bei Bedarf von selbst."
+  speech-dispatcher -d >/dev/null 2>&1 || true
+fi
 sleep 1
 say "Prova finale..."
 if spd-say -o piper-generic -y "$DEFAULT" "La voce è pronta. Benvenuto nel Quaderno."; then
   say "Tutto a posto: chiudi Firefox del tutto (killall firefox) e riaprilo,"
   say "poi trovi le voci nel menu di Strumenti del Quaderno."
 else
-  say "ATTENZIONE: la prova con spd-say non è riuscita; guarda journalctl --user -u speech-dispatcher"
+  say "ATTENZIONE: la prova con spd-say non è riuscita; guarda journalctl --user -u speech-dispatcher,"
+  say "oder starte 'speech-dispatcher' einmal von Hand im Terminal: er sagt dann selbst, was ihm fehlt."
 fi
