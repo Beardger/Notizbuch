@@ -322,7 +322,7 @@ body.drag-over::after {
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
 
 /* ---------- Bahnhof: tabellone e segnaletica ---------- */
-body { font-family: "Helvetica Neue", Arial, "Liberation Sans", sans-serif; }
+body { font-family: var(--schrift-t, "Helvetica Neue", Arial, "Liberation Sans", sans-serif); }
 header { border-bottom: 4px solid #191c20; }
 header h1 { letter-spacing: .04em; }
 header h1::after { color: #c62f2a; }

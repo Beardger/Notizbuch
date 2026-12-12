@@ -322,7 +322,7 @@ body.drag-over::after {
 .verb-custom .btn { font-size: 12.5px; padding: 5px 12px; }
 
 /* ---------- Märchen: libro antico ---------- */
-body { font-family: Georgia, "Times New Roman", serif; font-size: 18px; }
+body { font-family: var(--schrift-t, Georgia, "Times New Roman", serif); font-size: 18px; }
 header { background: linear-gradient(180deg, #f4ecd8, #e9dcba); border-bottom: 3px double #b3944e; }
 header h1::after { content: "\2766"; color: #b3944e; font-size: 26px; }
 .card { position: relative; border: 1px solid #c3a96a; }
