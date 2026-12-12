@@ -274,7 +274,7 @@ Q.caricaLektionen = function (fatto) {
 };
 
 /* Die Beispiele: demonstrative Lektionen im Ordner beispiele/,
-   nur geladen, wenn es sonst nichts gibt. Sie rücken die höchste
+   nur geladen, wenn es sonst nichts gibt. Diese rücken die höchste
    Lektionsnummer nicht, so rutschen die durch den Import
    heruntergeladenen Dateien nicht. */
 Q.caricaBeispiele = function (fatto) {

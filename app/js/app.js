@@ -106,21 +106,21 @@ Q.render = function () {
    Das ?v=2 auf den Blättern zwingt den Browser zum Neuladen: die
    alten CSS aus dem Cache dürfen nicht mehr kommen. */
 Q.TEMI = [
-  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=30",      colore: "#3f5e94" },
-  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=30",     colore: "#c9922f" },
-  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=30",         colore: "#a5825c" },
-  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=30",         colore: "#7fa3c9" },
-  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=30",      colore: "#1f5bb5" },
-  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=30",          colore: "#4e7a52" },
-  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=30",        colore: "#b35c2a" },
-  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=30",       colore: "#4f8f96" },
-  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=30", colore: "#b8912a" },
-  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=30",     colore: "#6f4a2f" },
-  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=30",         colore: "#2657a8" },
-  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=30",       colore: "#7c2430" },
-  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=30",       colore: "#cf3a2b" },
-  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=30",    colore: "#d9a441" },
-  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=30",        colore: "#c62f2a" }
+  { id: "preussen",      nome: "Preußen",       file: "app/styles/preussen.css?v=31",      colore: "#3f5e94" },
+  { id: "bernstein",     nome: "Bernstein",     file: "app/styles/bernstein.css?v=31",     colore: "#c9922f" },
+  { id: "buche",         nome: "Buche",         file: "app/styles/buche.css?v=31",         colore: "#a5825c" },
+  { id: "tinte",         nome: "Tinte",         file: "app/styles/tinte.css?v=31",         colore: "#7fa3c9" },
+  { id: "schulheft",      nome: "Schulheft",      file: "app/styles/schulheft.css?v=31",      colore: "#1f5bb5" },
+  { id: "wald",          nome: "Wald",          file: "app/styles/wald.css?v=31",          colore: "#4e7a52" },
+  { id: "herbst",        nome: "Herbst",        file: "app/styles/herbst.css?v=31",        colore: "#b35c2a" },
+  { id: "nordsee",       nome: "Nordsee",       file: "app/styles/nordsee.css?v=31",       colore: "#4f8f96" },
+  { id: "schwarzrotgold", nome: "Schwarzrotgold", file: "app/styles/schwarzrotgold.css?v=31", colore: "#b8912a" },
+  { id: "kaffeehaus",     nome: "Kaffeehaus",     file: "app/styles/kaffeehaus.css?v=31",     colore: "#6f4a2f" },
+  { id: "bayern",         nome: "Bayern",         file: "app/styles/bayern.css?v=31",         colore: "#2657a8" },
+  { id: "maerchen",       nome: "Märchen",        file: "app/styles/maerchen.css?v=31",       colore: "#7c2430" },
+  { id: "bauhaus",       nome: "Bauhaus",       file: "app/styles/bauhaus.css?v=31",       colore: "#cf3a2b" },
+  { id: "weihnachten",    nome: "Weihnachten",    file: "app/styles/weihnachten.css?v=31",    colore: "#d9a441" },
+  { id: "bahnhof",        nome: "Bahnhof",        file: "app/styles/bahnhof.css?v=31",        colore: "#c62f2a" }
 ];
 /* ---------- Weihnachten: kein normales Thema, sondern eines,
    das zur Jahreszeit kommt. Vom 10. Dezember bis zum 10. Januar
@@ -492,15 +492,18 @@ Q.toggleGruppo = function (id) {
   u.gruppi[id] = !Q.gruppoAperto(id);
   Q.uiSalva(); Q.render();
 };
-Q.tuttiGruppiAperti = function () {
-  return Q.GRUPPI_GRAMM.every(function (g) { return Q.gruppoAperto(g.id); });
+Q.tuttiGruppiAperti = function (catId) {
+  var gruppi = Q.gruppiDi(catId);
+  return !gruppi || gruppi.every(function (g) { return Q.gruppoAperto(g.id); });
 };
-Q.espandiGruppi = function () {
+Q.espandiGruppi = function (catId) {
+  var gruppi = Q.gruppiDi(catId);
+  if (!gruppi) return;
   var u = Q.ui();
   u.gruppi = u.gruppi || {};
-  var apri = !Q.tuttiGruppiAperti();
-  Q.GRUPPI_GRAMM.forEach(function (g) { u.gruppi[g.id] = apri; });
-  if (apri) u.cat.grammatik = true;
+  var apri = !Q.tuttiGruppiAperti(catId);
+  gruppi.forEach(function (g) { u.gruppi[g.id] = apri; });
+  if (apri) u.cat[catId] = true;
   Q.uiSalva(); Q.render();
 };
 
@@ -624,21 +627,27 @@ Q.viewPfad = function () {
   /* Der Lernpfad liegt als Buch da, die Themenwelten sind seine
      Lesebänder: sie treten über den Rand des Buches hinaus und
      laufen an seiner Seite weit hinab; das gewählte zieht sich am
-     weitesten heraus und färbt sich. Die Schrift liegt unterhalb
-     der Kartenkante, damit keine Linie sie schneidet. */
+     weitesten heraus und färbt sich. Alle Bänder sind gleich
+     breit und runden sich unten; die Einkerbung oben malen wir
+     als Dreieck, damit die Ecken unten rund bleiben dürfen. Die
+     Bänder liegen über den Zierrahmen der Themen, damit keine
+     Linie sie schneidet. */
   var griffe = "";
   Q.CATEGORIE.forEach(function (c2) {
     var aktiv = c2.id === Q.pfadTab();
     var n = Q.PERCORSO.filter(function (r) { return r.cat === c2.id; }).length;
     griffe += '<button type="button" role="tab" aria-selected="' + aktiv + '" data-tip="' + Q.esc(c2.titel) + '"' +
       ' onclick="Q.waehlePfadTab(\'' + c2.id + '\')"' +
-      ' style="display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-weight:600;font-size:13px;' +
-      'padding:' + (aktiv ? "36px 14px 40px" : "16px 12px 48px") + ';cursor:pointer;border:none;' +
+      ' style="display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;' +
+      'font-family:inherit;font-weight:600;font-size:13px;text-align:center;width:118px;box-sizing:border-box;' +
+      'padding:' + (aktiv ? "36px 10px 40px" : "16px 10px 48px") + ';cursor:pointer;border:none;' +
       'margin-top:' + (aktiv ? "-42px" : "-32px") + ';align-self:flex-start;' +
-      'clip-path:polygon(0 0,50% 8%,100% 0,100% 100%,0 100%);' +
+      'position:relative;z-index:2;border-radius:0 0 10px 10px;' +
       'background:' + (aktiv ? "var(--accent)" : "var(--bg-soft)") + ";" +
       'color:' + (aktiv ? "var(--accent-ink)" : "var(--ink)") + ';">' +
-      '<span style="display:inline-flex;width:14px;height:14px">' + (c2.icona || "") + "</span>" + Q.esc(c2.titolo) +
+      '<svg viewBox="0 0 18 8" aria-hidden="true" style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:18px;height:8px;pointer-events:none"><path d="M0 0 H18 L9 8 Z" fill="var(--bg)"/></svg>' +
+      '<span style="display:inline-flex;width:14px;height:14px">' + (c2.icona || "") + "</span>" +
+      '<span style="line-height:1.25">' + Q.esc(c2.titolo) + "</span>" +
       '<span style="font-size:10.5px;font-weight:400;padding:1px 7px;border-radius:999px;' +
       'background:' + (aktiv ? "var(--accent-ink)" : "var(--line)") + ";color:" + (aktiv ? "var(--accent)" : "var(--ink)") + ';">' + n + "</span></button>";
   });
@@ -695,16 +704,17 @@ Q.viewPfad = function () {
 
   var cat = Q.CATEGORIE.filter(function (c) { return c.id === Q.pfadTab(); })[0] || Q.CATEGORIE[0];
   var themen = Q.PERCORSO.filter(function (r) { return r.cat === cat.id; });
+  var gruppi = Q.gruppiDi(cat.id);
   var espandi = "";
-  if (cat.id === "grammatik" && Q.GRUPPI_GRAMM) {
-    espandi = '<button class="btn' + (Q.tuttiGruppiAperti() ? "" : " ghost") + '" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.espandiGruppi()">Alles aufklappen</button>';
+  if (gruppi) {
+    espandi = '<button class="btn' + (Q.tuttiGruppiAperti(cat.id) ? "" : " ghost") + '" style="font-size:12.5px;padding:5px 12px;margin:0" onclick="Q.espandiGruppi(\'' + cat.id + '\')">Alles aufklappen</button>';
   }
   var linke = '<div class="cat" style="flex:1 1 330px;min-width:280px">' +
     '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 10px">' +
     '<p class="cat-sub" style="margin:0;flex:1 1 220px">' + Q.esc(cat.sotto) + "</p>" +
     espandi + "</div>";
-  if (cat.id === "grammatik" && Q.GRUPPI_GRAMM) {
-    Q.GRUPPI_GRAMM.forEach(function (g) {
+  if (gruppi) {
+    gruppi.forEach(function (g) {
       var drin = themen.filter(function (r) { return r.gruppo === g.id; });
       if (!drin.length) return;
       var gAp = Q.gruppoAperto(g.id);
@@ -1648,41 +1658,41 @@ Q.tutorBlock = function (proChiave) {
   var nEx = Math.min(18, 6 + fertige.length);
   var letzte = Q.LEZIONI.filter(function (l) { return !Q.lezioneEsempio(l); }).slice(-3).map(function (l) { return l.titolo; });
   var zeilen = Q.tutorHeader().split("\n");
-  zeilen.push("- Bereits abgeschlossene Themen des Lernpfads: " + (fertige.length ? fertige.join(", ") : "noch keine"));
+  zeilen.push("- Topics already completed on the learning path: " + (fertige.length ? fertige.join(", ") : "none yet"));
   if (proChiave) {
-    zeilen.push("- Vorgeschlagenes Thema für heute: " + (Q.titelSchluessel(proChiave) || proChiave) + " (Schlüssel: " + proChiave + ", Niveau: " + Q.niveauSchluessel(proChiave) + ")");
-    zeilen.push("- Richte die ganze Lektion auf dieses Thema aus.");
+    zeilen.push("- Suggested topic for today: " + (Q.titelSchluessel(proChiave) || proChiave) + " (key: " + proChiave + ", level: " + Q.niveauSchluessel(proChiave) + ")");
+    zeilen.push("- Align the whole lesson with this topic.");
     var acc = Q.accumulo(proChiave), mangel = Q.mancaAllaQuota(proChiave), mangeln = [];
-    if (mangel.parole) mangeln.push(mangel.parole + " weitere Wortschatzwörter");
-    if (mangel.regole) mangeln.push(mangel.regole + " weitere Grammatiknotizen");
-    if (mangel.esercizi) mangeln.push(mangel.esercizi + " weitere Übungen für den Vorrat");
-    zeilen.push("- Bisheriger Fortschritt in diesem Thema: " + acc.lektionen + " Lektion(en), " + acc.parole + "/" + Q.QUOTA.parole +
-      " Wörter, " + acc.regole + "/" + Q.QUOTA.regole + " Grammatiknotizen, " + acc.esercizi + "/" + Q.QUOTA.esercizi +
-      " Übungen im Vorrat. Themen brauchen mehrere Lektionen bis zum Abschluss: jede neue Lektion muss HINZUFÜGEN, nicht wiederholen — neue Blickwinkel, neue Wörter, tiefere Regeln.");
-    zeilen.push("- Was diesem Thema noch fehlt, um als vollständig zu gelten: " + (mangeln.length ?
-      mangeln.join(", ") + ". Führe die Lektion wie gewohnt durch; richte nur den LEKTIONSBLOCK auf das Fehlende aus — mehr GRAMMATIK-Einträge, wenn die Grammatiknotizen knapp sind, mehr ÜBUNGEN, wenn die Übungen knapp sind — und fülle den Block nicht mit Übungen auf, nur weil sie leicht zu erzeugen sind." :
-      "nichts, die Quote ist voll — geh in die Tiefe oder wähle einen neuen Blickwinkel, wenn wir daran weiterarbeiten."));
+    if (mangel.parole) mangeln.push(mangel.parole + " more vocabulary words");
+    if (mangel.regole) mangeln.push(mangel.regole + " more grammar notes");
+    if (mangel.esercizi) mangeln.push(mangel.esercizi + " more exercises for the pool");
+    zeilen.push("- Progress so far on this topic: " + acc.lektionen + " lesson(s), " + acc.parole + "/" + Q.QUOTA.parole +
+      " words, " + acc.regole + "/" + Q.QUOTA.regole + " grammar notes, " + acc.esercizi + "/" + Q.QUOTA.esercizi +
+      " exercises in the pool. Topics need several lessons to count as complete: every new lesson must ADD, not repeat — new angles, new words, deeper rules.");
+    zeilen.push("- What this topic still lacks to count as complete: " + (mangeln.length ?
+      mangeln.join(", ") + ". Run the lesson as usual; only align the LESSON BLOCK with what is missing — more GRAMMAR entries if the grammar notes are short, more EXERCISES if the exercises are short — and do not pad the block with exercises just because they are easy to generate." :
+      "nothing, the quota is full — go deeper or pick a new angle if we keep working on it."));
   } else {
     var wer = Q.themaDesTages();
-    zeilen.push("- Vorgeschlagenes Thema für heute: " + (wer ? (Q.titelSchluessel(wer) || wer) + " (Schlüssel: " + wer + ", Niveau: " + Q.niveauSchluessel(wer) + ")" : "freie Wahl — der Lernpfad ist vollständig, wiederhole und erweitere"));
+    zeilen.push("- Suggested topic for today: " + (wer ? (Q.titelSchluessel(wer) || wer) + " (key: " + wer + ", level: " + Q.niveauSchluessel(wer) + ")" : "free choice — the learning path is complete, repeat and extend"));
   }
   var empfohlen = proChiave || Q.themaDesTages();
   var niveau = Q.niveauSchluessel(empfohlen);
-  zeilen.push("- Niveau-Justierung: diese Lektion MUSS auf " + (niveau ? niveau : "dem CEFR-Niveau des vorgeschlagenen Themas (siehe unten)") +
-    " geführt werden — dem Niveau des vorgeschlagenen Themas. Jeder Satz, den du mir schreibst, jedes Beispiel und jede Übung muss in diesem Band bleiben: kein Bandspringen, um reich zu klingen. Ein Wort oder eine Konstruktion über dem Niveau darf nur vorkommen, wenn du sie auf der Stelle auf Deutsch erklärst." +
-    (niveau ? " Setze im Lektionsblock level: " + niveau + "." : ""));
-  zeilen.push("- Alle Schlüssel des Lernpfads, nach Kategorie: " + Q.CATEGORIE.map(function (cat) {
+  zeilen.push("- Level adjustment: this lesson MUST be taught at " + (niveau ? niveau : "the CEFR level of the suggested topic (see below)") +
+    " — the level of the suggested topic. Every sentence you write to me, every example and every exercise must stay in that band: no band-jumping to sound rich. A word or construction above the level appears only if you explain it right away, in German." +
+    (niveau ? " In the lesson block set level: " + niveau + "." : ""));
+  zeilen.push("- All learning-path keys, by category: " + Q.CATEGORIE.map(function (cat) {
     return cat.id + " [" + Q.PERCORSO.filter(function (r) { return r.cat === cat.id; })
       .map(function (r) { return r.chiave + " (" + r.livello + ")"; }).join(", ") + "]";
   }).join(" | "));
-  zeilen.push("- Jetzt fällige Wiederholungen: " + faellig.length + (faellig.length ? " (flechte sie natürlich in die Lektion ein: " +
+  zeilen.push("- Reviews due now: " + faellig.length + (faellig.length ? " (weave them naturally into the lesson: " +
     faellig.slice(0, 6).map(function (c) { return c.it; }).join("; ") + ")" : ""));
-  zeilen.push("- Schwächste Wörter: " + (schwaech.length ? schwaech.map(function (c) { return c.it + " (" + (c.def || c.en) + ")"; }).join("; ") : "noch keine erfasst"));
-  zeilen.push("- Übungen im Lektionsblock: " + nEx + " (meist vom Typ choice, jede mit ihrem Vorrat von mindestens 8 falschen Antworten; fill-blank und translate-en-de / translate-de-en sind willkommen. Nur Deutsch, Grammatik im Gebrauch, nie Wortbedeutungen. Eine Übung ohne ihren Vorrat zählt nicht und lässt die Lektion zu dünn, um sie zu erfassen). Dieses Ziel wächst, je mehr Themen ich abschließe, damit ich weiter produziere.");
-  zeilen.push("- Letzte Lektionen: " + (letzte.length ? letzte.join(" | ") : "noch keine"));
-  zeilen.push("- Heute: " + Q.oggi());
-  zeilen.push("Beginn jetzt mit Schritt 1. Der Lektionsblock kommt nur am Ende.");
-  zeilen.push("[/DEUTSCH — TUTOR-LESSIONSKONTEXT]");
+  zeilen.push("- Weakest words: " + (schwaech.length ? schwaech.map(function (c) { return c.it + " (" + (c.def || c.en) + ")"; }).join("; ") : "none recorded yet"));
+  zeilen.push("- Exercises in the lesson block: " + nEx + " (mostly type choice, each with its pool of at least 8 wrong answers; fill-blank and translate-en-de / translate-de-en are welcome. German only, grammar in use, never word meanings. An exercise without its pool does not count and leaves the lesson too thin to record). This target grows as I complete more topics, so I keep producing.");
+  zeilen.push("- Last lessons: " + (letzte.length ? letzte.join(" | ") : "none yet"));
+  zeilen.push("- Today: " + Q.oggi());
+  zeilen.push("Begin now with step 1. The lesson block comes only at the end.");
+  zeilen.push("[/GERMAN LESSON CONTEXT]");
   zeilen.push("");
   zeilen.push("--- ENDE DES BLOCKS ---");
   return zeilen.join("\n");
@@ -1752,7 +1762,7 @@ Q.karteAdoptierte = function () {  var adoptierte = Q.stato.lezioniAdottate || {
 };
 
 Q.frageEntferneAdoptierte = function (id) {
-  if (!confirm("Diese Lektion entfernen? Ihre Karten und Übungen gehen mit.")) return;
+  if (!confirm("Diese Lektion entfernen? Deine Karten und Übungen gehen mit.")) return;
   Q.rimuoviAdoptierte(id);
   Q.render();
 };

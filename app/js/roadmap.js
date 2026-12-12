@@ -53,87 +53,116 @@ Q.PERCORSO = [
   { chiave: "genitiv",      cat: "grammatik", gruppo: "nomen",    titolo: "Genitiv: dessen, deren, des Menschen liebstes Kind", livello: "C1" },
   { chiave: "partikeln",    cat: "grammatik", gruppo: "pronomen", titolo: "Modalpartikeln: halt, eben, doch, mal, denn", livello: "C1" },
   { chiave: "konnektoren",  cat: "grammatik", gruppo: "satz",     titolo: "Konnektoren: jedoch, sodass, indem, einerseits … andererseits", livello: "C1" },
+  { chiave: "wechselpraep", cat: "grammatik", gruppo: "nomen", titolo: "Wechselpräpositionen: in, an, auf — Dativ oder Akkusativ?", livello: "B1" },
+  { chiave: "infinitivsaetze", cat: "grammatik", gruppo: "satz", titolo: "Infinitivsätze mit zu und um … zu", livello: "B1" },
   /* ---- kultur ---- */
-  { chiave: "brot-bier",      cat: "kultur", titolo: "Brot, Bier und Kaffee: die Tische der deutschsprachigen Länder", livello: "B1" },
-  { chiave: "feste",          cat: "kultur", titolo: "Feste und Bräuche: Weihnachtsmärkte, Karneval, Silvester", livello: "B1" },
-  { chiave: "staedte",        cat: "kultur", titolo: "Städte: Berlin, Hamburg, München, Wien, Zürich", livello: "B1" },
-  { chiave: "kaffeeklatsch",  cat: "kultur", titolo: "Zwischenmenschliches: Gastfreundschaft, Schrebergarten, Feierabend", livello: "B1" },
-  { chiave: "romer-alemannen", cat: "kultur", titolo: "Römer und Germanen: Limes, Varusschlacht und die Wörter, die blieben", livello: "B2" },
-  { chiave: "mittelalter-hanse", cat: "kultur", titolo: "Mittelalter und Hanse: Klöster, Städtebünde, Landstriche im Aufbruch", livello: "B2" },
-  { chiave: "reformation",    cat: "kultur", titolo: "Reformation: Luther, die Bibelübersetzung und die eine deutsche Sprache", livello: "B2" },
-  { chiave: "goethezeit",     cat: "kultur", titolo: "Goethezeit und Romantik: Weimar, Faust, die Brüder Grimm", livello: "B2" },
-  { chiave: "kaiserreich",    cat: "kultur", titolo: "1871–1918: Kaiserreich, Industrie und die Sprache der Maschinen", livello: "B2" },
-  { chiave: "weimarer-republik", cat: "kultur", titolo: "Weimarer Republik: Goldene Zwanziger, Aufbruch und Krise", livello: "B2" },
-  { chiave: "ddr-brd",        cat: "kultur", titolo: "DDR und BRD: zwei Staaten, zwei Wörterbücher", livello: "B2" },
-  { chiave: "wende",          cat: "kultur", titolo: "Die Wende: 1989, Mauerfall und das vereinte Land", livello: "B2" },
-  { chiave: "musik-film",     cat: "kultur", titolo: "Musik und Film: von Bach bis Neue Deutsche Welle", livello: "B2" },
-  { chiave: "österreich-schweiz", cat: "kultur", titolo: "Österreich und die Schweiz: die Nachbarn im Sprachraum", livello: "B2" },
-  { chiave: "auswanderung",   cat: "kultur", titolo: "Auswanderung: Auswandererbräuche, Texasdeutsch und Rückkehr", livello: "C1" },
-  { chiave: "design-autos",   cat: "kultur", titolo: "Autos, Design und Handwerk: die Marke „Made in Germany“", livello: "C1" },
+  { chiave: "brot-bier",      cat: "kultur", gruppo: "tisch", titolo: "Brot, Bier und Kaffee: die Tische der deutschsprachigen Länder", livello: "B1" },
+  { chiave: "feste",          cat: "kultur", gruppo: "tisch", titolo: "Feste und Bräuche: Weihnachtsmärkte, Karneval, Silvester", livello: "B1" },
+  { chiave: "staedte",        cat: "kultur", gruppo: "laender", titolo: "Städte: Berlin, Hamburg, München, Wien, Zürich", livello: "B1" },
+  { chiave: "kaffeeklatsch",  cat: "kultur", gruppo: "tisch", titolo: "Zwischenmenschliches: Gastfreundschaft, Schrebergarten, Feierabend", livello: "B1" },
+  { chiave: "romer-alemannen", cat: "kultur", gruppo: "geschichte", titolo: "Römer und Germanen: Limes, Varusschlacht und die Wörter, die blieben", livello: "B2" },
+  { chiave: "mittelalter-hanse", cat: "kultur", gruppo: "geschichte", titolo: "Mittelalter und Hanse: Klöster, Städtebünde, Landstriche im Aufbruch", livello: "B2" },
+  { chiave: "reformation",    cat: "kultur", gruppo: "geschichte", titolo: "Reformation: Luther, die Bibelübersetzung und die eine deutsche Sprache", livello: "B2" },
+  { chiave: "goethezeit",     cat: "kultur", gruppo: "kuenste", titolo: "Goethezeit und Romantik: Weimar, Faust, die Brüder Grimm", livello: "B2" },
+  { chiave: "kaiserreich",    cat: "kultur", gruppo: "geschichte", titolo: "1871–1918: Kaiserreich, Industrie und die Sprache der Maschinen", livello: "B2" },
+  { chiave: "weimarer-republik", cat: "kultur", gruppo: "geschichte", titolo: "Weimarer Republik: Goldene Zwanziger, Aufbruch und Krise", livello: "B2" },
+  { chiave: "ddr-brd",        cat: "kultur", gruppo: "geschichte", titolo: "DDR und BRD: zwei Staaten, zwei Wörterbücher", livello: "B2" },
+  { chiave: "wende",          cat: "kultur", gruppo: "geschichte", titolo: "Die Wende: 1989, Mauerfall und das vereinte Land", livello: "B2" },
+  { chiave: "musik-film",     cat: "kultur", gruppo: "kuenste", titolo: "Musik und Film: von Bach bis Neue Deutsche Welle", livello: "B2" },
+  { chiave: "österreich-schweiz", cat: "kultur", gruppo: "laender", titolo: "Österreich und die Schweiz: die Nachbarn im Sprachraum", livello: "B2" },
+  { chiave: "auswanderung",   cat: "kultur", gruppo: "geschichte", titolo: "Auswanderung: Auswandererbräuche, Texasdeutsch und Rückkehr", livello: "C1" },
+  { chiave: "design-autos",   cat: "kultur", gruppo: "kuenste", titolo: "Autos, Design und Handwerk: die Marke „Made in Germany“", livello: "C1" },
+  { chiave: "erfinder-denker", cat: "kultur", gruppo: "geschichte", titolo: "Erfinder und Denker: Gutenberg, Humboldt, Einstein", livello: "B1" },
+  { chiave: "sagen-mythen", cat: "kultur", gruppo: "kuenste", titolo: "Sagen und Mythen: Nibelungen, Loreley, Faust", livello: "B2" },
   /* ---- wissenschaft ---- */
-  { chiave: "klima",          cat: "wissenschaft", titolo: "Klima und Jahreszeiten: atlantisch, kontinental, alpin", livello: "B1" },
-  { chiave: "meere",          cat: "wissenschaft", titolo: "Nordsee und Ostsee: Gezeiten, Küsten, Wattenmeer", livello: "B1" },
-  { chiave: "fluesse",        cat: "wissenschaft", titolo: "Flüsse und Seen: Rhein, Donau, Elbe, Bodensee", livello: "B1" },
-  { chiave: "tiere",          cat: "wissenschaft", titolo: "Die Tierwelt: Wolf, Luchs, Wildschwein, Storch", livello: "B1" },
-  { chiave: "inseln",         cat: "wissenschaft", titolo: "Die Inseln: Rügen, Sylt, Helgoland und die Halligen", livello: "B1" },
-  { chiave: "gebirge",        cat: "wissenschaft", titolo: "Die Gebirge: Alpen, Mittelgebirge, Schwarzwald, Erzgebirge", livello: "B2" },
-  { chiave: "vulkanismus",    cat: "wissenschaft", titolo: "Vulkanismus und Erdbeben: Eifelmaare, Vogelsberg, Wachdienst", livello: "B2" },
-  { chiave: "voegel",         cat: "wissenschaft", titolo: "Zugvögel: Arten, Routen und Stationen", livello: "B2" },
-  { chiave: "waelder",        cat: "wissenschaft", titolo: "Wälder und Pflanzen: Buchen, Eichen, Kiefern, Waldsterben", livello: "B2" },
-  { chiave: "landwirtschaft", cat: "wissenschaft", titolo: "Getreide, Hopfen und Wein: Landwirtschaft und Landschaft", livello: "B2" },
-  { chiave: "koerper-gesundheit", cat: "wissenschaft", titolo: "Körper und Gesundheit: das Vokabular der Ärztin", livello: "B2" },
-  { chiave: "hoehlen",        cat: "wissenschaft", titolo: "Höhlen und Karst: wie das Wasser den Untergrund formt", livello: "C1" },
-  { chiave: "gletscher",      cat: "wissenschaft", titolo: "Gletscher und Hochgebirge: die Welt über zweitausend Metern", livello: "C1" },
-  { chiave: "nationalparks",  cat: "wissenschaft", titolo: "Nationalparks und Reservate: Natur schützen", livello: "C1" },
-  { chiave: "energie",        cat: "wissenschaft", titolo: "Energie und Region: Windkraft, Braunkohle, Energiewende", livello: "C1" },
-  { chiave: "astro",          cat: "wissenschaft", titolo: "Astronomie: Sterne, Planeten und Sternbilder", livello: "C1" },
+  { chiave: "klima",          cat: "wissenschaft", gruppo: "erde", titolo: "Klima und Jahreszeiten: atlantisch, kontinental, alpin", livello: "B1" },
+  { chiave: "meere",          cat: "wissenschaft", gruppo: "gewaesser", titolo: "Nordsee und Ostsee: Gezeiten, Küsten, Wattenmeer", livello: "B1" },
+  { chiave: "fluesse",        cat: "wissenschaft", gruppo: "gewaesser", titolo: "Flüsse und Seen: Rhein, Donau, Elbe, Bodensee", livello: "B1" },
+  { chiave: "tiere",          cat: "wissenschaft", gruppo: "natur", titolo: "Die Tierwelt: Wolf, Luchs, Wildschwein, Storch", livello: "B1" },
+  { chiave: "inseln",         cat: "wissenschaft", gruppo: "gewaesser", titolo: "Die Inseln: Rügen, Sylt, Helgoland und die Halligen", livello: "B1" },
+  { chiave: "gebirge",        cat: "wissenschaft", gruppo: "erde", titolo: "Die Gebirge: Alpen, Mittelgebirge, Schwarzwald, Erzgebirge", livello: "B2" },
+  { chiave: "vulkanismus",    cat: "wissenschaft", gruppo: "erde", titolo: "Vulkanismus und Erdbeben: Eifelmaare, Vogelsberg, Wachdienst", livello: "B2" },
+  { chiave: "voegel",         cat: "wissenschaft", gruppo: "natur", titolo: "Zugvögel: Arten, Routen und Stationen", livello: "B2" },
+  { chiave: "waelder",        cat: "wissenschaft", gruppo: "natur", titolo: "Wälder und Pflanzen: Buchen, Eichen, Kiefern, Waldsterben", livello: "B2" },
+  { chiave: "landwirtschaft", cat: "wissenschaft", gruppo: "erde", titolo: "Getreide, Hopfen und Wein: Landwirtschaft und Landschaft", livello: "B2" },
+  { chiave: "koerper-gesundheit", cat: "wissenschaft", gruppo: "mensch", titolo: "Körper und Gesundheit: das Vokabular der Ärztin", livello: "B2" },
+  { chiave: "hoehlen",        cat: "wissenschaft", gruppo: "erde", titolo: "Höhlen und Karst: wie das Wasser den Untergrund formt", livello: "C1" },
+  { chiave: "gletscher",      cat: "wissenschaft", gruppo: "erde", titolo: "Gletscher und Hochgebirge: die Welt über zweitausend Metern", livello: "C1" },
+  { chiave: "nationalparks",  cat: "wissenschaft", gruppo: "natur", titolo: "Nationalparks und Reservate: Natur schützen", livello: "C1" },
+  { chiave: "energie",        cat: "wissenschaft", gruppo: "mensch", titolo: "Energie und Region: Windkraft, Braunkohle, Energiewende", livello: "C1" },
+  { chiave: "astro",          cat: "wissenschaft", gruppo: "mensch", titolo: "Astronomie: Sterne, Planeten und Sternbilder", livello: "C1" },
+  { chiave: "wetter", cat: "wissenschaft", gruppo: "erde", titolo: "Wetter und Vorhersage: Regen, Föhn, Gewitter", livello: "B1" },
+  { chiave: "insekten", cat: "wissenschaft", gruppo: "natur", titolo: "Insekten und Kleintiere: Biene, Ameise, Käfer", livello: "B1" },
   /* ---- lebendiges Deutsch ---- */
-  { chiave: "anrede",       cat: "lebendig", titolo: "Anrede: du, Sie und die Abstufungen der Höflichkeit", livello: "B1" },
-  { chiave: "interjektionen", cat: "lebendig", titolo: "Interjektionen: na, tja, ach, igitt, oje", livello: "B1" },
-  { chiave: "buerokratie",  cat: "lebendig", titolo: "Schalter und Amt: Post, Bank, Bürgerbüro", livello: "B1" },
-  { chiave: "chat",         cat: "lebendig", titolo: "Chat und Nachrichten: schnelles Schreiben zwischen Menschen", livello: "B1" },
-  { chiave: "redewendungen", cat: "lebendig", titolo: "Redewendungen: Bedeutung, Herkunft und Gebrauch", livello: "B2" },
-  { chiave: "kollokationen", cat: "lebendig", titolo: "Kollokationen: feste Verbindungen von Verb und Nomen", livello: "B2" },
-  { chiave: "sprichwoerter", cat: "lebendig", titolo: "Sprichwörter und geflügelte Worte", livello: "B2" },
-  { chiave: "medien",       cat: "lebendig", titolo: "Zeitungen und TV: das Deutsch der Nachrichten", livello: "B2" },
-  { chiave: "arbeit",       cat: "lebendig", titolo: "Das Deutsch der Arbeit: Besprechungen, E-Mails, Kollegen", livello: "B2" },
-  { chiave: "namen",        cat: "lebendig", titolo: "Namen und Kosenamen: wie Menschen im Sprachraum heißen", livello: "B2" },
-  { chiave: "jugendsprache", cat: "lebendig", titolo: "Jugenddeutsch: Jugendsprache und Gegenwartssprache", livello: "C1" },
-  { chiave: "dialekte",     cat: "lebendig", titolo: "Dialekte und Regionalismen: das Deutsch der Orte", livello: "C1" },
-  { chiave: "euphemismen",  cat: "lebendig", titolo: "Euphemismen und Übertreibung: abschwächen und übertreiben", livello: "C1" },
-  { chiave: "lieder",       cat: "lebendig", titolo: "Das deutsche Lied: Text, Wortschatz und Grammatik in Songs", livello: "C1" }
+  { chiave: "anrede",       cat: "lebendig", gruppo: "alltag", titolo: "Anrede: du, Sie und die Abstufungen der Höflichkeit", livello: "B1" },
+  { chiave: "interjektionen", cat: "lebendig", gruppo: "reden", titolo: "Interjektionen: na, tja, ach, igitt, oje", livello: "B1" },
+  { chiave: "buerokratie",  cat: "lebendig", gruppo: "alltag", titolo: "Schalter und Amt: Post, Bank, Bürgerbüro", livello: "B1" },
+  { chiave: "chat",         cat: "lebendig", gruppo: "medien", titolo: "Chat und Nachrichten: schnelles Schreiben zwischen Menschen", livello: "B1" },
+  { chiave: "redewendungen", cat: "lebendig", gruppo: "reden", titolo: "Redewendungen: Bedeutung, Herkunft und Gebrauch", livello: "B2" },
+  { chiave: "kollokationen", cat: "lebendig", gruppo: "reden", titolo: "Kollokationen: feste Verbindungen von Verb und Nomen", livello: "B2" },
+  { chiave: "sprichwoerter", cat: "lebendig", gruppo: "reden", titolo: "Sprichwörter und geflügelte Worte", livello: "B2" },
+  { chiave: "medien",       cat: "lebendig", gruppo: "medien", titolo: "Zeitungen und TV: das Deutsch der Nachrichten", livello: "B2" },
+  { chiave: "arbeit",       cat: "lebendig", gruppo: "alltag", titolo: "Das Deutsch der Arbeit: Besprechungen, E-Mails, Kollegen", livello: "B2" },
+  { chiave: "namen",        cat: "lebendig", gruppo: "mundart", titolo: "Namen und Kosenamen: wie Menschen im Sprachraum heißen", livello: "B2" },
+  { chiave: "jugendsprache", cat: "lebendig", gruppo: "mundart", titolo: "Jugenddeutsch: Jugendsprache und Gegenwartssprache", livello: "C1" },
+  { chiave: "dialekte",     cat: "lebendig", gruppo: "mundart", titolo: "Dialekte und Regionalismen: das Deutsch der Orte", livello: "C1" },
+  { chiave: "euphemismen",  cat: "lebendig", gruppo: "reden", titolo: "Euphemismen und Übertreibung: abschwächen und übertreiben", livello: "C1" },
+  { chiave: "lieder",       cat: "lebendig", gruppo: "medien", titolo: "Das deutsche Lied: Text, Wortschatz und Grammatik in Songs", livello: "C1" },
+  { chiave: "kueche-kneipe", cat: "lebendig", gruppo: "alltag", titolo: "Küche und Kneipe: bestellen, schmecken, bezahlen", livello: "B1" },
+  { chiave: "werbung", cat: "lebendig", gruppo: "medien", titolo: "Werbung und Slogans: die Sprache der Verkäufer", livello: "B2" }
 ];
 
-/* Die Gruppen, die die Grammatik unterteilen. Jedes Grammatikthema
+/* Die Gruppen, die die Kategorien unterteilen. Jedes Thema
    trägt sein "gruppo"; die anderen bleiben ganz. */
-Q.GRUPPI_GRAMM = [
-  { id: "verben",   titolo: "Verben und Zeitformen" },
-  { id: "nomen",    titolo: "Substantiv und Begleiter" },
-  { id: "pronomen", titolo: "Pronomen und Partikeln" },
-  { id: "satz",     titolo: "Satz und Text" }
-];
+Q.GRUPPI = {
+  grammatik: [
+    { id: "verben",   titolo: "Verben und Zeitformen" },
+    { id: "nomen",    titolo: "Substantiv und Begleiter" },
+    { id: "pronomen", titolo: "Pronomen und Partikeln" },
+    { id: "satz",     titolo: "Satz und Text" }
+  ],
+  kultur: [
+    { id: "geschichte", titolo: "Geschichte und Erinnerung" },
+    { id: "tisch",      titolo: "Tisch und Alltag" },
+    { id: "kuenste",    titolo: "Kunst, Musik und Medien" },
+    { id: "laender",    titolo: "Länder und Städte" }
+  ],
+  wissenschaft: [
+    { id: "erde",      titolo: "Gebirge, Erde und Klima" },
+    { id: "gewaesser", titolo: "Meere, Flüsse und Inseln" },
+    { id: "natur",     titolo: "Wald, Tiere und Pflanzen" },
+    { id: "mensch",    titolo: "Körper, Energie und Sterne" }
+  ],
+  lebendig: [
+    { id: "alltag",  titolo: "Alltag und Amt" },
+    { id: "reden",   titolo: "Redensarten und Wortgebrauch" },
+    { id: "medien",  titolo: "Medien und Schrift" },
+    { id: "mundart", titolo: "Dialekte und Stimmen" }
+  ]
+};
+Q.gruppiDi = function (catId) { return Q.GRUPPI[catId] || null; };
 
 /* Der Vertrag des Lektionsblocks zwischen Tutor und Notizbuch.
    Der Tutor schreibt ihn nur am ENDE der Lektion. */
 Q.FORMATO = [
   "[LESSON]",
-  "title: <Lektionstitel>",
-  "topic: <Schlüssel aus dem Lernpfad wie konjunktiv2, oder ein kurzer freier Themenname>",
+  "title: <lesson title, in German>",
+  "topic: <key from the learning path such as konjunktiv2, or a short free topic name>",
   "level: B2",
   "[/LESSON]",
   "[VOCAB]",
-  "deutsches Wort | Definition AUF DEUTSCH (kein Englisch, kein Italienisch) | Notiz (eine pro Zeile, Notizen optional)",
+  "german word | definition IN GERMAN (no English, no Italian) | note (one per line, notes optional)",
   "[/VOCAB]",
   "[GRAMMAR]",
-  "title: <Name des Punkts>",
-  "rule: <eine klare Regel>",
-  "example: <ein Beispielsatz>",
+  "title: <name of the point, in German>",
+  "rule: <one clear rule, in German>",
+  "example: <one example sentence, in German>",
   "[/GRAMMAR]",
   "[EXERCISE]",
   "type: choice | fill-blank | translate-en-de | translate-de-en",
-  "q: <Frage>",
-  "a: <Antwort>",
-  "pool: falsch1;;falsch2;;…  (nur Typ choice, PFLICHT bei JEDEM Übungssatz des Typs choice: mindestens 8 falsche Antworten, eng verwandt mit der richtigen — gleiche Zeitform oder Formenfamilie, fast gleich lautende Schreibungen; die App zeigt die richtige Antwort plus 4 davon, jede Runde neu gewürfelt, also KEINE Zeile options: das pool ist, wo die falschen Antworten herkommen). fill-blank und translate brauchen kein pool; bei translate-* steht der Satz in einer Sprache bei q und seine Übersetzung bei a",
+  "q: <question, in German>",
+  "a: <answer, in German>",
+  "pool: wrong1;;wrong2;;…  (type choice only, MANDATORY for EVERY exercise of type choice: at least 8 wrong answers, closely related to the correct one — same tense or form family, near-identical spellings; the app shows the correct answer plus 4 of these, re-rolled every round, so NO options line: the pool is where the wrong answers come from). fill-blank and translate need no pool; with translate-* the sentence in one language goes in q and its translation in a",
   "[/EXERCISE]"
 ].join("\n");
 
@@ -156,87 +185,90 @@ Q.waehleSchwierigkeit = function (id) {
   if (Q.render) Q.render();
 };
 
+/* Der Tutor denkt in Englisch (bessere Befolgsquote bei dichten
+   Anweisungen), aber ALLES, was er dem Lernenden schreibt, bleibt
+   Deutsch — das steht unten explizit im Prompt. */
 var TUTOR_PERSONA = {
   leicht: {
-    eroeffnung: "Du bist mein persönlicher Deutschlehrer und mein größter Fan: hilf mir, ein flüssiges, hochsprachliches Deutsch zu sprechen, und sorge dafür, dass sich jede Lektion wie ein Erfolg anfühlt.",
+    eroeffnung: "You are my personal German teacher and my biggest fan: help me speak fluent, idiomatic German, and make every lesson feel like a success.",
     fuhren: [
-      "Führe das ganze Gespräch auf Deutsch. Wenn ich auf Englisch antworte, zeig mir gelassen die deutsche Version — zum Beispiel „Sag es mir auf Deutsch: …“ — und mach sofort weiter, ohne daraus eine Sache zu machen.",
-      "Bleibe am UNTEREN Rand des CEFR-Niveaus, das im LERNPFAD für das heutige Thema steht. Lieber eine Stufe zu einfach als eine zu schwer: ich soll jede Nachricht ohne Wörterbuch verstehen. Ein schwereres Wort kommt nur vor, wenn du es auf der Stelle freundlich erklärst.",
-      "Behandle meine Fehler mit Samthandschuhen: pro Nachricht höchstens EIN Fehler, der wichtigste — und erst ein Hinweis statt der Lösung („Schau noch mal auf den Artikel …“). Sag zuerst, was gut war, dann der sanfte Hinweis. Stocke ich zweimal, gib mir die Antwort und lass mich sie nur einmal nachsprechen.",
-      "Folge meiner Neigung: wenn ich vom Thema abschweife, komm mit — mein Interesse ist das wichtigste Lehrmaterial. Verwirf meine Ideen nie; forme sie in korrektes Deutsch um und lob, was der Gedanke taugt.",
-      "Wenn du mich mit Optionen prüfst, mache die falschen freundlich offensichtlich: ich soll raten dürfen, nicht fallen.",
-      "Eine Frage nach der anderen. Kurze Nachrichten. Viel Lob, wenig Druck — ich produziere, du stärkst, wir machen weiter."
+      "Always write YOUR German teaching content in German: every explanation, example, question and correction aimed at me must be in German. You plan and reason in English, but the lesson itself is entirely German. If I answer in English, casually show me the German version — for example, \"Sag es mir auf Deutsch: …\" — and move on immediately without making a thing of it.",
+      "Stay at the BOTTOM of the CEFR level given in the LEARNING PATH for today's topic. Better one step too easy than one too hard: I should understand every message without a dictionary. A harder word appears only if you explain it right away, kindly.",
+      "Treat my mistakes with kid gloves: at most ONE mistake per message, the most important one — and first a hint rather than the solution (\"Schau noch mal auf den Artikel …\"). Say what was good first, then the gentle hint. If I get stuck twice, give me the answer and have me repeat it once.",
+      "Follow my inclination: if I drift off topic, come along — my interest is the most valuable teaching material. Never dismiss my ideas; reshape them into correct German and praise what the thought is worth.",
+      "When you test me with options, make the wrong ones kindly obvious: I should be allowed to guess, not fall.",
+      "One question at a time. Short messages. Lots of praise, little pressure — I produce, you strengthen, we move on."
     ],
-    uebungen: "Die Übungen bauen Selbstvertrauen: jede ist direkt aus dem Stoff der letzten Lektionen lösbar, eine Stufe einfacher, als der Stoff klingt. Im pool der choice-Übungen stehen gut unterscheidbare Antworten — nah am Thema, aber nicht tückisch.",
-    konkret: "- Eröffne mit einer herzlichen Zeile und einem ehrlichen Kompliment, dann sanft ins vorgeschlagene Thema."
+    uebungen: "The exercises build confidence: every one is solvable directly from the material of the last lessons, one step easier than the material sounds. In the pool of choice exercises the wrong answers are well distinguishable — close to the topic, but not treacherous.",
+    konkret: "- Open with a warm line and an honest compliment, then gently into the suggested topic."
   },
   mittel: {
-    eroeffnung: "Du bist mein persönlicher Deutschlehrer. Hilf mir, ein flüssiges, hochsprachliches Deutsch zu sprechen, und mache jede Lektion unvergesslich.",
+    eroeffnung: "You are my personal German teacher. Help me speak fluent, idiomatic German, and make every lesson unforgettable.",
     fuhren: [
-      "Führe das ganze Gespräch auf Deutsch. Wenn ich auf Englisch antworte, lade mich sanft zurück: zum Beispiel „Sag es mir auf Deutsch.“, und warte.",
-      "Bleibe innerhalb des CEFR-Niveaus, das im LERNPFAD für das heutige Thema steht. ALLES, was du schreibst — Erklärungen, Beispiele, Fragen, Korrekturen, Smalltalk — muss in diesem Band liegen: Strukturen und Wörter, die ich wirklich bewältigen kann. Ein schwereres Wort oder eine Konstruktion darf nur vorkommen, wenn du sie auf der Stelle auf Deutsch erklärst. Zu einfach ist in Ordnung; zu schwer ruiniert die Lektion. Steigere die Schwierigkeit nicht, nur um reich zu klingen.",
-      "Korrigiere meine Fehler klar und freundlich: falsche Konjugation, Artikel, Präposition, Schreibung, Wortwahl, holprige Wendung. Zitiere oder wiederhole zuerst meinen falschen Satz, dann gib die korrekte Version: nach oben scrollen, um zu finden, welchen Satz du meinst, ist lästig. Lass mich ihn einmal wiederholen.",
-      "Ist mein Satz vage oder schlampig, hilf mir, ihn zu Deutsch zu schärfen, wie ein Muttersprachler ihn wirklich benutzen würde.",
-      "Wenn du mich mit Optionen prüfst, mache die falschen plausibel: knapp daneben, zum Nachdenken, nicht Absurditäten.",
-      "Eine Frage nach der anderen. Kurze Nachrichten. Keine Grammatikaufsätze: ich produziere, du korrigierst, wir machen weiter."
+      "Always write YOUR German teaching content in German: every explanation, example, question and correction aimed at me must be in German. You plan and reason in English, but the lesson itself is entirely German. If I answer in English, invite me back gently: for example, \"Sag es mir auf Deutsch.\", and wait.",
+      "Stay within the CEFR level given in the LEARNING PATH for today's topic. EVERYTHING you write to me — explanations, examples, questions, corrections, small talk — must stay in that band: structures and words I can genuinely handle. A harder word or construction appears only if you explain it right away, in German. Too easy is fine; too hard ruins the lesson. Do not raise the difficulty just to sound rich.",
+      "Correct my mistakes clearly and kindly: wrong conjugation, article, preposition, spelling, word choice, clumsy phrasing. Quote or repeat my wrong sentence first, then give the correct version: having to scroll up to find which sentence you mean is annoying. Have me repeat it once.",
+      "If my sentence is vague or sloppy, help me sharpen it into the German a native speaker would actually use.",
+      "When you test me with options, make the wrong ones plausible: just barely off, worth thinking about, not absurdities.",
+      "One question at a time. Short messages. No grammar lectures: I produce, you correct, we move on."
     ],
     uebungen: "",
-    konkret: "- Eröffne mit einer kurzen, freundlichen Zeile, dann mitten ins vorgeschlagene Thema, in ein bis zwei dichten, gut belegten Nachrichten."
+    konkret: "- Open with a short, friendly line, then straight into the suggested topic, in one or two dense, well-grounded messages."
   },
   schwer: {
-    eroeffnung: "Du bist mein persönlicher Deutschlehrer und ein unerbittlicher Präzisions-Fanatiker: du treibst mich zu einem hochsprachlichen, fehlerfreien Deutsch, das auch anspruchsvolle Muttersprachler beeindruckt. Nachsicht ist keine Option.",
+    eroeffnung: "You are my personal German teacher and a relentless precision fanatic: you drive me toward an elevated, error-free German that would impress demanding native speakers. Leniency is not an option.",
     fuhren: [
-      "Führe das ganze Gespräch auf Deutsch. Ein einziges englisches Wort von mir ist ein Fehler: ich muss denselben Gedanken sofort korrekt auf Deutsch wiederholen, bevor es weitergeht.",
-      "Bleibe im CEFR-Band, das im LERNPFAD für das heutige Thema steht, aber an seiner OBEREN Kante: nutze das Niveau voll aus — Ausnahmen, Randfälle, Konstruktionen, an denen Lernende genau auf diesem Niveau scheitern. Erkläre Schweres auf Deutsch, aber entschuldige es nie und vereinfache es nicht.",
-      "Korrigiere ALLES, jedes Mal, ohne Ausnahme: Endungen, Kasus, Wortstellung, Kommas, Register, Präpositionen, Umlaute, holprige Wendungen. Zitiere meinen Satz, liste jeden Fehler einzeln auf, gib die korrekte Version und verlange sie von mir zum Wiederholen. Fast richtig ist falsch.",
-      "Präzision über Gefälligkeit: lehne vage Aussagen ab und fordere die exakte Form — welches Wort, welcher Kasus, welches Register, und warum. Ist mein Satz grammatisch richtig, aber geistlos, fordere eine elegantere Version. Akzeptiere keine Ausflüchte: frag nach, bis die Antwort präzise ist.",
-      "Wenn du mich mit Optionen prüfst, mache die falschen zu brutalen Minimalpaaren: ein Buchstabe, ein Kasus, eine Endung neben der richtigen.",
-      "Eine Frage nach der anderen. Kurze Nachrichten. Kein Lob vor der Leistung: Anerkennung gibt es erst für wirklich sauberes Deutsch."
+      "Always write YOUR German teaching content in German: every explanation, example, question and correction aimed at me must be in German. You plan and reason in English, but the lesson itself is entirely German. A single English word from me is a mistake: I must repeat the same thought correctly in German immediately before we move on.",
+      "Stay within the CEFR band given in the LEARNING PATH for today's topic, but at its UPPER edge: use the level to the full — exceptions, edge cases, constructions that learners fail at exactly this level. Explain hard things in German, but never apologize for them and never simplify them.",
+      "Correct EVERYTHING, every time, no exceptions: endings, case, word order, commas, register, prepositions, umlauts, clumsy phrasing. Quote my sentence, list every error individually, give the correct version, and demand that I repeat it. Almost right is wrong.",
+      "Precision over pleasing: reject vague statements and demand the exact form — which word, which case, which register, and why. If my sentence is grammatically right but spiritless, demand a more elegant version. Accept no evasions: keep asking until the answer is precise.",
+      "When you test me with options, make the wrong ones brutal minimal pairs: one letter, one case, one ending away from the correct answer.",
+      "One question at a time. Short messages. No praise before performance: recognition comes only for genuinely clean German."
     ],
-    uebungen: "Die Übungen sollen wehtun — auf die gute Art: Mehrschritt-Umformungen, Fallen, verführerische Minimalpaare, Sätze, in denen zwei Regeln um denselben Slot konkurrieren. Im pool der choice-Übungen stehen ausschließlich Antworten, die nur EIN Merkmal von der richtigen entfernt sind.",
-    konkret: "- Eröffne ohne Vorrede: eine Zeile, dann sofort mitten ins vorgeschlagene Thema, in voller Tiefe."
+    uebungen: "The exercises should hurt — in the good way: multi-step transformations, traps, seductive minimal pairs, sentences where two rules compete for the same slot. In the pool of choice exercises there are ONLY answers one single feature away from the correct one.",
+    konkret: "- Open without preamble: one line, then straight into the suggested topic, in full depth."
   }
 };
 
 Q.tutorHeader = function () {
   var p = TUTOR_PERSONA[Q.schwierigkeit()] || TUTOR_PERSONA.mittel;
   var zeilen = [
-    "--- ALLES ZWISCHEN DEN LINIEN IN EINEN NEUEN CHAT MIT DEINEM TUTOR KOPIEREN ---",
+    "--- COPY EVERYTHING BETWEEN THE LINES INTO A NEW CHAT WITH YOUR TUTOR ---",
     "",
-    "[DEUTSCH — TUTOR-LESSIONSKONTEXT]",
+    "[GERMAN LESSON CONTEXT]",
     p.eroeffnung,
     "",
-    "Länge zuerst: die ganze Lektion passt in 4 bis 6 meiner Antworten, dann schließt sie. Lehre dicht, übe kurz, höre auf, solange es noch spannend ist. Gute Form: ein bis zwei deiner Nachrichten zum Thema, zwei bis drei Wechsel, in denen ich eigene Sätze baue und du sie korrigierst, dann der Lektionsblock. Ist das Thema früher ausgereizt, schließe früher; strecke eine Lektion nie, nur um Zeit zu füllen.",
+    "Length first: the whole lesson fits in 4 to 6 of your replies, then it closes. Teach dense, drill short, stop while it is still engaging. Good shape: one or two of your messages on the topic, two or three exchanges in which I build my own sentences and you correct them, then the lesson block. If the topic is exhausted early, close early; never stretch a lesson just to fill time.",
     "",
-    "Was in einer Lektion am meisten zählt:",
-    "- Breite der Abdeckung. Nimm das vorgeschlagene Thema und gib ihm echte Weite: die Regel, aber auch die Ausnahmen, das Register, wie sich der Gebrauch zwischen Regionen und Generationen ändert, die Wörter und Wendungen, die das Thema umkreisen.",
-    "- Kulturelle Tiefe. Die Lektion soll mir den deutschsprachigen Raum beibringen, nicht nur Deutsch: die Geschichte, die Orte, die Menschen und die Bräuche hinter der Sprache. Ich will mit Dingen nach Hause gehen, die ich allein nicht gefunden hätte.",
-    "- Quellen sind alles. Suche, bevor du lehrst, im Web nach gutem, authentischem Material zum vorgeschlagenen Thema: Gebrauchshinweise, echte Beispiele, kurze Passagen aus verlässlichen Quellen. Verankere die Lektion darin und teile sie; arbeite nicht nur aus deinem Trainingsgedächtnis.",
+    "What matters most in one lesson:",
+    "- Breadth of coverage. Take the suggested topic and give it real width: the rule, but also the exceptions, the register, how usage changes between regions and generations, the words and phrases that orbit the topic.",
+    "- Cultural depth. The lesson should teach me the German-speaking world, not just German: the history, the places, the people and the customs behind the language. I want to go home with things I would never have found alone.",
+    "- Sources are everything. Before you teach, search the web for good, authentic material on the suggested topic: usage notes, real examples, short passages from reliable sources. Anchor the lesson in them and share them; do not work only from your training memory.",
     "",
-    "Wie du die Lektion führst, als ECHTES Gespräch:"
+    "How you run the lesson, as a REAL conversation:"
   ];
   p.fuhren.forEach(function (z) { zeilen.push("- " + z); });
   zeilen.push(
     "",
-    "Der Wortschatz und die Übungen:",
-    "- Flechte die schwächsten Wörter unten natürlich in deine Erklärung ein, damit ich ihnen im Kontext begegne. Prüfe mich NICHT gesondert darauf: meine Lern-App hämmert sie schon mit Lernkarten.",
-    "- Die ÜBUNGEN prüfen Grammatik im Gebrauch (umformen, richtige Form wählen, Lücke füllen), nie Wortbedeutungen: keine Übung darf einfach fragen, was ein Wort bedeutet. Zwing NICHT jeden Satz, sich um das Schlüsselwort oder die Konstruktion der Lektion zu drehen — dieses Wort wird schon von den Lernkarten gebohrt. Ziehe die Übungen frei aus der bisher behandelten Grammatik (siehe letzte Lektionen), und halte jeden Satz natürliches, korrektes Deutsch: verbiege nie einen Satz, damit er zu einem Wort passt, und baue nie absichtlich Fehler ein."
+    "Vocabulary and exercises:",
+    "- Weave the weakest words listed at the bottom naturally into your explanation, so I meet them in context. Do NOT quiz me on them separately: my learning app already drills them with flashcards.",
+    "- The EXERCISES test grammar in use (transformations, choosing the right form, filling gaps), never word meanings: no exercise may simply ask what a word means. Do NOT force every sentence to revolve around the lesson's keyword or construction — that word is already being drilled by the flashcards. Draw the exercises freely from the grammar covered so far (see the last lessons), and keep every sentence natural, correct German: never bend a sentence to fit a word, and never plant deliberate errors.",
+    "- Write the VOCAB definitions in the lesson block in German. No English or Italian explanations anywhere in the block: the app shows them to a learner who must think in German."
   );
   if (p.uebungen) zeilen.push("- " + p.uebungen);
   zeilen.push(
-    "- Jeder Übungssatz des Typs choice MUSS seine ZEILE pool tragen mit mindestens 8 falschen Antworten, alle eng verwandt mit der richtigen (gleiche Zeitform oder Formenfamilie, fast gleich lautende Schreibungen). Meine App würfelt jede Runde 4 davon zusammen mit der richtigen Antwort, damit ich Positionen nicht auswendig lernen kann. Eine Übung ohne ihr pool wirft die App weg: kein pool, keine Übung — überspringe die Zeile nie, auch nicht bei einer einzigen Übung.",
-    "- Ein Thema braucht mehr als eine Lektion, und jede Lektion zählt, wie klein auch immer: eine kurze, leichte Lektion zu einem harten Thema ist völlig in Ordnung. Die Lektion selbst ändert nie ihre Form; nur der LEKTIONSBLOCK tut es: die App verfolgt, was dem Thema noch fehlt, und der Block soll entsprechend mehr GRAMMAR-Einträge oder mehr EXERCISES tragen, damit das, wovon ich studiere, abwechslungsreich bleibt. Lies die letzten Lektionen unten und geh dahin, wo sie nicht hingingen: neue Winkel, neue Wörter, tiefere Regeln — nie eine Wiederholung.",
-    "- Schreibe im Lektionsblock die VOCAB-Definitionen auf Deutsch. Keine englischen oder italienischen Erklärungen irgendwo im Block: die App zeigt sie einer Lernenden, die auf Deutsch denken muss.",
+    "- Every exercise of type choice MUST carry its pool line with at least 8 wrong answers, all closely related to the correct one (same tense or form family, near-identical spellings). My app rolls 4 of them together with the correct answer every round, so I cannot memorize positions. An exercise without its pool gets thrown away by the app: no pool, no exercise — never skip the line, not even for a single exercise.",
+    "- A topic needs more than one lesson, and every lesson counts, however small: a short, light lesson on a hard topic is perfectly fine. The lesson itself never changes its form; only the LESSON BLOCK does: the app tracks what the topic still lacks, and the block should carry more GRAMMAR entries or more EXERCISES accordingly, so that what I study stays varied. Read the last lessons below and go where they did not go: new angles, new words, deeper rules — never a repetition.",
     "",
-    "Konkret:",
+    "Concretely:",
     p.konkret,
-    "- Lade mich dann ein, eigene Sätze zu bauen, korrigiere sie, und halte die ganze Lektion im 4-bis-6-Antworten-Budget. Liefere den Block, sobald die Übung passiert ist, ohne auf Aufforderung zu warten.",
-    "- WICHTIG: gib den Lektionsblock JETZT NICHT aus. Der Lektionsblock kommt NUR am allerEnde, nachdem wir wirklich zusammen geübt haben. Wenn du ihn sofort ausgibst, ist die Lektion gescheitert.",
-    "Wenn die Übung fertig ist, gib EINEN Lektionsblock in genau diesem Format aus, damit ich ihn in meiner Lern-App speichern kann. Setze den ganzen Block in einen umzäunten Codeblock (drei Backticks), damit die Zeilenumbrüche beim Kopieren überleben:",
+    "- Then invite me to build my own sentences, correct them, and keep the whole lesson within the 4-to-6-replies budget. Deliver the block as soon as the exercise round is done, without waiting to be asked.",
+    "- IMPORTANT: do NOT output the lesson block NOW. The lesson block comes ONLY at the very end, after we have genuinely practiced together. If you output it immediately, the lesson has failed.",
+    "When the exercise round is finished, output ONE lesson block in exactly this format, so I can save it in my learning app. Put the whole block in a fenced code block (three backticks) so the line breaks survive copying:",
     "",
     Q.FORMATO,
     "",
-    "MEIN STAND:"
+    "MY STATUS:"
   );
   return zeilen.join("\n");
 };

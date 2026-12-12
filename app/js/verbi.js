@@ -344,7 +344,7 @@ Q.viewVerbi = function () {
     '</style>';
 
   var kopf = function (kl, titel, reihe) {
-    return '<h5 class="' + kl + '" style="grid-row:' + reihe + ';color:var(--accent);font-size:15px;letter-spacing:.02em;font-weight:600;margin:0 0 4px">' + titel + "</h5>";
+    return '<h5 class="' + kl + '" style="grid-row:' + reihe + ';color:var(--accent);font-size:15px;letter-spacing:.02em;font-weight:600;margin:5px 0 4px">' + titel + "</h5>";
   };
   var zper = function (kl, wer, reihe) {
     return '<span class="' + kl + ' vper" style="grid-row:' + reihe + ';padding:2.5px 0;border-bottom:1px dotted var(--line)">' + wer + "</span>";
@@ -391,7 +391,7 @@ Q.viewVerbi = function () {
       paar("r", "Konjunktiv II", v.t.konj2, "Konjunktiv II Perfekt", C.konj2Perf, 9) +
       (v.t.impr
         ? (function () {
-            var ih = '<h5 style="grid-column:6/10;grid-row:16;color:var(--accent);font-size:15px;letter-spacing:.02em;font-weight:600;margin:0 0 4px">Imperativ</h5>';
+            var ih = '<h5 style="grid-column:6/10;grid-row:16;color:var(--accent);font-size:15px;letter-spacing:.02em;font-weight:600;margin:5px 0 4px">Imperativ</h5>';
             for (var i = 0; i < persImp.length; i++) {
               ih += zper("vg-pr", persImp[i], 17 + i) + zform("vg-fr", v.t.impr[i], 17 + i);
             }
